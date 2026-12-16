@@ -61,11 +61,12 @@ def reference_arms(reg, robot, truth_dir):
     the physical sensors and tag cube did not. Otherwise the robot's `lever_arm_from_pivot_m`. Scoring code uses this;
     graph code (fleet/gbp.py, fleet/online.py) keeps `lever_arm_from_pivot_m` as physical tag/sensor geometry."""
     rr = reg["robots"][robot] if "robots" in reg else reg[robot]
+    refs = [a for a in rr.get("mocap_assets") or [] if a.get("reference_lever_arm_from_pivot_m")]
+    if not refs:
+        return rr["lever_arm_from_pivot_m"]
     t0, t1 = window(Path(truth_dir))
-    for a in rr.get("mocap_assets") or []:
-        ref = a.get("reference_lever_arm_from_pivot_m")
-        if not ref:
-            continue
+    for a in refs:
+        ref = a["reference_lever_arm_from_pivot_m"]
         lo, hi = (None if v is None else datetime.fromisoformat(v).replace(tzinfo=timezone.utc).timestamp() * 1e9
                   for v in a["valid_utc"])
         if (lo is None or lo <= t0) and (hi is None or t1 <= hi):

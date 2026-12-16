@@ -38,7 +38,7 @@ def add_rgbd(inputs, truth, reg_path):
     """5 Hz depth images (registered to colour) rendered at the MoCap base poses with voxel3d's own mount."""
     import cv2
     reg = json.loads(Path(reg_path).read_text())
-    arms = reg["robots"][ROBOT]["lever_arm_from_pivot_m"]
+    arms = E.reference_arms(reg, ROBOT, truth)
     tg, gxy, gyaw = E.load_truth(truth, ROBOT)
     gxy, gyaw = M.to_base(gxy, gyaw, [0.0, 0.0], arms["base"])
     Rc, tc = V.camera_mount(reg, EXPORT)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pipeline import map2d as M, tum
+from pipeline import evaluate as E, map2d as M, tum
 
 ROBOT = "agv100"
 T0 = 1_800_000_000 * 10**9
@@ -17,7 +17,6 @@ def scene(tmp, yaw_bias=0.0, shift=(0.0, 0.0, 0.0)):
     """Robot drives a 1 m circle for 60 s in a square room; returns paths for map2d.score."""
     tmp = Path(tmp)
     reg = json.loads((M.REPO / "publication/pipeline/robots.json").read_text())
-    arms = reg["robots"][ROBOT]["lever_arm_from_pivot_m"]
     t = T0 + np.arange(0, 60_000_000_000, 10_000_000, dtype=np.int64)          # MoCap 100 Hz
     a = (t - T0) / 1e9 * 2 * math.pi / 30
     yaw = a + math.pi / 2
@@ -29,6 +28,7 @@ def scene(tmp, yaw_bias=0.0, shift=(0.0, 0.0, 0.0)):
             f.write(f"{t[k] // 10**9}.{t[k] % 10**9:09d},0,{ROBOT},{piv[k, 0]:.9f},{piv[k, 1]:.9f},{yaw[k]:.9f}\n")
     (truth / "evaluation_window.json").write_text(json.dumps(
         {"evaluation_window": {"start_epoch": (T0 + 5e9) / 1e9, "end_epoch": (T0 + 55e9) / 1e9}}))
+    arms = E.reference_arms(reg, ROBOT, truth)   # the offset the scorer uses for this recording's date
     # estimate in the camera frame, optionally rigidly moved and with a heading bias that grows over time
     cam, _ = M.to_base(piv, yaw, [0.0, 0.0], arms["camera"])
     eyaw = yaw + yaw_bias * (t - T0) / 60e9
