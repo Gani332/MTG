@@ -1,63 +1,64 @@
-# MTG-SLAM
+# Mind the Gap · MTG-SLAM
 
-**Multi-robot Trajectory Graphs** provides tools for studying how robots combine local trajectories into one map. The catalogue covers 25 indoor recordings with two to ten robots, 194 robot trajectories and 25.2 robot-hours. S6 replays the ten-robot S4 measurements under different communication conditions.
+**How accurately can a team of robots place its routes in one shared map?** This repository accompanies *Mind the Gap (MTG): A Multi-Robot Trajectory Graph Dataset for Indoor Collaborative SLAM*. The paper studies 25 indoor recordings, 194 robot trajectories and 25.2 robot-hours. Teams range from two to ten robots.
 
-## Reproduce a result in under a minute
+## Start here
 
-Use Python 3.11. The first three commands need only the standard library. They work offline from this checkout.
+Download the repository ZIP and extract it, or clone the repository. Open a terminal in the folder containing `mtg.py`. With Python 3.11, run
 
 ```sh
 python3 mtg.py demo
-python3 mtg.py list
-python3 mtg.py show S5-08-01
 ```
-
-Expected output from the demo
 
 ```text
 S1-08-01 | ADMM | 8 robots | 37,431 matched positions | shared ATE 6.03015 cm
 ```
 
-The demo reads real, time-matched ADMM and OptiTrack positions. It fits one rotation and translation to the entire team and computes the root mean square position error, known as absolute trajectory error (ATE). A separate fit for each robot would conceal errors in their relative placement.
+This reproduces **6.03 cm in Table 4b** from the included ADMM estimates and OptiTrack positions. It works offline with standard Python. The score is the root mean square position error after fitting one rotation and translation to all eight trajectories. A separate fit per robot could hide errors in how the robots are placed relative to each other.
 
-## Optimise the included graph
+| I want to… | Start with | Access needed |
+| --- | --- | --- |
+| Browse the paper’s results | Open [docs/reviewer.html](docs/reviewer.html) locally in a browser | This checkout |
+| Find one recording | `python3 mtg.py show S1-08-01` or [all 25 recordings](catalogue/recordings.csv) | This checkout |
+| Optimise the example graph | [Run the solver](#run-the-solver) | Python packages |
+| Use the prepared data | [Find the right files](docs/data.md) | Authorised project store or local copy |
+| Change a solver or a link condition | [Replay guide](docs/experiments.md) | Packages and selected results |
 
-The second example starts from the original initial poses and measurements. It solves the S1 graph with GTSAM, checks the derivatives of the tag factors and verifies the final objective. No access to the full dataset is needed.
+![Sensors produce the measurement graph. After optimisation the team shares one alignment to an independent optical reference. S6 changes delivery during replay.](docs/workflow.svg)
+
+## Choose the experiment
+
+| Scenario | Question | Physical recordings | Results figure |
+| --- | --- | ---: | --- |
+| S1 · Encounters | Can later laps recover a missed encounter? | 3 | 11 |
+| S2 · Shared views | What connects robots on separate rows? | 3 | 12 |
+| S3 · Rendezvous | Does revisiting a shared viewpoint help? | 3 single + 3 repeated | 13 |
+| S4 · Fleet size | Which additional robots improve the map? | 7 | 14–16 |
+| S5 · Dynamic obstruction | What changes when a pedestrian crosses the scene? | 3 | 17 |
+| S6 · Communication | How do bandwidth, delay and loss affect a shared map? | Reuses S4 | 18 |
+| S7 · Coverage | Do further observations help after most of the room is mapped? | 3 | 19 |
+
+Each row of [recordings.csv](catalogue/recordings.csv) corresponds to one physical run. [communication.csv](catalogue/communication.csv) contains 75 replays of the three ten-robot S4 recordings. Keep solver status with each error. **NC** means the team remained disconnected, **D** indicates divergence and **†** marks a numerical estimate that reached the iteration limit.
+
+## Run the solver
+
+Use a fresh environment with Python 3.11 on macOS or Linux. The first install needs internet access.
 
 ```sh
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python mtg.py example
-make test
 ```
 
-The graph has 2,569 variables and 5,005 measurement factors, excluding weak priors. The reference objective falls from 66,589.28 to 3,198.11. This is a solver objective. Use the trajectory demo for an error in centimetres.
+GTSAM starts from the included S1 graph, checks tag derivatives and verifies the final objective. Expect 2,569 variables and 5,005 factors excluding weak priors. The objective falls from 66,589.28 to 3,198.11. This quantity is a solver cost. The demo reports position error in centimetres.
 
-## Work with another recording
+Run `make verify` to also check dependencies and tests. [Optional data tests](docs/experiments.md) require selected files from the store. Native ROS 2 and visual SLAM programs have separate runtimes.
 
-The prepared data are held in a restricted UCL project store. Use a mounted copy or an extracted results directory. Set MTG_RESULTS to the directory containing S1, S2, S3 and the other scenario folders. Use new output names on each run.
+## Trace a result
 
-```sh
-export MTG_RESULTS=/cs/research/intelsys/MRSLAM/results
-python mtg.py rescore S1-08-01 admm --out work/s1-score
-python mtg.py solve S1-08-01 gtsam --out work/s1-solution.json
-python mtg.py solve S4-10-01 gbp --profile C3 --out work/s4-delay.json
-```
+* **Measurements** — [data layout and field definitions](docs/data.md), [calibration evidence](docs/calibration.md) and [session registry](publication/pipeline/robots.json).
+* **Computation** — [benchmark pipeline](publication/pipeline/), [graph replay](publication/gtsam_replay.py) and [scoring](publication/score.py).
+* **Verification** — [test suite](tests/), [store audit](scripts/audit_store.py) and [communication budgets](catalogue/caps.csv).
 
-* **rescore** starts from archived trajectories and reference poses. It checks that all robots share a frame, associates times and writes diagnostics and a trajectory overlay. Always read the archived convergence status alongside the score.
-* **solve** reads the common graph from fleet/admm/graph.json. Choose gtsam, gbp, admm or mesa. The output contains graph variables and solver diagnostics. A graph solution and a sampled trajectory have different time bases.
-* **--profile** applies a batch communication condition to a distributed solver on a ten-robot S4 recording. The online experiments have their own causal replay in publication/pipeline/fleet/online.py. See [the experiment guide](docs/experiments.md).
-
-## Find the supporting material
-
-| Path | Contents |
-| --- | --- |
-| [Recording catalogue](catalogue/recordings.csv) | Paper ID, original bag folder, roster, reference support and method outcomes |
-| [Communication results](catalogue/communication.csv) | All 75 archived replays, including failures |
-| [Calibration checks](docs/calibration.md) | Profile matching, rigid-body changes and trajectory sensitivity |
-| [Benchmark pipeline](publication/pipeline/) | Input preparation, individual methods, distributed estimation and scoring |
-| [Calibration registry](publication/pipeline/robots.json) | Session-specific geometry and paths into agv2_ws |
-| [Tests](tests/) | Scoring, algorithms, calibration and communication checks |
-
-The data examples contain derived measurements only. The raw bags, full camera streams, OptiTrack project files and native SLAM installations remain separate. The offline examples have been checked on macOS with Python 3.11. Native ROS 2 and vision adapters require their own runtimes.
+This review snapshot includes derived example data. Access to the full recordings and prepared store is restricted. Original ROS 2 bags are archived separately. See [provenance and access](docs/experiments.md#provenance) before redistributing.

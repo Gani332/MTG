@@ -2,6 +2,27 @@
 
 The recording catalogue distinguishes physical recordings from alternative ways of processing their measurements. A blank team score can indicate a disconnected team or a missing or divergent solution. Keep the method status and group sizes with each score. A numerical result from a solver that reached its iteration limit is not evidence of convergence.
 
+## Reproduce or recompute
+
+Start in the repository root with the [Python environment](../README.md#run-the-solver) active. These commands read a mounted or extracted results tree. Change the first line for a local copy. Write new outputs outside that tree.
+
+```sh
+export MTG_RESULTS=/cs/research/intelsys/MRSLAM/results
+python mtg.py rescore S1-08-01 admm --out work/s1-score
+python mtg.py solve S1-08-01 gtsam --out work/s1-solution.json
+```
+
+* **rescore** reads the archived reference and trajectories for ADMM, GBP or MESA. The S1 example gives 0.06030 m (6.03 cm) for 37,431 matched positions. It also reports the archived stopping status. Numerical estimates that hit the iteration limit remain flagged.
+* **solve** reads fleet/admm/graph.json and writes a new solution for GTSAM, ADMM, GBP or MESA. Graph keyframes and the evaluation grid use different timestamps. The solver objective has different units from trajectory error.
+
+For a full **batch** replay with capped payload and 100 ms delay, run the following only if you have time for a long computation. To inspect the reported scores directly open [replays.csv](../catalogue/replays.csv).
+
+```sh
+python mtg.py solve S4-10-01 gbp --profile C3 --out work/s4-delay.json
+```
+
+Figure 18 uses **incremental** GBP. The batch command above exercises a different mode. See [online.py](../publication/pipeline/fleet/online.py) and the stored online/gbp_C3 run for the incremental experiment.
+
 ## Data checks
 
 Use an authorised mount of the project store. The audit reads the manifests, calibration registry hash, evaluation start, verification reports, rosters, expected files and selected graph outputs. Add `--images` only when a full read of all RGB-D archives is appropriate.

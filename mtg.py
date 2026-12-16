@@ -58,8 +58,8 @@ def solve(args, run):
     if not graph.is_file():
         raise SystemExit(f'Missing frozen graph: {graph}')
     dest = args.out.resolve()
-    if run.resolve() in dest.parents:
-        raise SystemExit('Choose an output outside the source recording.')
+    if dest.is_relative_to(args.results.resolve()):
+        raise SystemExit('Choose an output outside the results archive.')
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
         raise SystemExit(f'Refusing to overwrite {dest}')
@@ -71,14 +71,21 @@ def solve(args, run):
 
 
 def rescore(args, row, run):
-    from pipeline import evaluate
     fleet = run/'fleet'/args.method
     robots = row['roster'].split()
+    status = row[args.method+'_status']
+    if status.startswith('diverged') or status == 'no full-team score':
+        raise SystemExit(f"{args.recording} {args.method}: {status}. No reportable team ATE.")
+    if not (fleet/'fleet.json').is_file():
+        raise SystemExit(f"Missing {fleet}/fleet.json. Set MTG_RESULTS to the directory containing S1, S2, …")
+    from pipeline import evaluate
     groups = json.loads((fleet/'fleet.json').read_text())['shared_frame_groups']
     if len(groups) != 1 or sorted(groups[0]) != sorted(robots):
         raise SystemExit('No single map for this team. Shared ATE is undefined.')
-    if args.out.resolve().is_relative_to(run.resolve()):
-        raise SystemExit('Choose an output outside the source recording.')
+    if args.out.resolve().is_relative_to(args.results.resolve()):
+        raise SystemExit('Choose an output outside the results archive.')
+    if args.out.exists():
+        raise SystemExit(f'Refusing to overwrite {args.out}')
     args.out.mkdir(exist_ok=False, parents=True)
     result = evaluate.team([fleet/r for r in robots], run/'truth', PUB/'pipeline/robots.json', args.out)
     print(json.dumps(result['team_score'], indent=2))

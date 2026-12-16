@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="291" viewBox="0 0 1000 291" role="img" aria-labelledby="name desc">
+<title id="name">From a physical recording to a shared trajectory error</title>
+<desc id="desc">The onboard streams and calibration produce a graph. An optimiser estimates the team's trajectories. A separate optical reference is used for scoring. S6 changes message delivery during replay of S4.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#466579"/></marker>
+  <style>text{font-family:Arial,Helvetica,sans-serif;fill:#142f43;font-size:16px}.h{font-weight:bold;font-size:20px}.s{font-size:14px;fill:#476174}.k{font-size:13px;fill:#006c71;letter-spacing:1.5px;font-weight:bold}.link{fill:none;stroke:#466579;stroke-width:2;marker-end:url(#arrow)}</style>
+</defs>
+<rect width="1000" height="291" rx="12" fill="#f5f8fa"/>
+<g fill="white" stroke="#c8d7e0"><rect x="20" y="23" width="225" height="127" rx="8"/><rect x="281" y="23" width="208" height="127" rx="8"/><rect x="525" y="23" width="202" height="127" rx="8"/></g>
+<rect fill="#deefec" x="763" y="23" width="217" height="127" rx="8"/>
+<g transform="translate(37,50)"><text class="k">01   RECORD</text><text class="h" y="31">Onboard sensors</text><text y="60">RGB-D, IMU, LiDAR</text><text y="82">and wheel odometry</text></g>
+<g transform="translate(298,50)"><text class="k">02   RELATE</text><text class="h" y="31">Pose graph</text><text y="60">Motion, tags and</text><text y="82">scan matches</text></g>
+<g transform="translate(542,50)"><text class="k">03   ESTIMATE</text><text class="h" y="31">Shared map</text><text y="60">One trajectory</text><text y="82">per robot</text></g>
+<g transform="translate(780,50)"><text class="k">04   EVALUATE</text><text class="h" y="31">Team error</text><text y="60">One alignment for</text><text y="82">a connected team</text></g>
+<path class="link" d="M245 86h34"/><path class="link" d="M489 86h34"/><path class="link" d="M727 86h34"/>
+<path class="link" d="M442 193H870V152"/><text x="33" y="199" class="h">OptiTrack</text><text x="149" y="199">Independent reference trajectories</text>
+<path d="M22 227H978" stroke="#c8d7e0"/>
+<text x="33" y="265" class="k">S6 REPLAY</text><text x="149" y="265">Use the three ten-robot S4 recordings and vary message delivery during estimation.</text>
+</svg>
