@@ -2,8 +2,7 @@
 
 agv2_ws/src/agv_bringup/calibration/lidar/sessions.json lists MoCap sessions, each with its calibration file (written
 by scripts/calibration/lidar_mocap_calib.py). The lidar heading is fitted against MoCap truth, and the truth heading
-convention differed between sessions (1-3 Dec: 3 Dec supervisor offsets; 7 Dec: marker-plate offsets; see
-publication/METHODOLOGY.md section 2), so a run must use its own session's file. Rules, in order:
+convention differed between sessions (1-3 Dec: 3 Dec supervisor offsets; 7 Dec: marker-plate offsets), so a run must use its own session's file. Rules, in order:
 
  1. session: the one whose valid interval contains the run's scan times;
  2. independence: if the run is one of that file's recordings (its scans overlap the recording window), the robot's

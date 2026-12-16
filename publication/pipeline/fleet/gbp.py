@@ -728,7 +728,7 @@ def _build(package: Path, robots, out_root: Path, cfg: dict):
             for a in names:
                 t0_s, t1_s = float(scans[a]["t_ns"][0]) / 1e9, float(scans[a]["t_ns"][-1]) / 1e9
                 h = lidar_cal.lidar_in_front_end(a, t0_s, t1_s, fe)
-                if h is None and cfg["lidar_other_sessions"]:   # no independent same-session value (METHODOLOGY 4)
+                if h is None and cfg["lidar_other_sessions"]:   # no independent same-session value
                     h = lidar_cal.lidar_in_front_end_other_sessions(a, t0_s, t1_s, fe)
                 if h is not None:
                     fixed[a] = h

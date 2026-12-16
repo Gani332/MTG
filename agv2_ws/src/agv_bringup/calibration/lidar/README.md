@@ -44,7 +44,7 @@ and adds agv110 (provisional).
 
 All robots use the normal beam order (no mirror). The lidar position stays at the CAD mount, (0.065, 0) m.
 
-**8 Dec 2026**, `lidar_heading_mocap_session_20261208.json`: six recordings, S4 with 10 robots runs 1–3 and S7 runs 1–3 (`rtabmap_vo` front end, plate-convention truth from `truth_build.py`). agv103's 8 Dec truths were corrected by +179.5° before this fit (its Motive asset was re-made for 8 Dec; METHODOLOGY §4), so this file is valid only against those corrected truths.
+**8 Dec 2026**, `lidar_heading_mocap_session_20261208.json`: six recordings, S4 with 10 robots runs 1–3 and S7 runs 1–3 (`rtabmap_vo` front end, plate-convention truth from `truth_build.py`). agv103's 8 Dec truths were corrected by +179.5° before this fit (its Motive asset was re-made for 8 Dec), so this file is valid only against those corrected truths.
 
 | Robot | Heading | Scan pairs | Largest change when one run is left out |
 |---|---|---|---|
@@ -75,7 +75,7 @@ Against 7 Dec, every robot moved −1.19° to +0.10°. agv109 and agv110 get the
 | agv112 | 178.56° | 493 | 0.16° |
 | agv114 | 182.80° | 695 | 0.08° |
 
-Against the S5-only fit every robot moved ≤ 0.81° (agv112 −0.81°, agv111 +0.67°, the rest ≤ 0.48°). Against 8 Dec every robot is within 1.9° (agv109 +1.89°, the rest within 1.06°). agv100 is 178.78° under the travel+crab offset (−92.9°); the S5-only fit read 179.06°, against 175.34° under the controller's −89.177° (METHODOLOGY §4, check 2).
+Against the S5-only fit every robot moved ≤ 0.81° (agv112 −0.81°, agv111 +0.67°, the rest ≤ 0.48°). Against 8 Dec every robot is within 1.9° (agv109 +1.89°, the rest within 1.06°). agv100 is 178.78° under the travel+crab offset (−92.9°); the S5-only fit read 179.06°, against 175.34° under the controller's −89.177°.
 
 **Why per session.** For the six robots in both sessions, the heading moved by +0.65° (agv100), +1.57° (agv101),
 +3.51° (agv103), +4.91° (agv105), −1.93° (agv111) and +1.76° (agv114), while leaving any run out moves it by under
@@ -83,8 +83,7 @@ Against the S5-only fit every robot moved ≤ 0.81° (agv112 −0.81°, agv111 +
 sign and similar size (+0.3°, +1.5°, +3.2°, +6.3°, −1.3°, +3.3°). **Corrected 8 Dec:** this is not a MoCap change.
 The 1–3 Dec truth uses the 3 Dec supervisor's forward offsets and was never re-expressed; the 7 Dec truth uses the
 marker-plate offsets. The difference between them (−0.1, −0.8, −2.4, −6.5, +1.6, −2.7°) accounts for the shift:
-re-expressing the 3 Dec per-run fits cuts the mean gap to 7 Dec from 2.3° to 1.2° (camera: 3.0° to 0.9°). See
-`publication/METHODOLOGY.md` §2. The 1–3 Dec file is therefore valid only against the uncorrected 1–3 Dec truth.
+re-expressing the 3 Dec per-run fits cuts the mean gap to 7 Dec from 2.3° to 1.2° (camera: 3.0° to 0.9°). The 1–3 Dec file is therefore valid only against the uncorrected 1–3 Dec truth.
 
 ## Use
 

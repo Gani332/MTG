@@ -5,10 +5,13 @@ import json
 from pathlib import Path
 
 import numpy as np
-from mcap.reader import SeekingReader
+from mcap.reader import NonSeekingReader, SeekingReader
 from mcap_ros2.decoder import DecoderFactory
 
-from gazebo_ros2_mcap import ALIGNED, COLOR_INFO, RGB, SENSOR, records, seconds_to_ns
+RGB = "/camera/color/image_raw"
+ALIGNED = "/camera/aligned_depth_to_color/image_raw"
+COLOR_INFO = "/camera/color/camera_info"
+SENSOR = "sensor_msgs/msg/"
 
 
 RAW_DEPTH = "/camera/depth/image_rect_raw"
@@ -25,11 +28,38 @@ def stamp_ns(msg):
     return value
 
 
+def records(source, profile, topics, window_ns=None, start_offset_ns=0):
+    with source.open("rb") as stream:
+        reader = NonSeekingReader(stream, validate_crcs=True, record_size_limit=64 * 1024**2)
+        if reader.get_header().profile != profile:
+            raise ValueError(f"{source}: expected MCAP profile {profile}")
+        stream.seek(0)
+        reader = NonSeekingReader(stream, validate_crcs=True, record_size_limit=64 * 1024**2)
+        start = None
+        for schema, channel, record in reader.iter_messages(topics=topics, log_time_order=False):
+            if start is None:
+                start = record.log_time + start_offset_ns
+            if record.log_time < start:
+                continue
+            if window_ns is not None and record.log_time >= start + window_ns:
+                break
+            yield schema, channel, record
+
+
+def seconds_to_ns(value):
+    import math
+
+    seconds = float(value)
+    if not math.isfinite(seconds) or seconds < 0.001:
+        raise argparse.ArgumentTypeError("window must be finite and at least 1 ms")
+    return round(seconds*10**9)
+
+
 def select_depth(path, extrinsics_from_tf=False, topic_map=None):
     with path.open("rb") as stream:
         reader = SeekingReader(stream, record_size_limit=64 * 1024**2)
         if reader.get_header().profile != "ros2":
-            raise ValueError("expected ROS 2 MCAP; convert Gazebo data first")
+            raise ValueError("expected ROS 2 MCAP")
         summary = reader.get_summary()
     if summary is None or summary.statistics is None:
         raise ValueError("expected a finalized MCAP with a topic summary")

@@ -9,9 +9,8 @@ so like the lidar calibration there is **one file per MoCap session** (`sessions
 
 The fleet back ends (GBP, ADMM, MESA) express lidar scan matches in the front end's planar frame. The lidar heading
 they need is `lidar heading (../lidar) - this heading`. Both are measured against the same MoCap forward direction,
-so the truth heading convention, which differed between sessions (METHODOLOGY §2), cancels: lidar minus camera agrees between the two
-sessions to within 0.06–1.57° (RMS about 0.9°), while either alone moved by up to 6.1°. See
-`publication/METHODOLOGY.md` §4.
+so the truth heading convention, which differed between sessions, cancels: lidar minus camera agrees between the two
+sessions to within 0.06–1.57° (RMS about 0.9°), while either alone moved by up to 6.1°.
 
 ## Sessions
 
@@ -49,7 +48,7 @@ registry, as the lidar file).
 | agv112 | +0.10° | 150 | 0.40° |
 | agv114 | -0.57° | 170 | 0.72° |
 
-**8 Dec 2026**, `camera_yaw_mocap_session_20261208.json`: six recordings, S4 with 10 robots runs 1–3 and S7 runs 1–3 (`rtabmap_vo` front end, plate-convention truth from `truth_build.py`). agv103's 8 Dec truths were corrected by +179.5° before this fit (its Motive asset was re-made for 8 Dec; METHODOLOGY §4), so this file is valid only against those corrected truths.
+**8 Dec 2026**, `camera_yaw_mocap_session_20261208.json`: six recordings, S4 with 10 robots runs 1–3 and S7 runs 1–3 (`rtabmap_vo` front end, plate-convention truth from `truth_build.py`). agv103's 8 Dec truths were corrected by +179.5° before this fit (its Motive asset was re-made for 8 Dec), so this file is valid only against those corrected truths.
 
 | Robot | Heading | Pairs | Largest change when one run is left out |
 |---|---|---|---|
@@ -80,7 +79,7 @@ Against 7 Dec, the cameras moved −1.68° to +1.53° (agv103 compared after its
 | agv112 | +0.45° | 421 | 0.20° |
 | agv114 | +0.40° | 427 | 0.11° |
 
-Against the S5-only fit the largest changes are agv103 +2.47°, agv105 +1.74°, agv114 +0.80° and agv100 +0.76°; the S5-only fit had caught the low end of a within-day spread (agv103's own-run fits range −5.50° to +4.13° over the nine runs; METHODOLOGY §3).
+Against the S5-only fit the largest changes are agv103 +2.47°, agv105 +1.74°, agv114 +0.80° and agv100 +0.76°; the S5-only fit had caught the low end of a within-day spread (agv103's own-run fits range −5.50° to +4.13° over the nine runs).
 
 ## Use
 
