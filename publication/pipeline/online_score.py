@@ -45,7 +45,7 @@ def load_snapshots(d):
 
 def truth_xy(truth, reg, robot, frame="camera"):
     tg, gxy, gyaw = evaluate.load_truth(truth, robot)
-    dx, dy = reg["robots"][robot]["lever_arm_from_pivot_m"][frame]
+    dx, dy = evaluate.reference_arms(reg, robot, truth)[frame]
     return tg, gxy + np.stack([np.cos(gyaw) * dx - np.sin(gyaw) * dy, np.sin(gyaw) * dx + np.cos(gyaw) * dy], 1)
 
 

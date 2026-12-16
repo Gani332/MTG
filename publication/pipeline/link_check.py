@@ -71,7 +71,7 @@ def check(graph, truth_dir, registry, tols, gap_ns=200_000_000):
     truth = {}
     for r in graph["robots"]:
         try:
-            truth[r] = truth_sensor(truth_dir, r, reg[r]["lever_arm_from_pivot_m"][graph["frame"][r]])
+            truth[r] = truth_sensor(truth_dir, r, evaluate.reference_arms(reg, r, truth_dir)[graph["frame"][r]])
         except SystemExit:
             truth[r] = None
     rows = []

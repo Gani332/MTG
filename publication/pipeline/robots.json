@@ -132,7 +132,22 @@
      "motive_id": 16,
      "geometry_sha256_prefix": "96bba980",
      "forward_yaw_offset_deg": -92.9,
-     "source": "asset rebuilt 10 Dec (ID 45 -> 44 -> 16); controller used -89.177 (set parked by eye). Check 1: Riyaadh travel fit -93.64 plus agv100's crab angle (-0.2..-0.8 deg on all earlier truths) = -92.9. Check 2: lidar heading on S5 10 Dec runs 1-3 is 3.0 deg below 7/8 Dec with -89.177, i.e. about -92.2; agrees within 0.7. Lever arm from the old asset: spin-centre re-check pending"
+     "source": "asset rebuilt 10 Dec (ID 45 -> 44 -> 16); controller used -89.177 (set parked by eye). Check 1: Riyaadh travel fit -93.64 plus agv100's crab angle (-0.2..-0.8 deg on all earlier truths) = -92.9. Check 2: lidar heading on S5 10 Dec runs 1-3 is 3.0 deg below 7/8 Dec with -89.177, i.e. about -92.2; agrees within 0.7. Lever arm: scoring uses reference_lever_arm_from_pivot_m below (16 Dec)",
+     "reference_lever_arm_from_pivot_m": {
+      "camera": [
+       0.0456,
+       0.0063
+      ],
+      "base": [
+       -0.1224,
+       0.0063
+      ],
+      "imu": [
+       -0.1574,
+       0.0063
+      ]
+     },
+     "reference_lever_arm_source": "2026-12-16 (Omar + Riyaadh): evaluation reference only (pipeline.evaluate.reference_arms); the rebuild moved the Motive origin, not the sensors or tag cube, so lever_arm_from_pivot_m (graph geometry, fleet/gbp.py) is unchanged. Origin located by Riyaadh's plate fit of the 10 Dec model definition (S5-08-01 373c7ff9b152, MRSLAM review_373c7ff9b152; max marker residual 0.77 mm): camera (45.6, +6.3) mm. Spin centre at the fleet chassis position: plate fit vs spin-centre registry on unchanged assets agv101 -3.6, agv111 +3.8, agv114 +0.4 mm (mean +0.2). base/imu keep the registry's camera-relative offsets (-168, -203 mm). Sensitivity: 52.5 mm forward (old 69 mm minus the 16.5 mm turn-centre shift across the rebuild) changes team ATE by <= 1.1 mm outside Swarm-SLAM. No spin data exists for this asset."
     }
    ]
   },
@@ -238,7 +253,7 @@
      ],
      "motive_id": 39,
      "forward_yaw_offset_deg": 0.873,
-     "source": "asset rebuilt 10 Dec after a marker issue; controller value (Riyaadh, S5 staging 0f3967654bf4). Check 2 (lidar heading vs MoCap, S5 10 Dec runs 1-3) agrees within 0.5 deg; Riyaadh travel fit +2.96 not supported. Lever arm from the old asset: spin-centre re-check pending"
+     "source": "asset rebuilt 10 Dec after a marker issue; controller value (Riyaadh, S5 staging 0f3967654bf4). Check 2 (lidar heading vs MoCap, S5 10 Dec runs 1-3) agrees within 0.5 deg; Riyaadh travel fit +2.96 not supported. Lever arm from the old asset kept (16 Dec): turn-centre fit shows no forward shift across the rebuild (S2 -126 vs S5/S3B -124..-127 mm); Riyaadh plate fit (49.2, -4.5) mm is within that method's error"
     }
    ]
   },
