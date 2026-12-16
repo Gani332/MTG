@@ -4,7 +4,7 @@ RUNTIME "vanilla". Built in swarmslam.sif (Ubuntu 22.04) by runtime/orbslam3_bui
 OpenCV 4.5 build fixes, viewer disabled in the example. No algorithm change; default ORB-SLAM3 RGB-D behaviour
 including its own loop closure and bundle adjustment, so it is a complete single-robot SLAM baseline (not a front end).
 Input: the shared cleaned RGB-D export, unflipped (ORB features are rotation invariant), colour intrinsics from the
-recording, depth in mm. Settings come from sim_bench/orb_input.py (the S1/S3 pilot recipe) with Camera.fps from the
+recording, depth in mm. Settings come from orb_input.py (the S1/S3 pilot recipe) with Camera.fps from the
 export.
 Output: CameraTrajectoryEuRoC.txt (upstream System::SaveTrajectoryEuRoC, added to the example's saves): every tracked
 frame of the LARGEST map, final optimised poses (offline result), camera pose in that map's frame, mapped back to the
@@ -27,7 +27,7 @@ NAME = "orbslam3"
 INPUTS = ("rgbd",)
 RUNTIME = "vanilla"
 PUB = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(PUB / "sim_bench"))
+sys.path.insert(0, str(PUB))
 from orb_input import prepare  # noqa: E402
 
 

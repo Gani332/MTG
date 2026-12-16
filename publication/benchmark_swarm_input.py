@@ -33,7 +33,7 @@ def digest(path):
 
 def agent_inputs(slot, rgbd, odom, agent_id):
     if not re.fullmatch(r"r[0-9]{2}", slot):
-        raise ValueError("invalid Gazebo slot")
+        raise ValueError("invalid robot slot")
     intrinsics = [float(v) for v in (rgbd/"calibration.txt").read_text().split()]
     if len(intrinsics) != 6 or not all(math.isfinite(v) for v in intrinsics):
         raise ValueError("missing pinhole calibration")

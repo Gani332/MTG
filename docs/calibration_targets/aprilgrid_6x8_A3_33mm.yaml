@@ -1,0 +1,5 @@
+target_type: aprilgrid
+tagCols: 6
+tagRows: 8
+tagSize: 0.033    # metres; measure the print (6-column span = 7.5 x tagSize) and correct if needed
+tagSpacing: 0.3   # gap / tagSize; does not change with scaling

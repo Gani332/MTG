@@ -172,7 +172,7 @@ def team_poses(method_dir, truth_dir, robots, align, reg, cfg):
     per, A, B, owner, k = {}, [], [], [], 0
     for r, (t, P, Q, meta) in loaded.items():
         n = len(t); exy, eyaw = xy_all[k:k + n], yaw_all[k:k + n]; k += n
-        arms = reg["robots"][r]["lever_arm_from_pivot_m"]
+        arms = E.reference_arms(reg, r, truth_dir)
         exy, eyaw = M.to_base(exy, eyaw, arms[meta["frame"]], arms["base"])
         tg, gxy, gyaw = E.load_truth(truth_dir, r)
         gxy, gyaw = M.to_base(gxy, gyaw, [0.0, 0.0], arms["base"])

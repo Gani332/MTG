@@ -88,7 +88,7 @@ class FastMatchesCore(unittest.TestCase):
     # Unloaded GBP is only compared on loop-free graphs (one robot, odometry chain): on loopy graphs with
     # nearly singular factor blocks it is chaotic, and 1e-16 rounding differences between batched and per-matrix
     # LAPACK grow without bound (both engines then disagree with themselves under any reordering). Every reported
-    # run uses diagonal loading (METHODOLOGY), which is compared on the full loopy graphs below.
+    # run uses diagonal loading, which is compared on the full loopy graphs below.
     def test_plain_chain(self):
         for seed in range(3):
             g = random_graph(seed)

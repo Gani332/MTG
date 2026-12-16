@@ -24,6 +24,7 @@ import csv
 import json
 import math
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +51,27 @@ def load_truth(truth_dir, robot):
         raise SystemExit(f"no truth for {robot}")
     o = np.argsort(t, kind="stable")
     return np.asarray(t, np.int64)[o], np.asarray(xy)[o], np.asarray(yaw)[o]
+
+
+def reference_arms(reg, robot, truth_dir):
+    """Lever arms (sensor origins relative to the MoCap pivot) for placing the MoCap REFERENCE of one recording.
+
+    A robots.json `mocap_assets` entry whose UTC validity contains the recording's evaluation window may carry its own
+    `reference_lever_arm_from_pivot_m`: used when a Motive rigid body was rebuilt (its origin moved on the robot) while
+    the physical sensors and tag cube did not. Otherwise the robot's `lever_arm_from_pivot_m`. Scoring code uses this;
+    graph code (fleet/gbp.py, fleet/online.py) keeps `lever_arm_from_pivot_m` as physical tag/sensor geometry."""
+    rr = reg["robots"][robot] if "robots" in reg else reg[robot]
+    refs = [a for a in rr.get("mocap_assets") or [] if a.get("reference_lever_arm_from_pivot_m")]
+    if not refs:
+        return rr["lever_arm_from_pivot_m"]
+    t0, t1 = window(Path(truth_dir))
+    for a in refs:
+        ref = a["reference_lever_arm_from_pivot_m"]
+        lo, hi = (None if v is None else datetime.fromisoformat(v).replace(tzinfo=timezone.utc).timestamp() * 1e9
+                  for v in a["valid_utc"])
+        if (lo is None or lo <= t0) and (hi is None or t1 <= hi):
+            return ref
+    return rr["lever_arm_from_pivot_m"]
 
 
 def window(truth_dir):
@@ -126,7 +148,7 @@ def main(argv=None):
     t, P, Q, meta = tum.read(a.traj)
     robot, frame = meta["robot"], meta["frame"]
     reg = json.loads(a.registry.read_text())
-    dx, dy = reg["robots"][robot]["lever_arm_from_pivot_m"][frame]
+    dx, dy = reference_arms(reg, robot, a.truth)[frame]
     tg, gxy, gyaw = load_truth(a.truth, robot)
     c, s = np.cos(gyaw), np.sin(gyaw)
     gxy = gxy + np.stack([c * dx - s * dy, s * dx + c * dy], 1)
@@ -246,7 +268,7 @@ def team(traj_dirs, truth_dir, registry, out, tolerance_ms=250.0):
     for (t, P, Q, meta) in loaded:
         n = len(t); exy = xy_all[k:k + n]; k += n
         robot = meta["robot"]
-        dx, dy = reg["robots"][robot]["lever_arm_from_pivot_m"][meta["frame"]]
+        dx, dy = reference_arms(reg, robot, truth_dir)[meta["frame"]]
         tg, gxy, gyaw = load_truth(truth_dir, robot)
         gxy = gxy + np.stack([np.cos(gyaw) * dx - np.sin(gyaw) * dy, np.sin(gyaw) * dx + np.cos(gyaw) * dy], 1)
         bad = np.zeros(len(grid), bool)

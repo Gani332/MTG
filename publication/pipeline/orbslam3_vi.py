@@ -22,7 +22,7 @@ import yaml
 
 PUB = Path(__file__).resolve().parents[1]
 REPO_CALIB = PUB.parent / "agv2_ws" / "src" / "agv_bringup" / "calibration"
-sys.path.insert(0, str(PUB / "sim_bench"))
+sys.path.insert(0, str(PUB))
 from orb_input import prepare  # noqa: E402
 
 AXES = {"x": 0, "y": 1, "z": 2}

@@ -35,7 +35,7 @@ from collections import defaultdict
 
 import numpy as np
 
-ROUND_S = 0.1          # one solver round = 100 ms of link time (assumption, METHODOLOGY S6)
+ROUND_S = 0.1          # one solver round = 100 ms of link time (assumption)
 CHANGE_REL = 1e-9      # send-on-change threshold, relative max-abs difference
 FLOAT_BYTES = 8
 
