@@ -1,0 +1,8 @@
+run,mode,positions,pairs,largest_group
+1,all,1258,18,8
+1,first20,830,16,8
+1,existing_pairs,1256,16,8
+2,all,1042,16,8
+2,first20,720,16,8
+3,all,1157,16,8
+3,first20,764,16,8

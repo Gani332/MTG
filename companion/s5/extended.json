@@ -1,0 +1,1 @@
+{"solver": "consensus ADMM", "iterations": 775, "primal_residual": 8.227444803932116e-05, "dual_residual": 9.990081432104114e-05, "converged": true, "rho_final": 0.125, "agents": 8, "separator_variables": 553, "local_steps": 2}

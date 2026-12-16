@@ -1,0 +1,7 @@
+run,mode,positions,pairs,largest_group
+1,all,725,17,8
+1,within_rows,683,10,4
+2,all,704,16,8
+2,within_rows,670,10,4
+3,all,747,17,8
+3,within_rows,719,10,4

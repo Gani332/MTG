@@ -1,0 +1,115 @@
+id,window,kind,size,slots,robots,nested,groups,largest,connected,balanced
+S4-02-02,motion,any,2,1 10,agv101 agv105,True,1 | 10,1,0,True
+S4-02-02,motion,without_lidar,2,1 10,agv101 agv105,True,1 | 10,1,0,True
+S4-02-02,motion,tags,2,1 10,agv101 agv105,True,1 | 10,1,0,True
+S4-02-02,archived,any,2,1 10,agv101 agv105,True,1 | 10,1,0,True
+S4-02-02,archived,without_lidar,2,1 10,agv101 agv105,True,1 | 10,1,0,True
+S4-02-02,archived,tags,2,1 10,agv101 agv105,True,1 | 10,1,0,True
+S4-04-02,motion,any,4,1 4 7 10,agv101 agv106 agv111 agv112,True,1 4 | 7 10,2,0,True
+S4-04-02,motion,without_lidar,4,1 4 7 10,agv101 agv106 agv111 agv112,True,1 4 | 7 10,2,0,True
+S4-04-02,motion,tags,4,1 4 7 10,agv101 agv106 agv111 agv112,True,1 4 | 7 10,2,0,True
+S4-04-02,archived,any,4,1 4 7 10,agv101 agv106 agv111 agv112,True,1 4 | 7 10,2,0,True
+S4-04-02,archived,without_lidar,4,1 4 7 10,agv101 agv106 agv111 agv112,True,1 4 | 7 10,2,0,True
+S4-04-02,archived,tags,4,1 4 7 10,agv101 agv106 agv111 agv112,True,1 4 | 7 10,2,0,True
+S4-06-02,motion,any,6,1 2 4 7 9 10,agv101 agv103 agv105 agv106 agv111 agv112,True,1 2 4 7 9 10,6,1,True
+S4-06-02,motion,without_lidar,6,1 2 4 7 9 10,agv101 agv103 agv105 agv106 agv111 agv112,True,1 2 4 7 9 10,6,1,True
+S4-06-02,motion,tags,6,1 2 4 7 9 10,agv101 agv103 agv105 agv106 agv111 agv112,True,1 2 4 7 9 10,6,1,True
+S4-06-02,archived,any,6,1 2 4 7 9 10,agv101 agv103 agv105 agv106 agv111 agv112,True,1 2 4 7 9 10,6,1,True
+S4-06-02,archived,without_lidar,6,1 2 4 7 9 10,agv101 agv103 agv105 agv106 agv111 agv112,True,1 2 4 7 9 10,6,1,True
+S4-06-02,archived,tags,6,1 2 4 7 9 10,agv101 agv103 agv105 agv106 agv111 agv112,True,1 2 4 7 9 10,6,1,True
+S4-08-01,motion,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv103 agv105 agv106 agv111 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-08-01,motion,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv103 agv105 agv106 agv111 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-08-01,motion,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv103 agv105 agv106 agv111 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-08-01,archived,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv103 agv105 agv106 agv111 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-08-01,archived,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv103 agv105 agv106 agv111 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-08-01,archived,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv103 agv105 agv106 agv111 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,motion,any,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-01,motion,any,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-01,motion,any,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-01,motion,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,motion,any,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-01,motion,without_lidar,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-01,motion,without_lidar,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-01,motion,without_lidar,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-01,motion,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,motion,without_lidar,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-01,motion,tags,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-01,motion,tags,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-01,motion,tags,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-01,motion,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,motion,tags,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-01,archived,any,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-01,archived,any,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-01,archived,any,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-01,archived,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,archived,any,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-01,archived,without_lidar,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-01,archived,without_lidar,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-01,archived,without_lidar,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-01,archived,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,archived,without_lidar,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-01,archived,tags,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-01,archived,tags,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-01,archived,tags,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-01,archived,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-01,archived,tags,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-02,motion,any,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-02,motion,any,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 4 | 7 | 10,2,0,True
+S4-10-02,motion,any,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-02,motion,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-02,motion,any,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-02,motion,without_lidar,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-02,motion,without_lidar,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-02,motion,without_lidar,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-02,motion,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-02,motion,without_lidar,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-02,motion,tags,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-02,motion,tags,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-02,motion,tags,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-02,motion,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-02,motion,tags,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-02,archived,any,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-02,archived,any,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 4 | 7 | 10,2,0,True
+S4-10-02,archived,any,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-02,archived,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-02,archived,any,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-02,archived,without_lidar,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-02,archived,without_lidar,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-02,archived,without_lidar,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-02,archived,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-02,archived,without_lidar,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-02,archived,tags,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-02,archived,tags,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-02,archived,tags,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-02,archived,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-02,archived,tags,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-03,motion,any,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-03,motion,any,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 4 7 10,4,1,True
+S4-10-03,motion,any,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-03,motion,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-03,motion,any,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-03,motion,without_lidar,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-03,motion,without_lidar,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 4 7 | 10,3,0,True
+S4-10-03,motion,without_lidar,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-03,motion,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-03,motion,without_lidar,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-03,motion,tags,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-03,motion,tags,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-03,motion,tags,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-03,motion,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-03,motion,tags,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-03,archived,any,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-03,archived,any,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 4 7 10,4,1,True
+S4-10-03,archived,any,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-03,archived,any,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-03,archived,any,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-03,archived,without_lidar,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-03,archived,without_lidar,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 4 7 | 10,3,0,True
+S4-10-03,archived,without_lidar,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-03,archived,without_lidar,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-03,archived,without_lidar,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True
+S4-10-03,archived,tags,2,1 10,agv101 agv110,True,1 | 10,1,0,True
+S4-10-03,archived,tags,4,1 4 7 10,agv100 agv101 agv110 agv112,True,1 | 4 | 7 | 10,1,0,True
+S4-10-03,archived,tags,6,1 2 4 7 9 10,agv100 agv101 agv105 agv109 agv110 agv112,True,1 2 4 7 9 10,6,1,True
+S4-10-03,archived,tags,8,1 2 4 5 6 7 9 10,agv100 agv101 agv105 agv106 agv109 agv110 agv112 agv114,True,1 2 4 5 6 7 9 10,8,1,True
+S4-10-03,archived,tags,10,1 2 3 4 5 6 7 8 9 10,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,True,1 2 3 4 5 6 7 8 9 10,10,1,True

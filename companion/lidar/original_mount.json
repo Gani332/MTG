@@ -1,0 +1,63 @@
+{
+  "source": "Assembly.step",
+  "sha256": "25fd3e746bd4f750a2f1a604d534893bbce9be30889193abe7897eb71896c0ae",
+  "freecad_version": [
+    "1",
+    "0",
+    "2"
+  ],
+  "wheel_centres_step_mm": [
+    [
+      -201.2455630295,
+      66.81101145095771,
+      140.39802290018199
+    ],
+    [
+      -201.2455630295,
+      65.12047842955775,
+      -73.439569516108
+    ],
+    [
+      -398.7455630295,
+      65.12047842956775,
+      -73.439569516108
+    ],
+    [
+      -398.7455630295,
+      66.81101145095771,
+      140.39802290018199
+    ]
+  ],
+  "wheel_midpoint_step_mm": [
+    -299.9955630295,
+    65.96574494026024,
+    33.479226692036995
+  ],
+  "chassis_axes_rows_in_step": [
+    [
+      0.0,
+      0.007905439711097225,
+      0.9999687515232535
+    ],
+    [
+      1.0,
+      -5.0652235352619505e-14,
+      4.0044070597453e-16
+    ],
+    [
+      5.065381820727989e-14,
+      0.9999687515232535,
+      -0.007905439711097225
+    ]
+  ],
+  "scanner_rotor_surface_count": 30,
+  "rotor_xy_m": [
+    -0.0652555427173129,
+    -0.00013463666389651772
+  ],
+  "camera_product_origin_xy_m": [
+    -0.1325935556517082,
+    -0.00043010721710721425
+  ],
+  "convention": "Origin at four wheel centres in plan; camera side is negative x as in original mount configuration. Height and optical angle zero are not set by the rotor axis."
+}

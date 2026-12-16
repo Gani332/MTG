@@ -13,7 +13,7 @@ The residuals come from the triangulation fields in the profiles. Each assignmen
 
 ## Rebuilt bodies
 
-On 10 December AGV100 and AGV103 were rebuilt in Motive. The registry retains the earlier translations and assigns headings by acquisition time. Check the model definition with the date because Motive can reuse an ID. Positions below are relative to the marker pivot with forward and left positive.
+On 10 December AGV100 and AGV103 were rebuilt in Motive. The SLAM inputs retain the earlier translations. Headings depend on acquisition time. Check the model definition with the date because Motive can reuse an ID. Positions below are relative to the marker pivot with forward and left positive.
 
 | Robot | Motive ID | Heading correction | Registered x, y (mm) | Plate x, y (mm) | Planar difference |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -24,9 +24,13 @@ The plate fit uses the 18 mm grid, a nominal camera centre 168 mm ahead of the c
 
 An alternative check fits the apparent rotation centre from the marker path over S5 turns. At 10 Hz we smooth angular speed over 0.5 s, retain contiguous samples between 0.3 and 2 rad/s outside flagged gaps, and require at least 45° of net rotation with total span at most 2.15 rad. We solve for one fixed centre per turn and use the median across turns. The estimated forward offset ranges from 46.5 to 50.8 mm for AGV100 and 51.9 to 52.5 mm for AGV103 across the three recordings. Translation during a turn and wheel slip can bias these estimates, especially laterally. Full results for every robot appear in [spins.csv](../catalogue/spins.csv).
 
+## Evaluation reference for Table 4
+
+The 16 December scores use the plate offset for AGV100 (45.6 mm forward, 6.3 mm left) for the rebuilt body in S1-08-02, S1-08-03 and all six S3 and three S5 recordings. AGV103 retains its recorded offset. The correction applies only when scoring against OptiTrack. Keep the original sensor and tag geometry when running SLAM. In the corrected evaluation pipeline the reference comes from `reference_lever_arm_from_pivot_m` for this asset. The results catalogue and reviewer guide use the corrected scores.
+
 ## Effect on the reported score
 
-The [sensitivity table](../catalogue/sensitivity.csv) holds estimated trajectories, timestamps and headings fixed. It substitutes only the two alternative planar offsets in the optical reference and refits one rigid transform per team. The original scores are checked against the archive before comparison. Across 43 finite full-team solutions from 12 recordings, the median absolute change was 0.81 mm and the largest was 2.06 mm. Several solutions share a recording. These are sensitivity checks on existing outputs. An independent measurement of the mounted camera relative to the markers would be needed to establish absolute accuracy, including orientation. The published registry remains unchanged.
+The [sensitivity table](../catalogue/sensitivity.csv) holds estimated trajectories, timestamps and headings fixed. It substitutes only the two alternative planar offsets in the optical reference and refits one rigid transform per team. The original scores are checked against the archive before comparison. Across 43 finite full-team solutions from 12 recordings, the median absolute change was 0.81 mm and the largest was 2.06 mm. Several solutions share a recording. These are sensitivity checks on existing outputs. An independent measurement of the mounted camera relative to the markers would be needed to establish absolute accuracy, including orientation. This sensitivity experiment uses the original 14 December baseline for both robots.
 
 ## Reproduction
 

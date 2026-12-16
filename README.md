@@ -19,6 +19,7 @@ This reproduces **6.03 cm in Table 4b** from the included ADMM estimates and Opt
 | I want to… | Start with | Access needed |
 | --- | --- | --- |
 | Browse the paper’s results | Open [docs/reviewer.html](docs/reviewer.html) locally in a browser | This checkout |
+| Check Table 4 and Figures 11–19 | [Companion guide](companion/README.md) · [Table 4 scores](companion/benchmark_results.csv) · [All outcomes](companion/all_outcomes.csv) | This checkout |
 | Find one recording | `python3 mtg.py show S1-08-01` or [all 25 recordings](catalogue/recordings.csv) | This checkout |
 | Optimise the example graph | [Run the solver](#run-the-solver) | Python packages |
 | Use the prepared data | [Find the right files](docs/data.md) | Authorised project store or local copy |
@@ -30,13 +31,13 @@ This reproduces **6.03 cm in Table 4b** from the included ADMM estimates and Opt
 
 | Scenario | Question | Physical recordings | Results figure |
 | --- | --- | ---: | --- |
-| S1 · Encounters | Can later laps recover a missed encounter? | 3 | 11 |
-| S2 · Shared views | What connects robots on separate rows? | 3 | 12 |
-| S3 · Rendezvous | Does revisiting a shared viewpoint help? | 3 single + 3 repeated | 13 |
-| S4 · Fleet size | Which additional robots improve the map? | 7 | 14–16 |
-| S5 · Dynamic obstruction | What changes when a pedestrian crosses the scene? | 3 | 17 |
-| S6 · Communication | How do bandwidth, delay and loss affect a shared map? | Reuses S4 | 18 |
-| S7 · Coverage | Do further observations help after most of the room is mapped? | 3 | 19 |
+| [S1](companion/s1/README.md) · Encounters | Can later laps recover a missed encounter? | 3 | 11 |
+| [S2](companion/s2/README.md) · Shared views | What connects robots on separate rows? | 3 | 12 |
+| [S3](companion/s3/README.md) · Rendezvous | Does revisiting a shared viewpoint help? | 3 single + 3 repeated | 13 |
+| [S4](companion/s4/README.md) · Fleet size | Which additional robots improve the map? | 7 | 14–16 |
+| [S5](companion/s5/README.md) · Dynamic obstruction | What changes when a pedestrian crosses the scene? | 3 | 17 |
+| [S6](companion/s6/README.md) · Communication | How do bandwidth, delay and loss affect a shared map? | Reuses S4 | 18 |
+| [S7](companion/s7/README.md) · Coverage | Do further observations help after most of the room is mapped? | 3 | 19 |
 
 Each row of [recordings.csv](catalogue/recordings.csv) corresponds to one physical run. [communication.csv](catalogue/communication.csv) contains 75 replays of the three ten-robot S4 recordings. Keep solver status with each error. **NC** means the team remained disconnected, **D** indicates divergence and **†** marks a numerical estimate that reached the iteration limit.
 

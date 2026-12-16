@@ -1,0 +1,112 @@
+{
+  "recording_id": "S1-08-01",
+  "tag": "a03e9824d9f4",
+  "reference_status": "PROVISIONAL",
+  "reference_version": "plate_headings_20261208",
+  "reference_frame": "PCA-fitted from this run's MoCap poses; provisional pending the lab floor/axes check.",
+  "archive_name": "results_final_20261213.zip",
+  "member_sha256": {
+    "results_final/S1/2026-12-07_8robots_run1/truth/truth_floor.csv": "963605ef0e5b482b57e07104f54f93702087e6370f8af38cb4750bcb029668f5",
+    "results_final/S1/2026-12-07_8robots_run1/truth/truth_provenance.json": "542c0d66988d6aafa60830103887df3a79e0e0636e20351cf9d46e459df78ff2",
+    "results_final/S1/2026-12-07_8robots_run1/truth/gt_outages.json": "93e99009e3f0221a63088fba04e53e0d2162eaf872d6828517a750786519ddd5",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/team_agv100_agv101_agv103_agv105_agv106_agv111_agv112_agv114/team_result.json": "32e6c7ecd3e7612d57e2e4ae911a2cc19b67b0b0e679611eda531e09e021c40d",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv100/eval/result.json": "3a6b50fc35f8de4bc3461d9a15d81a6586fd1ab728da5c7969dec734d20a34ec",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv100/trajectory.tum": "f7e774fabab1dae144dfe842bd35f2b7e595326afe92cae11954f65777d8e300",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv101/eval/result.json": "fbc82d822b4ce32464303ac60910d138c0bf70a6189fc77881caaecc887ae96b",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv101/trajectory.tum": "dedc231b55be02cc37f568483e84be303aaed08cf3d888e8651a21fe80db3a25",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv103/eval/result.json": "66ff6a07dd035adfd68875d4d65b0346ff6bfaac06ef3c1815602b8bd30576bd",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv103/trajectory.tum": "b194b911d170a5ab7d51667ac64894c7d4924266b580691b36575585b1fb60f2",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv105/eval/result.json": "b94a48285045393b3d9e9bd0a9e934528d9207f8d552a9fb24358a574dd5907c",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv105/trajectory.tum": "f28c0dc256c583d95435c6b2bf5de4f19bd7c102877adbe4850ffdac83526e01",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv106/eval/result.json": "1b21e7561bd0831dea6339f8f6a16399f6ff1102dfffd34a6017a93c4dd2032a",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv106/trajectory.tum": "7526b14ec758f1b7ed152593e0bb53b6d3bb876f0d2a4b36f22f95c08898df22",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv111/eval/result.json": "850dfbecdde241f6af2bca3d2172be4a371bbbd50b4cb0b6df5e6d3dcc2ea123",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv111/trajectory.tum": "7d271e5203b224af6335a65cfb20861a641ca114af5855d3f56a279d04cbfcec",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv112/eval/result.json": "20ed2f25172e1bfd64e7f6067f8f77b41b53ac8b16ae76264f8272d26a31131e",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv112/trajectory.tum": "e26c0e3368184b8ad826d5789dd6920409582d0a366f89b23cfee1d2dd9ec338",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv114/eval/result.json": "45d389f405eaffde1313dcdb7d5cbd81d63c72da0c4520e5f96220f86610cd1d",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/agv114/trajectory.tum": "6f4afa4e5f844e380c80912598472eb6f02301fc6a72f258ae5c9c1d01288b28",
+    "results_final/S1/2026-12-07_8robots_run1/fleet/admm/graph.json": "93e1fb835707fec128db1b59c5a167434af2f07c0d69388d03859e76c3946346"
+  },
+  "benchmark": {
+    "gt_samples": 37448,
+    "matched_samples": 37431,
+    "sample_coverage": 0.9995460371715446,
+    "represented_robots": 8,
+    "eligible_robots": 8,
+    "planar_ate_rmse_m": 0.060301529456861076
+  },
+  "recomputed_ate_m": 0.06030152945686114,
+  "rotation_row_vectors": [
+    [
+      0.11751709689054549,
+      -0.9930708594750015
+    ],
+    [
+      0.9930708594750014,
+      0.11751709689054561
+    ]
+  ],
+  "translation_m": [
+    1.1655235729751865,
+    0.21903462833311138
+  ],
+  "lap_end_s": {
+    "agv100": [
+      99.1,
+      200.3,
+      297.8,
+      395.2
+    ],
+    "agv101": [
+      99.2,
+      200.1,
+      297.7,
+      395.1
+    ],
+    "agv103": [
+      97.3,
+      198.3,
+      295.6,
+      393.1
+    ],
+    "agv105": [
+      97.0,
+      197.9,
+      295.3,
+      392.8
+    ],
+    "agv106": [
+      98.6,
+      199.1,
+      296.7,
+      394.2
+    ],
+    "agv111": [
+      99.0,
+      200.0,
+      297.7,
+      394.9
+    ],
+    "agv112": [
+      98.8,
+      199.4,
+      297.2,
+      394.7
+    ],
+    "agv114": [
+      99.9,
+      200.9,
+      298.4,
+      395.9
+    ]
+  },
+  "pair_intervals_s": [
+    0,
+    99.9,
+    200.9,
+    298.4,
+    395.9,
+    480
+  ]
+}
