@@ -1,0 +1,80 @@
+diff --git a/ov_msckf/src/ros/ROS2Visualizer.h b/ov_msckf/src/ros/ROS2Visualizer.h
+--- a/ov_msckf/src/ros/ROS2Visualizer.h
++++ b/ov_msckf/src/ros/ROS2Visualizer.h
+@@ -25,6 +25,6 @@
+ #include <geometry_msgs/msg/pose_stamped.hpp>
+ #include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
+ #include <geometry_msgs/msg/transform_stamped.hpp>
+-#include <image_transport/image_transport.h>
++#include <sensor_msgs/msg/image.hpp>
+ #include <message_filters/subscriber.h>
+ #include <message_filters/sync_policies/approximate_time.h>
+@@ -147,4 +147,4 @@
+   // Our publishers
+-  image_transport::Publisher it_pub_tracks, it_pub_loop_img_depth, it_pub_loop_img_depth_color;
++  rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr pub_tracks, pub_loop_img_depth, pub_loop_img_depth_color;
+   rclcpp::Publisher<geometry_msgs::msg::PoseWithCovarianceStamped>::SharedPtr pub_poseimu;
+   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr pub_odomimu;
+diff --git a/ov_msckf/src/ros/ROS2Visualizer.cpp b/ov_msckf/src/ros/ROS2Visualizer.cpp
+--- a/ov_msckf/src/ros/ROS2Visualizer.cpp
++++ b/ov_msckf/src/ros/ROS2Visualizer.cpp
+@@ -42,7 +42,4 @@
+   // Setup our transform broadcaster
+   mTfBr = std::make_shared<tf2_ros::TransformBroadcaster>(node);
+ 
+-  // Create image transport
+-  image_transport::ImageTransport it(node);
+-
+   // Setup pose and path publisher
+@@ -65,5 +63,5 @@
+   // Our tracking image
+-  it_pub_tracks = it.advertise("trackhist", 2);
+-  PRINT_DEBUG("Publishing: %s\n", it_pub_tracks.getTopic().c_str());
++  pub_tracks = node->create_publisher<sensor_msgs::msg::Image>("trackhist", 2);
++  PRINT_DEBUG("Publishing: %s\n", pub_tracks->get_topic_name());
+ 
+   // Groundtruth publishers
+@@ -78,6 +76,6 @@
+   pub_loop_extrinsic = node->create_publisher<nav_msgs::msg::Odometry>("loop_extrinsic", 2);
+   pub_loop_intrinsics = node->create_publisher<sensor_msgs::msg::CameraInfo>("loop_intrinsics", 2);
+-  it_pub_loop_img_depth = it.advertise("loop_depth", 2);
+-  it_pub_loop_img_depth_color = it.advertise("loop_depth_colored", 2);
++  pub_loop_img_depth = node->create_publisher<sensor_msgs::msg::Image>("loop_depth", 2);
++  pub_loop_img_depth_color = node->create_publisher<sensor_msgs::msg::Image>("loop_depth_colored", 2);
+ 
+   // option to enable publishing of global to IMU transformation
+@@ -653,7 +650,7 @@
+   last_visualization_timestamp_image = _app->get_state()->_timestamp;
+ 
+   // Check if we have subscribers
+-  if (it_pub_tracks.getNumSubscribers() == 0)
++  if (pub_tracks->get_subscription_count() == 0)
+     return;
+ 
+   // Get our image of history tracks
+@@ -669,4 +666,4 @@
+ 
+   // Publish
+-  it_pub_tracks.publish(exl_msg);
++  pub_tracks->publish(*exl_msg);
+ }
+@@ -939,5 +936,5 @@
+   //======================================================
+   // Depth images of sparse points and its colorized version
+-  if (it_pub_loop_img_depth.getNumSubscribers() != 0 || it_pub_loop_img_depth_color.getNumSubscribers() != 0) {
++  if (pub_loop_img_depth->get_subscription_count() != 0 || pub_loop_img_depth_color->get_subscription_count() != 0) {
+ 
+     // Create the images we will populate with the depths
+@@ -990,9 +987,9 @@
+     header.frame_id = "cam0";
+     sensor_msgs::msg::Image::SharedPtr exl_msg1 =
+         cv_bridge::CvImage(header, sensor_msgs::image_encodings::TYPE_16UC1, depthmap).toImageMsg();
+-    it_pub_loop_img_depth.publish(exl_msg1);
++    pub_loop_img_depth->publish(*exl_msg1);
+     header.stamp = _node->now();
+     header.frame_id = "cam0";
+     sensor_msgs::msg::Image::SharedPtr exl_msg2 = cv_bridge::CvImage(header, "bgr8", depthmap_viz).toImageMsg();
+-    it_pub_loop_img_depth_color.publish(exl_msg2);
++    pub_loop_img_depth_color->publish(*exl_msg2);
+   }
+ }

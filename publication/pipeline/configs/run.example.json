@@ -1,0 +1,50 @@
+{
+  "package": "/path/to/raw/S1-08-01",
+  "out": "/path/to/work/S1-08-01",
+  "robots": [
+    "agv100",
+    "agv101",
+    "agv103",
+    "agv105",
+    "agv106",
+    "agv111",
+    "agv112",
+    "agv114"
+  ],
+  "algorithms": [
+    "rtabmap_vo",
+    "orbslam3",
+    "orbslam3_vi",
+    "slam_toolbox"
+  ],
+  "fleet_algorithms": [
+    "gbp",
+    "swarmslam"
+  ],
+  "preprocessing": {
+    "apriltag": {
+      "enabled": true,
+      "every_n_frames": 1
+    }
+  },
+  "adapter_cfg": {
+    "gbp": {
+      "landmark_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "lidar_loops": true,
+      "lidar": true
+    },
+    "swarmslam": {
+      "conditions": [
+        "off",
+        "on"
+      ],
+      "rate": 0.5,
+      "window_margin_s": 5
+    }
+  }
+}

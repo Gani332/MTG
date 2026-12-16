@@ -1,0 +1,85 @@
+# agv111 camera-to-external-IMU calibration (FINAL: factory intrinsics, lidar-filtered IMU, residual-matched noise; mean of two clips)
+robot: agv111
+date_utc: '2026-11-23'
+camera_serial: 234222301401 (D455, fw 5.17.3.10; agv111 had camera 224223133587 until at least 2026-11-09)
+method: Kalibr kalibr_calibrate_imu_camera (ethz-asl, commit 1f60227, ROS1 noetic in Docker) on two independent hand-held clips. Camera held at
+  its FACTORY intrinsics (images undistorted with the factory plumb_bob model, zero-distortion pinhole with the factory K). /imu notch-filtered
+  for the lidar line (zero phase). IMU noise = filtered worst-axis noise from the 8 h recording, scaled (gyro x1.35, accel x1.5) so Kalibr's normalised
+  residuals are ~1 (imu_input.yaml = ../agv111_kalibr_imu_matched.yaml).
+frames: {cam0: 'camera_color_optical_frame (D455 colour, /camera/color/image_raw, 640x480)', imu0: 'imu_link (external ISM330DHCX, /imu)'}
+factory_intrinsics:
+  fx_fy_cx_cy: [385.4475402832031, 384.99810791015625, 319.9716491699219, 238.62881469726562]
+  plumb_bob_k1_k2_p1_p2_k3: [-0.05479893460869789, 0.06654305011034012, -0.00036647776141762733, 0.0002780840150080621, -0.021060815081000328]
+  source: agv111_full6_20261121_173730 bag, /camera/color/camera_info (same camera as the clips)
+imu_noise_used:
+  gyroscope_noise_density: 0.000114
+  accelerometer_noise_density: 0.0047
+  gyroscope_random_walk: 7.859796818234352e-07
+  accelerometer_random_walk: 2.1848750991158934e-05
+  normalised_residuals_gyro_accel: [1.02, 1.01]
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame (Kalibr cam0 T_cam_imu), mean of clips
+  matrix:
+  - [-0.999957, -0.007048, -0.0061, -0.018359]
+  - [-0.00573, -0.051374, 0.998663, -0.001654]
+  - [-0.007352, 0.998655, 0.051331, -0.204815]
+  - [0.0, 0.0, 0.0, 1.0]
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link (Kalibr T_ic), mean of clips
+  matrix:
+  - [-0.999957, -0.00573, -0.007352, -0.019873]
+  - [-0.007048, -0.051374, 0.998655, 0.204325]
+  - [-0.0061, 0.998663, 0.051331, 0.012053]
+  - [0.0, 0.0, 0.0, 1.0]
+  translation_m: [-0.019873, 0.204325, 0.012053]
+  quaternion_xyzw: [-0.004638, 0.688704, 0.725028, -0.000455]
+timeshift_cam_imu_s: -0.022323
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu (camera stamps run ~22 ms late relative to the IMU)
+clip_agreement: {rotation_deg: 0.187, translation_mm: 2.93, timeshift_ms: 0.271}
+uncertainty: rotation ~0.2 deg and time shift ~0.3 ms (clip agreement; both move <= 0.08 deg / 0.03 ms across the three IMU noise settings); translation
+  ~+/-4 mm (moves up to 4.4 mm with the IMU noise setting, mostly z)
+repeatability: re-running Kalibr on the same clip gives identical output (tested)
+per_clip:
+  clip2:
+    T_cam_imu:
+    - [-0.999964, -0.005586, -0.006431, -0.018356]
+    - [-0.006132, -0.05201, 0.998628, -9.7e-05]
+    - [-0.005913, 0.998631, 0.051974, -0.204838]
+    - [0.0, 0.0, 0.0, 1.0]
+    timeshift_cam_imu_s: -0.022459
+    residuals: {reprojection_px_mean: 0.3353, gyro_rad_s_mean: 0.00177, accel_m_s2_mean: 0.07259, gyro_normalised_mean: 1.05224, accel_normalised_mean: 1.04698}
+  clip3:
+    T_cam_imu:
+    - [-0.999947, -0.008511, -0.005768, -0.018362]
+    - [-0.005329, -0.050736, 0.998698, -0.00321]
+    - [-0.008792, 0.998676, 0.050688, -0.204792]
+    - [0.0, 0.0, 0.0, 1.0]
+    timeshift_cam_imu_s: -0.022188
+    residuals: {reprojection_px_mean: 0.30471, gyro_rad_s_mean: 0.00165, accel_m_s2_mean: 0.06682, gyro_normalised_mean: 0.98322, accel_normalised_mean: 0.96378}
+comparison_unfiltered_noise:
+  translation_m: [-0.018526, 0.206551, 0.015614]
+  timeshift_cam_imu_s: -0.022352
+  clip_agreement: {rotation_deg: 0.308, translation_mm: 1.69, timeshift_ms: 0.173}
+  normalised_residuals_gyro_accel: [0.16, 0.17]
+  rotation_vs_final_deg: 0.076
+  translation_vs_final_mm: 4.41
+  what: 'IMU noise = unfiltered in-operation values (agv111_kalibr_imu.yaml: gyro 1.14e-3, accel 2.85e-2); normalised residuals ~0.16, i.e. the
+    IMU was trusted ~6x too little. Pushed in 59dfeac; superseded.'
+comparison_filtered_noise_unscaled:
+  translation_m: [-0.02023, 0.203959, 0.010192]
+  timeshift_cam_imu_s: -0.022326
+  clip_agreement: {rotation_deg: 0.206, translation_mm: 3.49, timeshift_ms: 0.269}
+  normalised_residuals_gyro_accel: [1.34, 1.5]
+  rotation_vs_final_deg: 0.01
+  translation_vs_final_mm: 1.93
+  what: IMU noise = filtered in-operation values from the 8 h recording (gyro 8.43e-5, accel 3.15e-3); normalised residuals 1.3-1.5, slightly
+    too optimistic during hand-held motion.
+comparison_kalibr_intrinsics:
+  what: same clips, intrinsics estimated by Kalibr from both clips (comparison_kalibr_intrinsics/); superseded
+  translation_m: [-0.018713, 0.205693, 0.016001]
+  timeshift_cam_imu_s: -0.02237
+  clip_agreement: {rotation_deg: 0.249, translation_mm: 1.84, timeshift_ms: 0.196}
+  why_not_used: Kalibr's intrinsics are not repeatable run to run (fx 386.9 vs 389.6 on a re-run, lever arm +/- ~2-3 mm) and differ from the camera_info
+    the dataset ships (cx 322.7 vs 320.0 tilts the rotation by ~0.35 deg).
+caveats: [Not yet validated end to end (VIO vs MoCap) and never driven; the rig was hand-held., Time shift held across two camera restarts within
+    one boot; untested across reboots or robots., Valid for this camera (234222301401) on this mount; a camera swap or remount needs a new calibration.]

@@ -1,0 +1,35 @@
+robot: agv103
+status: candidate_only_not_applied
+date_utc: '2026-11-30'
+method: Kalibr (stereolabs amd64 image) factory-intrinsics camera-IMU calibration; static-run lidar notch; per-clip camera-clock
+  slope correction; residual-matched filtered Allan noise (agv103 2026-11-27 model)
+source_clips: [/home/ubuntu/agv_data/kalibr_agv103_targeted2_20261130_113521, /home/ubuntu/agv_data/kalibr_agv103_vertical_20261130_121005]
+noise_file: pass2/imu.yaml
+noise_match_factors: {gyroscope_noise_density: 1.0, accelerometer_noise_density: 2.1826}
+frames: {camera: camera_color_optical_frame, imu: imu_link}
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - [-0.999777538, -0.020103103, 0.006382813, -0.0139957]
+  - [0.00615917, 0.011167135, 0.999918677, 0.007690705]
+  - [-0.020172746, 0.999735545, -0.011040832, -0.208089135]
+  - [0.0, 0.0, 0.0, 1.0]
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - [-0.999777538, 0.00615917, -0.020172746, -0.018237684]
+  - [-0.020103103, 0.011167135, 0.999735545, 0.207666865]
+  - [0.006382813, 0.999918677, -0.011040832, -0.009898225]
+  - [0.0, 0.0, 0.0, 1.0]
+  translation_mm: [-18.238, 207.667, -9.898]
+  quaternion_xyzw: [0.00490305, -0.710982684, -0.703130424, 0.009337625]
+timeshift_cam_imu_s: -0.021477574
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement: {rotation_deg: 0.2369, translation_mm: 0.75123, timeshift_ms: 1.80124}
+normalized_residuals_gyro_accel:
+  targeted2: [0.999750560871, 0.912842712791]
+  vertical: [1.06408033901, 1.05394932118]
+mean_reprojection_px: {targeted2: 0.332726242537, vertical: 0.364118224051}
+camera_clock_slope_ppm: {targeted2: -76.0, vertical: -73.4}
+caveat: 25 Nov clips 1/2 (weaker vertical excitation) differ from this pair by 5.8-7.8 mm, mostly in z; kept for reference,
+  not used. Do not use as runtime calibration without review.

@@ -1,0 +1,474 @@
+{
+ "about": "Per-robot geometry and calibration sources for pipeline adapters and the evaluator. Lever arms are sensor-frame origins relative to the MoCap pivot (marker centroid on the OptiTrack lid), in the robot body frame (x forward, y left), metres. Sources (2026-12-07, Omar approved): base forward = the robot's in-place spin centre fitted from MoCap on the 3 Dec S4/S5 spins (agrees with the plate geometry within 4 mm for agv100/101/105/114); base and camera lateral = the chassis centreline located by fitting each Motive rigid body to the lid's hole grid (plate_fit.py; the spin-centre lateral is sensitive to forward_yaw_offset errors), 0 where no Motive asset exists; camera = base + 0.168 m forward (corrected assembly, hardware/orkar_gazebo_assembly fb65343: camera origin 168 mm ahead of the chassis centre); imu = camera plus the Kalibr camera-in-IMU forward offset (fleet 0.207 m where no candidate). Robots without spin data (agv104, agv109) keep the 25 Nov fleet values (camera 0.047, base -0.136). Never read base->sensor transforms from the bags: their /tf_static is the old March CAD (camera 0.132 m BEHIND the base).",
+ "defaults": {
+  "lever_arm_from_pivot_m": {
+   "camera": [
+    0.047,
+    0.0
+   ],
+   "base": [
+    -0.136,
+    0.0
+   ],
+   "imu": [
+    -0.16,
+    0.0
+   ]
+  }
+ },
+ "cad_base_to_sensor": {
+  "about": "Nominal base_footprint (chassis centre on the floor; x forward, y left, z up) -> sensor, metres/radians, from CAD. Use only where an algorithm needs a base-to-sensor transform (2D lidar SLAM, odometry fusion); camera-IMU always comes from Kalibr. Never take these from the bags' /tf_static.",
+  "laser": {
+   "xyz": [
+    0.065,
+    0.0,
+    0.105
+   ],
+   "rpy": [
+    0.0,
+    0.0,
+    3.141593
+   ],
+   "source": "Position: myAGV CAD (publication/assets/cad/myagv_scene.json, ChassisPart29: built-in YDLidar X2 head, ring r 16.5-30.3 mm, centre x 64.7 mm, z 96.8-113.5 mm); built into the chassis, not mounted by us. Heading: the scan zero direction faces BACKWARDS, measured 179.1 / 179.3 / 178.2 deg on agv101 / agv108 / agv111 (S4 3dfca8cf339d, 2026-12-02) by pipeline.lidar's hand-eye calibration against each robot's own visual odometry (no MoCap). pipeline.lidar measures it per robot; this yaw is the nominal value only. Returns within 0.30 m are the robot's own chassis (beams within ~+-48 deg of the zero direction)"
+  },
+  "camera_link": {
+   "xyz": [
+    0.182,
+    0.0,
+    0.146
+   ],
+   "rpy": [
+    3.141593,
+    0.0,
+    0.0
+   ],
+   "source": "physical assembly (physical_profile/make_physical_assembly.py: bracket face at the chassis front edge 155.6 mm as installed, D455 housing x 155.6-181.6 mm, centre z 145.7 mm), upside down (roll pi). Hand-mounted: nominal only"
+  },
+  "imu_link": {
+   "xyz": [
+    -0.025,
+    0.0,
+    null
+   ],
+   "rpy": null,
+   "source": "Position: camera_link x minus the Kalibr camera-in-IMU forward offset (~0.207 m); height unknown. Orientation: nominal only, per robot from robots.<id>.imu_board: upright boards have IMU +y forward, +z up, +x to the robot's right (from agv111's Kalibr axes); 'upside_down' boards are rotated 180 deg about the forward axis (IMU z down, x to the left). For camera-IMU work always use the robot's Kalibr T_cam_imu, which already contains the board orientation.",
+   "R_base_imu_upright": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "R_base_imu_upside_down": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ]
+  }
+ },
+ "robots": {
+  "agv100": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.069,
+     -0.001
+    ],
+    "base": [
+     -0.099,
+     -0.001
+    ],
+    "imu": [
+     -0.134,
+     -0.001
+    ]
+   },
+   "kalibr": "ext_imu/agv100/kalibr_20261127_clockfix/candidate_clip1_clip3.yaml",
+   "imu_noise": "ext_imu/agv100/allan_20261126/agv100_kalibr_imu_filtered.yaml",
+   "note": "Kalibr candidate: clock-corrected clips 1+3 (0.26 deg / 3.8 mm / 3.0 ms; clip 3 slope assumed from clips 1-2); IMU board upside down",
+   "imu_board": {
+    "orientation": "upside_down",
+    "evidence": "gravity -9.82 m/s2 on IMU z; Kalibr rotation 179.6 deg from agv111 about IMU y",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = plate fit (Motive rigid body vs lid hole grid, 2026-12-07); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": -89.2,
+   "mocap_assets": [
+    {
+     "valid_utc": [
+      null,
+      "2026-12-10T12:04:05"
+     ],
+     "motive_id": 45,
+     "forward_yaw_offset_deg": -89.2,
+     "source": "plate fit (= mocap_forward_yaw_offset_deg)"
+    },
+    {
+     "valid_utc": [
+      "2026-12-10T12:04:05",
+      null
+     ],
+     "motive_id": 16,
+     "geometry_sha256_prefix": "96bba980",
+     "forward_yaw_offset_deg": -92.9,
+     "source": "asset rebuilt 10 Dec (ID 45 -> 44 -> 16); controller used -89.177 (set parked by eye). Check 1: Riyaadh travel fit -93.64 plus agv100's crab angle (-0.2..-0.8 deg on all earlier truths) = -92.9. Check 2: lidar heading on S5 10 Dec runs 1-3 is 3.0 deg below 7/8 Dec with -89.177, i.e. about -92.2; agrees within 0.7. Lever arm from the old asset: spin-centre re-check pending"
+    }
+   ]
+  },
+  "agv101": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.042,
+     0.003
+    ],
+    "base": [
+     -0.126,
+     0.003
+    ],
+    "imu": [
+     -0.183,
+     0.003
+    ]
+   },
+   "kalibr": "ext_imu/agv101/kalibr_20261127_rerun/candidate_clip1_clip2.yaml",
+   "imu_noise": "ext_imu/agv101/allan_20261126/agv101_kalibr_imu_filtered.yaml",
+   "note": "no committed camera-IMU candidate: inertial adapters blocked until one exists; Kalibr candidate from Riyaadh's 27 Nov rerun (camera 225 mm ahead of the IMU, like agv102)",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = plate fit (Motive rigid body vs lid hole grid, 2026-12-07); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": -33.8
+  },
+  "agv102": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.048,
+     0.0
+    ],
+    "base": [
+     -0.12,
+     0.0
+    ],
+    "imu": [
+     -0.18,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv102/kalibr_20261127_rerun/candidate_clip3_clip4.yaml",
+   "imu_noise": "ext_imu/agv102/allan_20261126/agv102_kalibr_imu_filtered.yaml",
+   "note": "camera sits ~20 mm further forward than the rest of the fleet (Kalibr y 228 mm); lidar degraded in S4 3dfca8cf339d (17 % valid returns vs 30-64 % on the others): excluded from lidar matching",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = design centreline (asset no longer in Motive, no plate fit); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset"
+  },
+  "agv103": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.044,
+     -0.008
+    ],
+    "base": [
+     -0.124,
+     -0.008
+    ],
+    "imu": [
+     -0.164,
+     -0.008
+    ]
+   },
+   "kalibr": "ext_imu/agv103/kalibr_20261130/candidate_targeted2_vertical.yaml",
+   "imu_noise": "ext_imu/agv103/allan_20261127/agv103_kalibr_imu_filtered.yaml",
+   "note": "lever arms: see lever_arm_source (7 Dec spin centre + plate fit); imu lever arm uses the registered Kalibr candidate (camera-in-IMU forward 0.208 m)",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = plate fit (Motive rigid body vs lid hole grid, 2026-12-07); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": -92.2,
+   "mocap_assets": [
+    {
+     "valid_utc": [
+      null,
+      "2026-12-08T00:00:00"
+     ],
+     "motive_id": 41,
+     "forward_yaw_offset_deg": -92.2,
+     "source": "plate fit (= mocap_forward_yaw_offset_deg)"
+    },
+    {
+     "valid_utc": [
+      "2026-12-08T00:00:00",
+      "2026-12-09T00:00:00"
+     ],
+     "motive_id": 41,
+     "forward_yaw_offset_deg": 87.3,
+     "source": "asset re-oriented after the 8 Dec OptiTrack recalibration (Riyaadh); travel-direction fit, 8 Dec truths corrected +179.5 deg (de61f3b, scripts/data/correct_truth_yaw.py); Riyaadh parked survey +86.832"
+    },
+    {
+     "valid_utc": [
+      "2026-12-10T00:00:00",
+      null
+     ],
+     "motive_id": 39,
+     "forward_yaw_offset_deg": 0.873,
+     "source": "asset rebuilt 10 Dec after a marker issue; controller value (Riyaadh, S5 staging 0f3967654bf4). Check 2 (lidar heading vs MoCap, S5 10 Dec runs 1-3) agrees within 0.5 deg; Riyaadh travel fit +2.96 not supported. Lever arm from the old asset: spin-centre re-check pending"
+    }
+   ]
+  },
+  "agv104": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.047,
+     0.0
+    ],
+    "base": [
+     -0.136,
+     0.0
+    ],
+    "imu": [
+     -0.163,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv104/kalibr_20261125_fixexp110/candidate_clip1_clip2.yaml",
+   "imu_noise": "ext_imu/agv104/allan_20261126/agv104_kalibr_imu_filtered.yaml",
+   "note": "Kalibr candidate from the 25 Nov fixed-exposure clips (agreement 0.145 deg / 1.70 mm / 1.27 ms); not clock-corrected",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   }
+  },
+  "agv105": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.045,
+     -0.005
+    ],
+    "base": [
+     -0.123,
+     -0.005
+    ],
+    "imu": [
+     -0.161,
+     -0.005
+    ]
+   },
+   "kalibr": "ext_imu/agv105/kalibr_20261201/candidate_clip1_clip2_trimStart10.yaml",
+   "imu_noise": "ext_imu/agv105/allan_20261209/agv105_kalibr_imu_filtered.yaml",
+   "note": "no Allan noise model yet (overnight static run pending); imu from Kalibr camera-in-IMU y 206.2 mm (candidate)",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = plate fit (Motive rigid body vs lid hole grid, 2026-12-07); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": -183.5,
+   "imu_noise_note": "2026-12-10: 8.00 h static capture 9-10 Dec (allan_20261209_190012; LaCie calibration/imu_noise_allan), 221.86 Hz, no gaps; lidar line 17.9 Hz notched. accel_z shows a slow 1-100 s wander (Allan bump, PSD rise below ~3 Hz) that inflates its Allan N to 7.9e-3; the filtered in-operation values used here (accel 4.03e-3, gyro 9.43e-5) are in the fleet range"
+  },
+  "agv108": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.062,
+     0.0
+    ],
+    "base": [
+     -0.106,
+     0.0
+    ],
+    "imu": [
+     -0.144,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv108/kalibr_20261127_rerun/candidate_clip1_clip2.yaml",
+   "imu_noise": "ext_imu/agv108/allan_20261126/agv108_kalibr_imu_filtered.yaml",
+   "note": "IMU board mounted flipped (reads z = -g; see imu_board); camera-IMU Kalibr = candidate from Riyaadh's 27 Nov rerun (registered 1984f46; its 180 deg rotation about IMU y carries the flip), so the inertial adapters run; lidar weak (few room returns): lidar heading from pooled sessions",
+   "imu_board": {
+    "orientation": "upside_down",
+    "evidence": "gravity -9.64 m/s2 on IMU z; Kalibr rotation 180.0 deg from agv111 about IMU y",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = design centreline (asset no longer in Motive, no plate fit); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": 1.8,
+   "mocap_forward_yaw_offset_check": "PROVISIONAL 2026-12-08: plate fit 25 Nov (rot 91.8 -> 1.8); S4 N=10 7 Dec (ff84fd347514) travel direction signed by wheel odometry: 1.47 deg (ported from the S4 N=10 registry 2026-12-08; the 7 Dec truth used this value)"
+  },
+  "agv109": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.047,
+     0.0
+    ],
+    "base": [
+     -0.136,
+     0.0
+    ],
+    "imu": [
+     -0.155,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv109/kalibr_20261130/candidate_clip3_vertical.yaml",
+   "imu_noise": "ext_imu/agv109/allan_20261127/agv109_kalibr_imu_filtered.yaml",
+   "note": "noise model from the 27 Nov static bag (re-analysed 2026-12-02 with the line-detector fix); Kalibr candidate pending choice of clips",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "mocap_forward_yaw_offset_deg": -160.0,
+   "mocap_forward_yaw_offset_check": "PROVISIONAL 2026-12-08: no plate fit (asset not in 25 Nov dump); S4 N=10 7 Dec (ff84fd347514) travel direction signed by wheel odometry: -159.97 deg (MAD 1.15, halves -160.00/-159.95) (ported from the S4 N=10 registry 2026-12-08; the 7 Dec truth used this value)",
+   "kalibr_note": "registered 2026-12-10 (Omar: use them to find out if they are usable); provisional, see the candidate file's source/clip_agreement"
+  },
+  "agv110": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.047,
+     0.0
+    ],
+    "base": [
+     -0.136,
+     0.0
+    ],
+    "imu": [
+     -0.16,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv110/kalibr_20261130/candidate_clip1_clip2.yaml",
+   "imu_noise": "ext_imu/agv110/allan_20261127/agv110_kalibr_imu_filtered.yaml",
+   "note": "PROVISIONAL 2026-12-08 for the 7 Dec S4 N=10 run: Kalibr candidate (kalibr_20261130) not reviewed, so visual-inertial jobs BLOCKED",
+   "lever_arm_source": "fleet values as for agv112: camera 0.047 and base -0.136 (25 Nov), imu = camera - 0.207 m; lateral 0",
+   "mocap_forward_yaw_offset_deg": -2.5,
+   "mocap_forward_yaw_offset_check": "PROVISIONAL 2026-12-08: 25 Nov plate fit (rot 169.0) matches no candidate within 8 deg (asset likely re-made); S4 N=10 7 Dec (ff84fd347514) travel direction signed by wheel odometry: -2.49 deg (MAD 1.08)",
+   "kalibr_note": "registered 2026-12-10 (Omar: use them to find out if they are usable); provisional, see the candidate file's source/clip_agreement"
+  },
+  "agv111": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.049,
+     0.009
+    ],
+    "base": [
+     -0.119,
+     0.009
+    ],
+    "imu": [
+     -0.155,
+     0.009
+    ]
+   },
+   "kalibr": "ext_imu/agv111/kalibr_20261123/T_cam_imu_agv111.yaml",
+   "imu_noise": "ext_imu/agv111/agv111_kalibr_imu_matched.yaml",
+   "note": "Kalibr height +12 mm is ~20 mm off the fleet; Omar: physically impossible. Use with care",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = plate fit (Motive rigid body vs lid hole grid, 2026-12-07); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": -87.5
+  },
+  "agv114": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.038,
+     -0.004
+    ],
+    "base": [
+     -0.13,
+     -0.004
+    ],
+    "imu": [
+     -0.169,
+     -0.004
+    ]
+   },
+   "kalibr": "ext_imu/agv114/kalibr_20261130/candidate_clip1b_vertical.yaml",
+   "imu_noise": "ext_imu/agv114/allan_20261126/agv114_kalibr_imu_filtered.yaml",
+   "note": "imu from Kalibr camera-in-IMU y 206.9 mm (candidate, not applied)",
+   "imu_board": {
+    "orientation": "upright",
+    "evidence": "gravity +z and/or Kalibr rotation within 6 deg of agv111",
+    "checked": "2026-12-02"
+   },
+   "lever_arm_source": "2026-12-07: forward = MoCap in-place spin centre (3 Dec S4/S5 spins); lateral = plate fit (Motive rigid body vs lid hole grid, 2026-12-07); camera = base + 0.168 m forward (hardware/orkar_gazebo_assembly fb65343); imu = camera + Kalibr camera->IMU forward offset",
+   "mocap_forward_yaw_offset_deg": -24.5
+  },
+  "agv106": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.047,
+     0.0
+    ],
+    "base": [
+     -0.136,
+     0.0
+    ],
+    "imu": [
+     -0.16,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv106/kalibr_20261130/candidate_4clips.yaml",
+   "imu_noise": "ext_imu/agv106/allan_20261126/agv106_kalibr_imu_filtered.yaml",
+   "note": "added 2026-12-08 for the 7 Dec S1/S3B runs: no spin data, no Kalibr (visual-inertial jobs BLOCKED until a Kalibr result is reviewed); IMU noise model from the 26 Nov 8 h fleet Allan capture (63da708), registered 2026-12-09",
+   "lever_arm_source": "fleet values: camera 0.047 and base -0.136 (25 Nov), imu = camera - 0.207 m (fleet Kalibr offset, no candidate for this robot); lateral 0",
+   "mocap_forward_yaw_offset_deg": 174.2,
+   "mocap_forward_yaw_offset_check": "S3B 7 Dec travel direction signed by wheel odometry: +174.7 deg",
+   "kalibr_note": "registered 2026-12-10 (Omar: use them to find out if they are usable); provisional, see the candidate file's source/clip_agreement"
+  },
+  "agv112": {
+   "lever_arm_from_pivot_m": {
+    "camera": [
+     0.047,
+     0.0
+    ],
+    "base": [
+     -0.136,
+     0.0
+    ],
+    "imu": [
+     -0.16,
+     0.0
+    ]
+   },
+   "kalibr": "ext_imu/agv112/kalibr_20261125/candidate_clip1_clip2.yaml",
+   "imu_noise": "ext_imu/agv112/allan_20261126/agv112_kalibr_imu_filtered.yaml",
+   "note": "added 2026-12-08 for the 7 Dec S1/S3B runs: no spin data, no Kalibr (visual-inertial jobs BLOCKED until a Kalibr result is reviewed); IMU noise model from the 26 Nov 8 h fleet Allan capture (63da708), registered 2026-12-09",
+   "lever_arm_source": "fleet values: camera 0.047 and base -0.136 (25 Nov), imu = camera - 0.207 m (fleet Kalibr offset, no candidate for this robot); lateral 0",
+   "mocap_forward_yaw_offset_deg": -91.8,
+   "mocap_forward_yaw_offset_check": "S3B 7 Dec travel direction signed by wheel odometry: -91.9 deg",
+   "kalibr_note": "registered 2026-12-10 (Omar: use them to find out if they are usable); provisional, see the candidate file's source/clip_agreement"
+  }
+ },
+ "mocap_forward_yaw_offset_about": "Robot forward direction in each Motive rigid body (deg, added to the rigid-body yaw), from fitting the rigid body's markers to the lid hole grid (plate_fit.py, Motive definitions read 2026-12-07): the lid is keyed square to the chassis, so forward is the grid axis nearest the offset the runs used. Independent of every SLAM input. Validation: on S5 (3 Dec) the straight-driving travel direction gives agv105 -5.5, agv103 -3.3, agv114 -1.8 deg vs the plate corrections -6.5, -2.4, -2.7, and camera-based SLAM headings agree in sign and size. agv102/agv108: no Motive asset any more, runs keep their offsets. Apply to recorded truth with scripts/data/correct_truth_yaw.py.",
+ "mocap_assets_about": "Per-robot 'mocap_assets' (only where a Motive asset changed): the forward yaw offset per asset version, by UTC validity interval. mocap_forward_yaw_offset_deg keeps the original (plate) value, valid only for the first interval; build truth for later runs from the matching mocap_assets entry. Index by run time and asset geometry, never by Motive numeric ID alone (IDs are reused)."
+}

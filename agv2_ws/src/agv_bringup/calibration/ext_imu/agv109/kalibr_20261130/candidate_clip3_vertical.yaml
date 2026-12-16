@@ -1,0 +1,80 @@
+robot: agv109
+status: candidate_only_not_applied
+date_utc: '2026-11-30'
+method: 'Kalibr factory-intrinsics camera-IMU calibration, residual-matched noise, 2 hand-held clips solved independently;
+  mean of the clip fits (rotation: chordal mean)'
+source: Omar's 30 Nov solve on vanilla (agv109-kalibr-20261130-clockfix), camera-clock corrected; best pair = 26 Nov 18:09
+  clip3 + 30 Nov vertical clip (board 30 Nov). Not accepted then; registered 10 Dec by Omar's decision to test in use.
+clips:
+- kalibr_agv109_clip3_20261126_180911_factory
+- kalibr_agv109_vertical_20261130_180045_factory
+noise_file: kalibr_20261130/imu.yaml
+frames:
+  camera: camera_color_optical_frame
+  imu: imu_link
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - - -0.999989533
+    - -0.004009514
+    - -0.002204136
+    - -0.013713256
+  - - -0.00236299
+    - 0.040056038
+    - 0.999194641
+    - -0.001936076
+  - - -0.003917996
+    - 0.99918939
+    - -0.040065093
+    - -0.202222041
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - - -0.999989533
+    - -0.00236299
+    - -0.003917996
+    - -0.014509992
+  - - -0.004009514
+    - 0.040056038
+    - 0.99918939
+    - 0.202080686
+  - - -0.002204136
+    - 0.999194641
+    - -0.040065093
+    - -0.006197754
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  translation_mm:
+  - -14.51
+  - 202.081
+  - -6.198
+  quaternion_xyzw:
+  - 0.00220921
+  - -0.721129438
+  - -0.692796579
+  - 0.000594158
+timeshift_cam_imu_s: -0.022676636
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement:
+  rotation_deg: 0.20814
+  translation_mm: 4.134
+  timeshift_ms: 0.02655
+per_clip:
+  kalibr_agv109_clip3_20261126_180911_factory:
+    camera_in_imu_mm:
+    - -12.55
+    - 202.72
+    - -6.31
+    timeshift_ms: -22.663
+  kalibr_agv109_vertical_20261130_180045_factory:
+    camera_in_imu_mm:
+    - -16.47
+    - 201.44
+    - -6.09
+    timeshift_ms: -22.69

@@ -1,0 +1,81 @@
+robot: agv112
+status: candidate_only_not_applied
+date_utc: '2026-11-25'
+method: 'Kalibr factory-intrinsics camera-IMU calibration, residual-matched noise, 2 hand-held clips solved independently;
+  mean of the clip fits (rotation: chordal mean)'
+source: 'Omar''s solve of Riyaadh''s 25 Nov clips (board: AGV106/AGV112 Kalibr solves), static10 filtered noise residual-matched
+  (pass 2); prepared with the AGV112 static10 vibration profile (17.52 Hz). NOT camera-clock corrected. Copied from LaCie
+  calibration/camera_imu_kalibr/agv112/.../work. Registered 10 Dec by Omar''s decision to test in use.'
+clips:
+- kalibr_agv112_clip1_20261125_151706_factory
+- kalibr_agv112_clip2_20261125_152020_factory
+noise_file: kalibr_20261125/imu.yaml
+frames:
+  camera: camera_color_optical_frame
+  imu: imu_link
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - - -0.999927759
+    - -0.011046674
+    - -0.004737881
+    - -0.011339017
+  - - -0.004836122
+    - 0.008883547
+    - 0.999948846
+    - 0.00597257
+  - - -0.01100402
+    - 0.999899522
+    - -0.008936328
+    - -0.211304102
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - - -0.999927759
+    - -0.004836122
+    - -0.01100402
+    - -0.013634508
+  - - -0.011046674
+    - 0.008883547
+    - 0.999899522
+    - 0.211104555
+  - - -0.004737881
+    - 0.999948846
+    - -0.008936328
+    - -0.007914271
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  translation_mm:
+  - -13.635
+  - 211.105
+  - -7.914
+  quaternion_xyzw:
+  - 0.005590666
+  - -0.71023722
+  - -0.703936766
+  - 0.00220565
+timeshift_cam_imu_s: -0.024811609
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement:
+  rotation_deg: 0.34822
+  translation_mm: 2.814
+  timeshift_ms: 0.38038
+per_clip:
+  kalibr_agv112_clip1_20261125_151706_factory:
+    camera_in_imu_mm:
+    - -14.6
+    - 211.24
+    - -8.92
+    timeshift_ms: -25.002
+  kalibr_agv112_clip2_20261125_152020_factory:
+    camera_in_imu_mm:
+    - -12.67
+    - 210.96
+    - -6.9
+    timeshift_ms: -24.621

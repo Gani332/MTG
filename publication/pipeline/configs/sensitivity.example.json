@@ -1,0 +1,15 @@
+{
+ "run_out": "/path/to/results/<run>",
+ "package": "/path/to/ORKAR-<scenario>-<run>",
+ "robots": ["agv111"],
+ "method": "orbslam3_vi",
+ "grid": {
+  "axes": ["x", "y", "z"],
+  "translation_mm": [-20, -10, -5, 5, 10, 20],
+  "rotation_deg": [-2, -1, -0.5, 0.5, 1, 2],
+  "time_ms": [-10, -5, 5, 10]
+ },
+ "repeats": 5,
+ "case_repeats": 1,
+ "jobs": 10
+}

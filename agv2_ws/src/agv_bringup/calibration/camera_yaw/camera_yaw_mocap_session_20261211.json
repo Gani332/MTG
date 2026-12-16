@@ -1,0 +1,429 @@
+{
+ "what": "heading of the rtabmap_vo front end's planar frame in the robot frame (deg, + = to the left of the MoCap forward direction), one fixed value per robot per MoCap session",
+ "use": "lidar heading in the front-end frame = lidar heading (calibration/lidar) - this heading",
+ "method": "(planar hand-eye on translations, the same closed form as the lidar calibration):\n  * front-end poses planarised exactly as the fleet back ends do (pipeline.evaluate.planarise: plane, forward axis);\n  * MoCap pivot poses moved to the camera point with the registry lever arm (camera), outside outages and inside the\n    evaluation window;\n  * pairs 6 s apart every 1 s (2 and 4 s give pooled values within ~1 deg but less stable leave-one-out\n    values; the scatter is not VO jitter, so a longer baseline costs nothing); kept only when the robot moved >= 0.10 m (translation carries the heading) and the\n    front end agrees with MoCap on the pair's rotation within 3 deg and on its length within 5 cm + 10 % (drops\n    tracking failures and resets; reported);\n  * the heading delta (front-end frame relative to the MoCap forward frame) is the rotation that best maps front-end\n    displacements onto MoCap displacements (2D Procrustes, no scale);\n  * all recordings of a robot in the session are pooled; each run is refitted leave-this-run-out so a run never uses\n    its own MoCap.",
+ "front_end": "rtabmap_vo",
+ "registry": "robots.json",
+ "pair_dt_s": 6.0,
+ "pair_every_s": 1.0,
+ "min_move_m": 0.1,
+ "gates": {
+  "max_rot_diff_deg": 3.0,
+  "max_len_diff_m": 0.05,
+  "max_len_diff_frac": 0.1
+ },
+ "recordings": [
+  "S1/2026-12-11_8robots_run2",
+  "S1/2026-12-11_8robots_run3",
+  "S4/N2/2026-12-11_2robots_run2",
+  "S4/N4/2026-12-11_4robots_run2",
+  "S4/N6/2026-12-11_6robots_run2"
+ ],
+ "recording_windows_epoch_s": {
+  "S1/2026-12-11_8robots_run2": [
+   1796985411.4059565,
+   1796985892.3846405
+  ],
+  "S1/2026-12-11_8robots_run3": [
+   1796986217.905217,
+   1796986698.8680065
+  ],
+  "S4/N2/2026-12-11_2robots_run2": [
+   1796989792.1719081,
+   1796990152.1606252
+  ],
+  "S4/N4/2026-12-11_4robots_run2": [
+   1796987900.3376973,
+   1796988260.3288698
+  ],
+  "S4/N6/2026-12-11_6robots_run2": [
+   1796986921.007791,
+   1796987280.9964194
+  ]
+ },
+ "results_dirs": {
+  "S1/2026-12-11_8robots_run2": "~/orkar_rerun_20261209/labels/S1/2026-12-11_8robots_run2/results",
+  "S1/2026-12-11_8robots_run3": "~/orkar_rerun_20261209/labels/S1/2026-12-11_8robots_run3/results",
+  "S4/N2/2026-12-11_2robots_run2": "~/orkar_rerun_20261209/labels/S4/N2/2026-12-11_2robots_run2/results",
+  "S4/N4/2026-12-11_4robots_run2": "~/orkar_rerun_20261209/labels/S4/N4/2026-12-11_4robots_run2/results",
+  "S4/N6/2026-12-11_6robots_run2": "~/orkar_rerun_20261209/labels/S4/N6/2026-12-11_6robots_run2/results"
+ },
+ "robots": {
+  "agv100": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 2.17,
+   "heading_rad": 0.037813632877897234,
+   "pairs": 100,
+   "trans_rms_mm": 63.1,
+   "pair_angle_residual_sd_deg": 5.74,
+   "max_leave_one_run_out_change_deg": 1.5,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": 0.67,
+     "own_run_pairs": 41,
+     "leave_this_run_out_heading_deg": 3.22,
+     "pair_counts": {
+      "candidates": 43,
+      "too_little_motion": 0,
+      "front_end_disagrees": 2
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": 3.22,
+     "own_run_pairs": 59,
+     "leave_this_run_out_heading_deg": 0.67,
+     "pair_counts": {
+      "candidates": 63,
+      "too_little_motion": 0,
+      "front_end_disagrees": 4
+     }
+    }
+   }
+  },
+  "agv101": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": -1.1,
+   "heading_rad": -0.01912258419449573,
+   "pairs": 187,
+   "trans_rms_mm": 44.8,
+   "pair_angle_residual_sd_deg": 5.07,
+   "max_leave_one_run_out_change_deg": 0.63,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": -0.5,
+     "own_run_pairs": 37,
+     "leave_this_run_out_heading_deg": -1.33,
+     "pair_counts": {
+      "candidates": 37,
+      "too_little_motion": 0,
+      "front_end_disagrees": 0
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": -2.1,
+     "own_run_pairs": 49,
+     "leave_this_run_out_heading_deg": -0.47,
+     "pair_counts": {
+      "candidates": 52,
+      "too_little_motion": 0,
+      "front_end_disagrees": 3
+     }
+    },
+    "S4/N2/2026-12-11_2robots_run2": {
+     "own_run_heading_deg": -0.18,
+     "own_run_pairs": 48,
+     "leave_this_run_out_heading_deg": -1.27,
+     "pair_counts": {
+      "candidates": 48,
+      "too_little_motion": 0,
+      "front_end_disagrees": 0
+     }
+    },
+    "S4/N4/2026-12-11_4robots_run2": {
+     "own_run_heading_deg": 0.16,
+     "own_run_pairs": 30,
+     "leave_this_run_out_heading_deg": -1.25,
+     "pair_counts": {
+      "candidates": 33,
+      "too_little_motion": 0,
+      "front_end_disagrees": 3
+     }
+    },
+    "S4/N6/2026-12-11_6robots_run2": {
+     "own_run_heading_deg": -2.05,
+     "own_run_pairs": 23,
+     "leave_this_run_out_heading_deg": -1.03,
+     "pair_counts": {
+      "candidates": 23,
+      "too_little_motion": 0,
+      "front_end_disagrees": 0
+     }
+    }
+   }
+  },
+  "agv103": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 3.72,
+   "heading_rad": 0.06486185580908374,
+   "pairs": 112,
+   "trans_rms_mm": 61.4,
+   "pair_angle_residual_sd_deg": 5.76,
+   "max_leave_one_run_out_change_deg": 0.76,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": 3.29,
+     "own_run_pairs": 41,
+     "leave_this_run_out_heading_deg": 3.99,
+     "pair_counts": {
+      "candidates": 43,
+      "too_little_motion": 0,
+      "front_end_disagrees": 2
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": 4.44,
+     "own_run_pairs": 51,
+     "leave_this_run_out_heading_deg": 2.96,
+     "pair_counts": {
+      "candidates": 52,
+      "too_little_motion": 0,
+      "front_end_disagrees": 1
+     }
+    },
+    "S4/N6/2026-12-11_6robots_run2": {
+     "own_run_heading_deg": 1.6,
+     "own_run_pairs": 20,
+     "leave_this_run_out_heading_deg": 3.94,
+     "pair_counts": {
+      "candidates": 22,
+      "too_little_motion": 0,
+      "front_end_disagrees": 2
+     }
+    }
+   }
+  },
+  "agv105": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 2.1,
+   "heading_rad": 0.03663434897691093,
+   "pairs": 165,
+   "trans_rms_mm": 64.0,
+   "pair_angle_residual_sd_deg": 5.83,
+   "max_leave_one_run_out_change_deg": 0.37,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": 2.8,
+     "own_run_pairs": 43,
+     "leave_this_run_out_heading_deg": 1.73,
+     "pair_counts": {
+      "candidates": 48,
+      "too_little_motion": 0,
+      "front_end_disagrees": 5
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": 2.2,
+     "own_run_pairs": 45,
+     "leave_this_run_out_heading_deg": 2.04,
+     "pair_counts": {
+      "candidates": 51,
+      "too_little_motion": 0,
+      "front_end_disagrees": 6
+     }
+    },
+    "S4/N2/2026-12-11_2robots_run2": {
+     "own_run_heading_deg": 0.71,
+     "own_run_pairs": 53,
+     "leave_this_run_out_heading_deg": 2.43,
+     "pair_counts": {
+      "candidates": 60,
+      "too_little_motion": 0,
+      "front_end_disagrees": 7
+     }
+    },
+    "S4/N6/2026-12-11_6robots_run2": {
+     "own_run_heading_deg": 1.97,
+     "own_run_pairs": 24,
+     "leave_this_run_out_heading_deg": 2.11,
+     "pair_counts": {
+      "candidates": 27,
+      "too_little_motion": 0,
+      "front_end_disagrees": 3
+     }
+    }
+   }
+  },
+  "agv106": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 0.23,
+   "heading_rad": 0.0039546142104393,
+   "pairs": 137,
+   "trans_rms_mm": 41.4,
+   "pair_angle_residual_sd_deg": 3.82,
+   "max_leave_one_run_out_change_deg": 0.2,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": -0.06,
+     "own_run_pairs": 46,
+     "leave_this_run_out_heading_deg": 0.43,
+     "pair_counts": {
+      "candidates": 50,
+      "too_little_motion": 0,
+      "front_end_disagrees": 4
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": 0.1,
+     "own_run_pairs": 36,
+     "leave_this_run_out_heading_deg": 0.29,
+     "pair_counts": {
+      "candidates": 38,
+      "too_little_motion": 0,
+      "front_end_disagrees": 2
+     }
+    },
+    "S4/N4/2026-12-11_4robots_run2": {
+     "own_run_heading_deg": 1.18,
+     "own_run_pairs": 26,
+     "leave_this_run_out_heading_deg": 0.1,
+     "pair_counts": {
+      "candidates": 28,
+      "too_little_motion": 0,
+      "front_end_disagrees": 2
+     }
+    },
+    "S4/N6/2026-12-11_6robots_run2": {
+     "own_run_heading_deg": 0.56,
+     "own_run_pairs": 29,
+     "leave_this_run_out_heading_deg": 0.17,
+     "pair_counts": {
+      "candidates": 30,
+      "too_little_motion": 0,
+      "front_end_disagrees": 1
+     }
+    }
+   }
+  },
+  "agv111": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": -1.38,
+   "heading_rad": -0.024104925943153974,
+   "pairs": 184,
+   "trans_rms_mm": 46.0,
+   "pair_angle_residual_sd_deg": 5.04,
+   "max_leave_one_run_out_change_deg": 0.44,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": -1.82,
+     "own_run_pairs": 45,
+     "leave_this_run_out_heading_deg": -1.18,
+     "pair_counts": {
+      "candidates": 49,
+      "too_little_motion": 0,
+      "front_end_disagrees": 4
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": -2.03,
+     "own_run_pairs": 56,
+     "leave_this_run_out_heading_deg": -0.94,
+     "pair_counts": {
+      "candidates": 60,
+      "too_little_motion": 0,
+      "front_end_disagrees": 4
+     }
+    },
+    "S4/N4/2026-12-11_4robots_run2": {
+     "own_run_heading_deg": -0.75,
+     "own_run_pairs": 40,
+     "leave_this_run_out_heading_deg": -1.47,
+     "pair_counts": {
+      "candidates": 41,
+      "too_little_motion": 0,
+      "front_end_disagrees": 1
+     }
+    },
+    "S4/N6/2026-12-11_6robots_run2": {
+     "own_run_heading_deg": 0.69,
+     "own_run_pairs": 43,
+     "leave_this_run_out_heading_deg": -1.76,
+     "pair_counts": {
+      "candidates": 43,
+      "too_little_motion": 0,
+      "front_end_disagrees": 0
+     }
+    }
+   }
+  },
+  "agv112": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 1.05,
+   "heading_rad": 0.018385156826483708,
+   "pairs": 153,
+   "trans_rms_mm": 63.7,
+   "pair_angle_residual_sd_deg": 6.04,
+   "max_leave_one_run_out_change_deg": 0.79,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": 2.46,
+     "own_run_pairs": 37,
+     "leave_this_run_out_heading_deg": 0.39,
+     "pair_counts": {
+      "candidates": 39,
+      "too_little_motion": 0,
+      "front_end_disagrees": 2
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": 1.37,
+     "own_run_pairs": 41,
+     "leave_this_run_out_heading_deg": 0.87,
+     "pair_counts": {
+      "candidates": 44,
+      "too_little_motion": 0,
+      "front_end_disagrees": 3
+     }
+    },
+    "S4/N4/2026-12-11_4robots_run2": {
+     "own_run_heading_deg": 1.65,
+     "own_run_pairs": 35,
+     "leave_this_run_out_heading_deg": 0.95,
+     "pair_counts": {
+      "candidates": 36,
+      "too_little_motion": 0,
+      "front_end_disagrees": 1
+     }
+    },
+    "S4/N6/2026-12-11_6robots_run2": {
+     "own_run_heading_deg": -2.95,
+     "own_run_pairs": 40,
+     "leave_this_run_out_heading_deg": 1.84,
+     "pair_counts": {
+      "candidates": 40,
+      "too_little_motion": 0,
+      "front_end_disagrees": 0
+     }
+    }
+   }
+  },
+  "agv114": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": -1.26,
+   "heading_rad": -0.02194461948916131,
+   "pairs": 104,
+   "trans_rms_mm": 58.7,
+   "pair_angle_residual_sd_deg": 4.78,
+   "max_leave_one_run_out_change_deg": 0.49,
+   "runs": {
+    "S1/2026-12-11_8robots_run2": {
+     "own_run_heading_deg": -1.75,
+     "own_run_pairs": 38,
+     "leave_this_run_out_heading_deg": -0.98,
+     "pair_counts": {
+      "candidates": 41,
+      "too_little_motion": 0,
+      "front_end_disagrees": 3
+     }
+    },
+    "S1/2026-12-11_8robots_run3": {
+     "own_run_heading_deg": -0.98,
+     "own_run_pairs": 66,
+     "leave_this_run_out_heading_deg": -1.75,
+     "pair_counts": {
+      "candidates": 69,
+      "too_little_motion": 0,
+      "front_end_disagrees": 3
+     }
+    }
+   }
+  }
+ }
+}

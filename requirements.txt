@@ -1,0 +1,9 @@
+numpy==1.26.4
+scipy==1.13.1
+PyYAML==6.0.3
+mcap==1.6.0
+mcap-ros2-support==0.6.0
+matplotlib==3.10.8
+pillow==11.3.0
+opencv-python-headless==4.10.0.84
+gtsam==4.2

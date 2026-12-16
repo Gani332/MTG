@@ -1,0 +1,67 @@
+robot: agv108
+status: candidate_only_not_applied
+date_utc: '2026-11-27'
+method: 'Kalibr factory-intrinsics camera-IMU calibration, residual-matched noise, two independent hand-held clips; mean of
+  the two clip fits (rotation: chordal mean)'
+source: Riyaadh's 27 Nov rerun (pass 2), posted on the board 2026-12-02 (#7358982297); IMU board mounted flipped, base-to-IMU
+  orientation still to be checked
+clips:
+- kalibr_agv108_clip1_20261125_151350_factory
+- kalibr_agv108_clip2_20261125_151712_factory
+noise_file: kalibr_20261127_rerun/imu.yaml
+frames:
+  camera: camera_color_optical_frame
+  imu: imu_link
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - - 0.999478933
+    - -0.031950905
+    - 0.004582814
+    - -0.010507134
+  - - 0.005384703
+    - 0.025056829
+    - -0.999671526
+    - -0.003300183
+  - - 0.031825579
+    - 0.999175307
+    - 0.025215819
+    - -0.206768177
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - - 0.999478933
+    - 0.005384703
+    - 0.031825579
+    - 0.017099946
+  - - -0.031950905
+    - 0.025056829
+    - 0.999175307
+    - 0.206344637
+  - - 0.004582814
+    - -0.999671526
+    - 0.025215819
+    - 0.001962882
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  translation_mm:
+  - 17.1
+  - 206.345
+  - 1.963
+  quaternion_xyzw:
+  - -0.69806989
+  - 0.009514163
+  - -0.01303895
+  - 0.715847676
+timeshift_cam_imu_s: -0.023056253
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement:
+  rotation_deg: 0.36479
+  translation_mm: 1.462
+  timeshift_ms: 0.54738

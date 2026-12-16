@@ -1,0 +1,36 @@
+robot: agv114
+status: candidate_only_not_applied
+date_utc: '2026-11-30'
+method: Kalibr (stereolabs amd64 image) factory-intrinsics camera-IMU calibration; static-run lidar notch; per-clip camera-clock
+  slope correction; residual-matched filtered Allan noise (agv114 2026-11-26 model, 63da708)
+source_clips: [/home/ubuntu/agv_data/kalibr_agv114_clip1_20261126_174228, /home/ubuntu/agv_data/kalibr_agv114_vertical_20261130_163710]
+noise_file: pass2/imu.yaml
+noise_match_factors: {gyroscope_noise_density: 1.0, accelerometer_noise_density: 1.3472}
+frames: {camera: camera_color_optical_frame, imu: imu_link}
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - [-0.999980658, 0.004029581, 0.004737709, -0.01286]
+  - [0.004820822, 0.020872285, 0.999770527, 0.005657265]
+  - [0.003929769, 0.99977403, -0.020891307, -0.207019815]
+  - [0.0, 0.0, 0.0, 1.0]
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - [-0.999980658, 0.004820822, 0.003929769, -0.012073484]
+  - [0.004029581, 0.020872285, 0.99977403, 0.206906775]
+  - [0.004737709, 0.999770527, -0.020891307, -0.009919954]
+  - [0.0, 0.0, 0.0, 1.0]
+  translation_mm: [-12.073, 206.907, -9.92]
+  quaternion_xyzw: [-0.003096937, -0.714448083, -0.699681547, 0.000282715]
+timeshift_cam_imu_s: -0.021429443
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement: {rotation_deg: 0.53844, translation_mm: 1.6463, timeshift_ms: 1.52558}
+normalized_residuals_gyro_accel:
+  clip1_174228: [1.05023031099, 1.05722227785]
+  vertical: [1.0385153349, 1.00316406296]
+mean_reprojection_px: {clip1_174228: 0.316110470913, vertical: 0.411491538759}
+caveat: 'rotation agreement 0.54 deg is just over the 0.5 deg working gate, accepted by Omar as within hand-held precision
+  (estimated effect ~0.3 deg pointing error). clip1_20261126_172931 excluded: its time shift is ~90 ms off every other clip
+  (first clip of the 26 Nov session). clip2/clip4 scatter in z (weak vertical motion). Do not use as runtime calibration without
+  review.'

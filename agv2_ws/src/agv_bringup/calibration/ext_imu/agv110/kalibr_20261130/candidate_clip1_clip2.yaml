@@ -1,0 +1,37 @@
+robot: agv110
+status: candidate_only_not_applied
+date_utc: '2026-11-30'
+method: Kalibr (stereolabs amd64 image) factory-intrinsics camera-IMU calibration; clip-detected lidar notch; per-clip camera-clock
+  slope correction; residual-matched filtered Allan noise (agv110 2026-11-27 model, 27b181b)
+source_clips: [/home/ubuntu/agv_data/kalibr_agv110_clip1_20261126_170344, /home/ubuntu/agv_data/kalibr_agv110_clip2_20261126_171109]
+noise_file: pass2/imu.yaml
+noise_match_factors: {gyroscope_noise_density: 1.1712, accelerometer_noise_density: 1.7754}
+frames: {camera: camera_color_optical_frame, imu: imu_link}
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - [-0.999999296, 0.001152126, -0.000283732, -0.011901275]
+  - [-0.000265977, 0.015381121, 0.999881668, 0.007528265]
+  - [0.001156354, 0.99988104, -0.015380804, -0.20805814]
+  - [0.0, 0.0, 0.0, 1.0]
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - [-0.999999296, -0.000265977, 0.001156354, -0.011658675]
+  - [0.001152126, 0.015381121, 0.99988104, 0.207931308]
+  - [-0.000283732, 0.999881668, -0.015380804, -0.010730852]
+  - [0.0, 0.0, 0.0, 1.0]
+  translation_mm: [-11.659, 207.931, -10.731]
+  quaternion_xyzw: [0.000310919, 0.712523898, 0.701647591, 0.000505276]
+timeshift_cam_imu_s: -0.028015796
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement: {rotation_deg: 0.22765, translation_mm: 2.8668, timeshift_ms: 2.23609}
+normalized_residuals_gyro_accel:
+  clip1: [0.951623031498, 0.986641907506]
+  clip2: [1.01768150224, 1.07914678517]
+mean_reprojection_px: {clip1: 0.473019644969, clip2: 0.441919128242}
+camera_clock_slope_ppm: {clip1: -74.5, clip2: -76.3}
+caveat: Time-shift agreement 2.24 ms is just over the 2 ms working gate. Both clips tilt only about +/-20-38 deg about their
+  mean pose, like AGV103's 25 Nov clips which agreed with each other but shared a z bias; a held-out high-tilt/vertical-motion
+  clip (Riyaadh's suggestion) has not been recorded. Trimming clip1's moving last 10 s changes the result by 1.2 mm / 0.3
+  deg / 0.5 ms. Do not use as runtime calibration without review.

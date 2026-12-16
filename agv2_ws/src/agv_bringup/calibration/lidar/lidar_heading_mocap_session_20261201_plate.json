@@ -1,0 +1,130 @@
+{
+ "what": "lidar scan zero direction in the robot base frame (heading, deg; 180 = facing backwards), one fixed value per robot",
+ "method": "(same scan-pair hand-eye as pipeline.lidar.LidarRobot.calibrate, with two changes):\n  * The reference motion is MoCap (pivot moved to the base point with the registry lever arm), not wheel odometry,\n    so odometry bias cannot enter the calibration. MoCap is used only to calibrate a fixed mounting constant; no\n    SLAM method sees it.\n  * Pairs are 2 s apart (every 1 s) instead of 0.5 s: at the robots' speed a 0.5 s pair moves ~4 cm against ~2 cm\n    of scan-matching error, which made per-run headings spread 9-11 deg. At 2 s (~17 cm) the spread is 3-5 deg.\n  * All recordings of a robot are pooled into one fit (the lidar is fixed, so the heading is one number). Each run is\n    also refitted leave-one-run-out to show the pooled value does not depend on any single recording.\nBeam order (mirror) is chosen per robot as in pipeline.lidar. Translation stays at the CAD mount position.",
+ "registry": "publication/pipeline/robots.json",
+ "mount_xy_m": [
+  0.065,
+  0.0
+ ],
+ "pair_dt_s": 2.0,
+ "pair_every_s": 1.0,
+ "recordings": [
+  "S4/2026-12-01_4robots",
+  "S4/2026-12-01_6robots"
+ ],
+ "recording_windows_epoch_s": {
+  "S4/2026-12-01_4robots": [
+   1796127483.6117718,
+   1796127843.6117718
+  ],
+  "S4/2026-12-01_6robots": [
+   1796150085.73756,
+   1796150445.73756
+  ]
+ },
+ "robots": {
+  "agv101": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 179.18,
+   "heading_rad": 3.1272896091700275,
+   "pairs": 114,
+   "trans_rms_mm": 34.5,
+   "max_leave_one_run_out_change_deg": 0.64,
+   "runs": {
+    "S4/2026-12-01_4robots": {
+     "own_run_heading_deg": 178.58,
+     "own_run_pairs": 61,
+     "leave_this_run_out_heading_deg": 179.82
+    },
+    "S4/2026-12-01_6robots": {
+     "own_run_heading_deg": 179.82,
+     "own_run_pairs": 53,
+     "leave_this_run_out_heading_deg": 178.58
+    }
+   }
+  },
+  "agv102": {
+   "status": "failed",
+   "reason": "fewer than 10 usable scan pairs over all runs",
+   "runs": [
+    "S4/2026-12-01_4robots",
+    "S4/2026-12-01_6robots"
+   ]
+  },
+  "agv103": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 184.6,
+   "heading_rad": 3.221805233984085,
+   "pairs": 53,
+   "trans_rms_mm": 31.9,
+   "max_leave_one_run_out_change_deg": null,
+   "runs": {
+    "S4/2026-12-01_6robots": {
+     "own_run_heading_deg": 184.6,
+     "own_run_pairs": 53,
+     "leave_this_run_out_heading_deg": null
+    }
+   }
+  },
+  "agv105": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 183.41,
+   "heading_rad": 3.201036701818222,
+   "pairs": 60,
+   "trans_rms_mm": 29.7,
+   "max_leave_one_run_out_change_deg": null,
+   "runs": {
+    "S4/2026-12-01_6robots": {
+     "own_run_heading_deg": 183.41,
+     "own_run_pairs": 60,
+     "leave_this_run_out_heading_deg": null
+    }
+   }
+  },
+  "agv108": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 176.68,
+   "heading_rad": 3.083564159860692,
+   "pairs": 58,
+   "trans_rms_mm": 34.0,
+   "max_leave_one_run_out_change_deg": 0.14,
+   "runs": {
+    "S4/2026-12-01_4robots": {
+     "own_run_heading_deg": 176.57,
+     "own_run_pairs": 34,
+     "leave_this_run_out_heading_deg": 176.82
+    },
+    "S4/2026-12-01_6robots": {
+     "own_run_heading_deg": 176.82,
+     "own_run_pairs": 24,
+     "leave_this_run_out_heading_deg": 176.57
+    }
+   }
+  },
+  "agv111": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 177.17,
+   "heading_rad": 3.0921282055157597,
+   "pairs": 115,
+   "trans_rms_mm": 22.9,
+   "max_leave_one_run_out_change_deg": 0.35,
+   "runs": {
+    "S4/2026-12-01_4robots": {
+     "own_run_heading_deg": 177.48,
+     "own_run_pairs": 56,
+     "leave_this_run_out_heading_deg": 176.82
+    },
+    "S4/2026-12-01_6robots": {
+     "own_run_heading_deg": 176.82,
+     "own_run_pairs": 59,
+     "leave_this_run_out_heading_deg": 177.48
+    }
+   }
+  }
+ }
+}

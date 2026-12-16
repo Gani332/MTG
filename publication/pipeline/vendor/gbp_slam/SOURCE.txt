@@ -1,0 +1,3 @@
+source: SLAM/ (team GBP pipeline), git HEAD d269b2f + UNCOMMITTED working-tree changes dated 2026-06-01
+copied: 2026-12-01T22:06:51Z
+files: scripts/*.py, config/*.yaml, README.md (as README_upstream.md); SOURCE_SHA256SUMS = checksums of the files as copied, before any benchmark edits

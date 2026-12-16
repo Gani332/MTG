@@ -1,0 +1,77 @@
+bag_file: robot_data/robotA_scenario1_square_pass1.bag
+camera:
+  cx: 321.245
+  cy: 238.894
+  depth_scale: 0.001
+  depth_trunc: 4.0
+  fx: 382.613
+  fy: 382.613
+  height: 480
+  width: 640
+evaluation:
+  align_trajectories: true
+  plot: true
+extraction:
+  image_format: png
+  max_time_diff_s: 0.05
+  output_dir: SLAM/robot_data/extracted_data
+  skip_frames: 1
+mocap_bag_file: gt_data/20260429_lab_loop_r01_run02/raw/mocap.bag
+slam:
+  keyframe_interval: 30        # fallback fixed interval (used when odom unavailable)
+  keyframe_min_dist: 0.15      # adaptive: min distance between keyframes (m)
+  keyframe_min_angle_deg: 15.0 # adaptive: min rotation between keyframes (deg)
+  keyframe_max_interval: 60    # adaptive: hard cap on frames between keyframes
+  lidar:
+    enabled: false
+    fuse_sequential: true
+    icp_fitness_threshold: 0.3
+    icp_max_distance: 0.5
+    weight: 1.0
+  loop_closure:
+    enabled: true                        # inter-robot AprilTag loop closures + spanning tree
+    visual_inter_robot_enabled: true     # enable visual inter-robot LC (CosPlace + geometric verification)
+    visual_min_similarity: 0.72          # slightly easier descriptor gate; still filtered geometrically
+    visual_candidate_multiplier: 5      # look at more candidates before ICP verification
+    visual_min_orb_inliers: 15          # ORB PnP is now primary verifier; require meaningful inlier count
+    visual_min_separation: 5            # min temporal/frame separation for candidate matches
+    inter_robot_max_constraints: 20      # max constraints per robot pair (AprilTag + visual LC)
+    intra_robot_enabled: true            # within-robot loop closures
+    distance_threshold: 0.3
+    search_interval: 30
+    inter_robot_distance_threshold: 10.0 # spatial pre-filter for visual inter-robot LC (m)
+    inter_robot_delta_thresh: 4.0        # max refinement jump accepted (m)
+  max_depth: 4.0
+  min_depth: 0.1
+  occupancy_grid:
+    enabled: true
+    free_threshold: 0.3
+    map_size: 30.0
+    occupied_threshold: 0.7
+    resolution: 0.05
+  odometry_method: hybrid      # hybrid: frame-to-frame ORB PnP + Open3D fallback (use this for GBP evaluation)
+                               # orb_slam: external ORB-SLAM2 trajectory (use as separate comparison baseline only)
+  optimizer: gbp
+  gbp_iterations: 0
+  gbp_joint_iterations: 100
+
+  gbp_damping: 0.7
+  sdf_trunc: 0.12
+  tag_constraints:
+    max_residual: 5.0                # legacy threshold (unused by velocity disambig)
+    min_velocity_confidence: 0.3    # min cosine-similarity margin to trust yaw resolution
+    max_velocity_dt: 3.0            # max seconds between consecutive tag detections to use
+  tag_to_robot: {4: 0, 1: 1, 7: 2, 5: 3}   # tag_id -> robot_index
+  use_wheel_odom_prior: true
+  voxel_size: 0.03
+topics:
+  camera_info: /camera/color/camera_info
+  depth: /camera/aligned_depth_to_color/image_raw
+  depth_info: /camera/aligned_depth_to_color/camera_info
+  imu: /imu
+  lidar: /scan
+  mocap: /gt/robot_04/pose
+  odom: /odom
+  rgb: /camera/color/image_raw
+  tf: /tf
+  tf_static: /tf_static

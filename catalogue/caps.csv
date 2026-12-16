@@ -1,0 +1,6 @@
+mode,method,S4-10-01,S4-10-02,S4-10-03
+batch,gbp,1200,816,1068
+batch,admm,264,168,216
+batch,mesa,136,88,112
+online,gbp,1604,1080,748
+online,mesa,368,248,168

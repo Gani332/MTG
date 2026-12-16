@@ -1,0 +1,73 @@
+robot: agv100
+status: candidate_only_not_applied
+date_utc: '2026-12-02'
+method: 'Kalibr factory-intrinsics camera-IMU calibration on camera-clock-slope-corrected prepared bags (Riyaadh''s 27 Nov
+  replay script agv114-clock-replay-1127.py, his Kalibr image and settings, noise = 27 Nov allan-rerun pass2 imu.yaml); mean
+  of clips 1 and 3 (rotation: chordal mean)'
+clock_correction:
+  clip1: measured slope -77.56 ppm (Riyaadh's 27 Nov fleet clock replay)
+  clip3: ASSUMED slope -74.71 ppm = mean of agv100 clip1 (-77.56) and clip2 (-71.86), same camera, same afternoon; clip3 raw
+    MCAP not available to measure it (see audit.json)
+clip_choice: clips 1+3 (clip 2 is 5.3 mm / 0.59 deg from clip 1 after correction); replaces the uncorrected kalibr_20261126
+  candidate
+imu_board: upside down (gravity -z; Kalibr 179.6 deg from agv111 about IMU y); the rotation here contains it
+clips:
+- kalibr_agv100_clip1_20261126_165122_factory
+- kalibr_agv100_clip3_20261126_174853_factory
+noise_file: kalibr_20261127_clockfix/imu.yaml
+frames:
+  camera: camera_color_optical_frame
+  imu: imu_link
+T_cam_imu:
+  meaning: maps a point in imu_link to camera_color_optical_frame
+  matrix:
+  - - 0.999687742
+    - -0.022374449
+    - 0.011126622
+    - -0.009983258
+  - - 0.011782613
+    - 0.029403895
+    - -0.999498165
+    - 0.007073609
+  - - 0.022036054
+    - 0.999317164
+    - 0.029658343
+    - -0.203378395
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+T_imu_cam:
+  meaning: pose of camera_color_optical_frame in imu_link
+  matrix:
+  - - 0.999687742
+    - 0.011782613
+    - 0.022036054
+    - 0.014378453
+  - - -0.022374449
+    - 0.029403895
+    - 0.999317164
+    - 0.20280816
+  - - 0.011126622
+    - -0.999498165
+    - 0.029658343
+    - 0.013213006
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  translation_mm:
+  - 14.378
+  - 202.808
+  - 13.213
+  quaternion_xyzw:
+  - -0.696531676
+  - 0.003801634
+  - -0.011902788
+  - 0.717417239
+timeshift_cam_imu_s: -0.021269783
+timeshift_convention: t_imu = t_cam + timeshift_cam_imu
+clip_agreement:
+  rotation_deg: 0.2605
+  translation_mm: 3.8333
+  timeshift_ms: 2.99004

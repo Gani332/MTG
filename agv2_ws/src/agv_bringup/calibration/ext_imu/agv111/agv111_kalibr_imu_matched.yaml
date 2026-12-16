@@ -1,0 +1,9 @@
+# agv111 Kalibr IMU noise for LIDAR-FILTERED data (kalibr_prepare.py notches the line). RECOMMENDED for filtered data.
+# = filtered worst-axis noise from the 8 h recording (agv111_kalibr_imu_filtered.yaml) scaled gyro x1.35, accel x1.5,
+# so Kalibr's normalised gyro/accel residuals were ~1.0 on the 2026-11-23 calibration clips (docs/EXT_IMU_KALIBR.md).
+rostopic: /imu
+update_rate: 217.6
+accelerometer_noise_density: 4.7e-3
+accelerometer_random_walk: 2.1848750991158934e-05
+gyroscope_noise_density: 1.14e-4
+gyroscope_random_walk: 7.859796818234352e-07

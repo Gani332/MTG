@@ -1,0 +1,427 @@
+{
+ "what": "lidar scan zero direction in the robot base frame (heading, deg; 180 = facing backwards), one fixed value per robot",
+ "method": "(same scan-pair hand-eye as pipeline.lidar.LidarRobot.calibrate, with two changes):\n  * The reference motion is MoCap (pivot moved to the base point with the registry lever arm), not wheel odometry,\n    so odometry bias cannot enter the calibration. MoCap is used only to calibrate a fixed mounting constant; no\n    SLAM method sees it.\n  * Pairs are 2 s apart (every 1 s) instead of 0.5 s: at the robots' speed a 0.5 s pair moves ~4 cm against ~2 cm\n    of scan-matching error, which made per-run headings spread 9-11 deg. At 2 s (~17 cm) the spread is 3-5 deg.\n  * All recordings of a robot are pooled into one fit (the lidar is fixed, so the heading is one number). Each run is\n    also refitted leave-one-run-out to show the pooled value does not depend on any single recording.\nBeam order (mirror) is chosen per robot as in pipeline.lidar. Translation stays at the CAD mount position.",
+ "registry": "publication/pipeline/robots.json",
+ "mount_xy_m": [
+  0.065,
+  0.0
+ ],
+ "pair_dt_s": 2.0,
+ "pair_every_s": 1.0,
+ "recordings": [
+  "S4/2026-12-08_10robots_run1",
+  "S4/2026-12-08_10robots_run2",
+  "S4/2026-12-08_10robots_run3",
+  "S7/2026-12-08_8robots_run1",
+  "S7/2026-12-08_8robots_run2",
+  "S7/2026-12-08_8robots_run3"
+ ],
+ "recording_windows_epoch_s": {
+  "S4/2026-12-08_10robots_run1": [
+   1796761363.5184984,
+   1796761843.5049624
+  ],
+  "S4/2026-12-08_10robots_run2": [
+   1796762048.3110156,
+   1796762528.2991498
+  ],
+  "S4/2026-12-08_10robots_run3": [
+   1796762835.9636202,
+   1796763315.9508626
+  ],
+  "S7/2026-12-08_8robots_run1": [
+   1796758275.2086475,
+   1796758756.158113
+  ],
+  "S7/2026-12-08_8robots_run2": [
+   1796758896.035777,
+   1796759377.0053484
+  ],
+  "S7/2026-12-08_8robots_run3": [
+   1796759520.9835806,
+   1796760001.8535447
+  ]
+ },
+ "robots": {
+  "agv100": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 177.72,
+   "heading_rad": 3.1018214962932813,
+   "pairs": 568,
+   "trans_rms_mm": 38.6,
+   "max_leave_one_run_out_change_deg": 0.39,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 176.12,
+     "own_run_pairs": 102,
+     "leave_this_run_out_heading_deg": 178.11
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 177.91,
+     "own_run_pairs": 149,
+     "leave_this_run_out_heading_deg": 177.66
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 178.97,
+     "own_run_pairs": 88,
+     "leave_this_run_out_heading_deg": 177.51
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 178.17,
+     "own_run_pairs": 71,
+     "leave_this_run_out_heading_deg": 177.66
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 178.28,
+     "own_run_pairs": 64,
+     "leave_this_run_out_heading_deg": 177.65
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 177.55,
+     "own_run_pairs": 94,
+     "leave_this_run_out_heading_deg": 177.76
+    }
+   }
+  },
+  "agv101": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 179.38,
+   "heading_rad": 3.1307795611365212,
+   "pairs": 741,
+   "trans_rms_mm": 33.6,
+   "max_leave_one_run_out_change_deg": 0.29,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 179.72,
+     "own_run_pairs": 146,
+     "leave_this_run_out_heading_deg": 179.29
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 178.51,
+     "own_run_pairs": 178,
+     "leave_this_run_out_heading_deg": 179.67
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 178.22,
+     "own_run_pairs": 108,
+     "leave_this_run_out_heading_deg": 179.58
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 180.31,
+     "own_run_pairs": 118,
+     "leave_this_run_out_heading_deg": 179.2
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 179.69,
+     "own_run_pairs": 90,
+     "leave_this_run_out_heading_deg": 179.34
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 180.36,
+     "own_run_pairs": 101,
+     "leave_this_run_out_heading_deg": 179.23
+    }
+   }
+  },
+  "agv103": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 184.24,
+   "heading_rad": 3.215547592501523,
+   "pairs": 848,
+   "trans_rms_mm": 34.7,
+   "max_leave_one_run_out_change_deg": 0.31,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 184.84,
+     "own_run_pairs": 132,
+     "leave_this_run_out_heading_deg": 184.14
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 185.68,
+     "own_run_pairs": 150,
+     "leave_this_run_out_heading_deg": 183.96
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 185.56,
+     "own_run_pairs": 100,
+     "leave_this_run_out_heading_deg": 184.07
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 183.85,
+     "own_run_pairs": 162,
+     "leave_this_run_out_heading_deg": 184.34
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 182.64,
+     "own_run_pairs": 138,
+     "leave_this_run_out_heading_deg": 184.55
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 183.61,
+     "own_run_pairs": 166,
+     "leave_this_run_out_heading_deg": 184.4
+    }
+   }
+  },
+  "agv105": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 183.05,
+   "heading_rad": 3.194756743155119,
+   "pairs": 511,
+   "trans_rms_mm": 31.8,
+   "max_leave_one_run_out_change_deg": 0.4,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 183.47,
+     "own_run_pairs": 102,
+     "leave_this_run_out_heading_deg": 182.92
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 183.05,
+     "own_run_pairs": 122,
+     "leave_this_run_out_heading_deg": 183.04
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 185.06,
+     "own_run_pairs": 83,
+     "leave_this_run_out_heading_deg": 182.65
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 182.02,
+     "own_run_pairs": 67,
+     "leave_this_run_out_heading_deg": 183.19
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 182.39,
+     "own_run_pairs": 82,
+     "leave_this_run_out_heading_deg": 183.16
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 180.78,
+     "own_run_pairs": 55,
+     "leave_this_run_out_heading_deg": 183.28
+    }
+   }
+  },
+  "agv106": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 178.43,
+   "heading_rad": 3.1142584211607827,
+   "pairs": 557,
+   "trans_rms_mm": 26.3,
+   "max_leave_one_run_out_change_deg": 0.17,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 178.47,
+     "own_run_pairs": 107,
+     "leave_this_run_out_heading_deg": 178.43
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 177.91,
+     "own_run_pairs": 132,
+     "leave_this_run_out_heading_deg": 178.6
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 178.51,
+     "own_run_pairs": 70,
+     "leave_this_run_out_heading_deg": 178.42
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 179.45,
+     "own_run_pairs": 78,
+     "leave_this_run_out_heading_deg": 178.26
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 178.31,
+     "own_run_pairs": 83,
+     "leave_this_run_out_heading_deg": 178.46
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 178.33,
+     "own_run_pairs": 87,
+     "leave_this_run_out_heading_deg": 178.45
+    }
+   }
+  },
+  "agv109": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 183.36,
+   "heading_rad": 3.2003088219332385,
+   "pairs": 372,
+   "trans_rms_mm": 27.4,
+   "max_leave_one_run_out_change_deg": 0.15,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 183.09,
+     "own_run_pairs": 131,
+     "leave_this_run_out_heading_deg": 183.51
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 183.44,
+     "own_run_pairs": 145,
+     "leave_this_run_out_heading_deg": 183.32
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 183.6,
+     "own_run_pairs": 96,
+     "leave_this_run_out_heading_deg": 183.27
+    }
+   }
+  },
+  "agv110": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 177.63,
+   "heading_rad": 3.1002015641829495,
+   "pairs": 420,
+   "trans_rms_mm": 26.9,
+   "max_leave_one_run_out_change_deg": 0.31,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 178.05,
+     "own_run_pairs": 147,
+     "leave_this_run_out_heading_deg": 177.4
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 177.21,
+     "own_run_pairs": 175,
+     "leave_this_run_out_heading_deg": 177.94
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 177.76,
+     "own_run_pairs": 98,
+     "leave_this_run_out_heading_deg": 177.59
+    }
+   }
+  },
+  "agv111": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 176.15,
+   "heading_rad": 3.074470484373535,
+   "pairs": 482,
+   "trans_rms_mm": 41.8,
+   "max_leave_one_run_out_change_deg": 0.3,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 177.93,
+     "own_run_pairs": 70,
+     "leave_this_run_out_heading_deg": 175.89
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 176.46,
+     "own_run_pairs": 117,
+     "leave_this_run_out_heading_deg": 176.07
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 176.46,
+     "own_run_pairs": 61,
+     "leave_this_run_out_heading_deg": 176.12
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 174.7,
+     "own_run_pairs": 71,
+     "leave_this_run_out_heading_deg": 176.45
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 176.14,
+     "own_run_pairs": 79,
+     "leave_this_run_out_heading_deg": 176.16
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 175.74,
+     "own_run_pairs": 84,
+     "leave_this_run_out_heading_deg": 176.25
+    }
+   }
+  },
+  "agv112": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 177.81,
+   "heading_rad": 3.1034105288987366,
+   "pairs": 522,
+   "trans_rms_mm": 28.2,
+   "max_leave_one_run_out_change_deg": 0.34,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 178.96,
+     "own_run_pairs": 79,
+     "leave_this_run_out_heading_deg": 177.58
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 178.55,
+     "own_run_pairs": 82,
+     "leave_this_run_out_heading_deg": 177.66
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 179.61,
+     "own_run_pairs": 81,
+     "leave_this_run_out_heading_deg": 177.47
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 177.18,
+     "own_run_pairs": 102,
+     "leave_this_run_out_heading_deg": 177.97
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 176.13,
+     "own_run_pairs": 89,
+     "leave_this_run_out_heading_deg": 178.09
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 176.25,
+     "own_run_pairs": 89,
+     "leave_this_run_out_heading_deg": 178.11
+    }
+   }
+  },
+  "agv114": {
+   "status": "ok",
+   "mirror": false,
+   "heading_deg": 182.73,
+   "heading_rad": 3.189163550030398,
+   "pairs": 522,
+   "trans_rms_mm": 25.6,
+   "max_leave_one_run_out_change_deg": 0.3,
+   "runs": {
+    "S4/2026-12-08_10robots_run1": {
+     "own_run_heading_deg": 183.39,
+     "own_run_pairs": 72,
+     "leave_this_run_out_heading_deg": 182.64
+    },
+    "S4/2026-12-08_10robots_run2": {
+     "own_run_heading_deg": 183.61,
+     "own_run_pairs": 83,
+     "leave_this_run_out_heading_deg": 182.58
+    },
+    "S4/2026-12-08_10robots_run3": {
+     "own_run_heading_deg": 185.08,
+     "own_run_pairs": 59,
+     "leave_this_run_out_heading_deg": 182.48
+    },
+    "S7/2026-12-08_8robots_run1": {
+     "own_run_heading_deg": 182.58,
+     "own_run_pairs": 86,
+     "leave_this_run_out_heading_deg": 182.76
+    },
+    "S7/2026-12-08_8robots_run2": {
+     "own_run_heading_deg": 181.85,
+     "own_run_pairs": 114,
+     "leave_this_run_out_heading_deg": 183.03
+    },
+    "S7/2026-12-08_8robots_run3": {
+     "own_run_heading_deg": 181.93,
+     "own_run_pairs": 108,
+     "leave_this_run_out_heading_deg": 182.95
+    }
+   }
+  }
+ }
+}

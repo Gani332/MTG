@@ -1,0 +1,10 @@
+# Kalibr IMU noise model for agv105 on LIDAR-FILTERED data (kalibr_prepare.py notches the line).
+# Noise densities: worst axis, in operation after notching (broadband vibration still included).
+# Starting point for camera-IMU calibration: scale the densities until Kalibr's normalised gyro and
+# accel residuals are ~1 (docs/EXT_IMU_KALIBR.md), then record the scaled file.
+rostopic: /imu
+update_rate: 221.9
+accelerometer_noise_density: 0.004029986608008435
+accelerometer_random_walk: 0.0001108503730718788
+gyroscope_noise_density: 9.430517860523503e-05
+gyroscope_random_walk: 1.3302273046474253e-06
