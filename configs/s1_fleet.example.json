@@ -1,0 +1,26 @@
+{
+  "duration": 180,
+  "linear": 0.08,
+  "max_radius_error": 0.2,
+  "recovery_timeout": 45,
+  "max_pauses": 20,
+  "max_pause_seconds": 120,
+  "recovery_stable_sec": 1.5,
+  "runtime_imu_rearm": true,
+  "max_imu_rearms": 5,
+  "auto_resume_sec": 3,
+  "link_abort_sec": 15,
+  "startup_timeout": 90,
+  "robots": [
+    {
+      "name": "agv100",
+      "host": "agv100.local",
+      "pose_topic": "/optitrack/rigid_bodies/orkar_agv100",
+      "radius": 0.9,
+      "center_x": 0.0,
+      "center_y": 0.0,
+      "direction": "cw",
+      "forward_yaw_offset_deg": 0.0
+    }
+  ]
+}

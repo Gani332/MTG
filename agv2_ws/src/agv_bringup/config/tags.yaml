@@ -1,0 +1,21 @@
+# Size is the AprilTag code side length in metres, as expected by apriltag_ros.
+# Pose scale is only accurate if this matches the printed tag you are testing.
+standalone_tags:
+  - id: 0
+    size: 0.1
+    name: "tag_0"
+  - id: 1
+    size: 0.1
+    name: "tag_1"
+  - id: 2
+    size: 0.1
+    name: "tag_2"
+  - id: 3
+    size: 0.1
+    name: "tag_3"
+  - id: 4
+    size: 0.1
+    name: "tag_4"
+  - id: 5
+    size: 0.1
+    name: "tag_5"
