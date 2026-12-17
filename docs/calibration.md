@@ -32,6 +32,24 @@ The 16 December scores use the plate offset for AGV100 (45.6 mm forward, 6.3 mm 
 
 The [sensitivity table](../catalogue/sensitivity.csv) holds estimated trajectories, timestamps and headings fixed. It substitutes only the two alternative planar offsets in the optical reference and refits one rigid transform per team. The original scores are checked against the archive before comparison. Across 43 finite full-team solutions from 12 recordings, the median absolute change was 0.81 mm and the largest was 2.06 mm. Several solutions share a recording. These are sensitivity checks on existing outputs. An independent measurement of the mounted camera relative to the markers would be needed to establish absolute accuracy, including orientation. This sensitivity experiment uses the original 14 December baseline for both robots.
 
+## Fleet plate check
+
+The model definition saved with S3A-08-03 is byte-identical across all six S3 recordings and holds eight bodies. Applying the same plate fit to each gives the table below. AGV106 is absent from that file, so its row uses the 25 November definition, whose body matches the registered heading to 0.1°. For every body present in more than one dated definition (25 November, 10 December, S3), the fitted offsets agree to 0.1 mm.
+
+| Robot | Motive ID | Registered x, y (mm) | Plate x, y (mm) | Planar difference |
+| --- | ---: | ---: | ---: | ---: |
+| AGV114 | 38 | 38, −4 | 38.4, −4.5 | 0.6 mm |
+| AGV101 | 17 | 42, 3 | 38.4, 2.7 | 3.6 mm |
+| AGV111 | 30 | 49, 9 | 52.8, 9.9 | 3.9 mm |
+| AGV105 | 24 | 45, −5 | 45.6, −4.5 (4.0 mm residual) | 0.8 mm |
+| AGV112 | 31 | 47, 0 | 45.6, −4.5 | 4.7 mm |
+| AGV106 | 25 Nov | 47, 0 | 38.4, −11.7 | 14.5 mm |
+| AGV109 | 29 | 47, 0 | 31.2, −8.1 | 17.8 mm |
+
+AGV111 has a second assignment 36 mm further back. Its spin estimate rejects it. AGV105 has no assignment below 2 mm, probably because one marker has moved. Its best assignment, with a 4.0 mm residual, agrees with the registered offset.
+
+Offsets measured on the robots agree with the plate to within 4 mm. AGV106, AGV109 and AGV112 carry the fleet default (47, 0) and differ by 4.7 to 17.8 mm. Table 4 still uses the registered values for these three robots. For a 24.5 mm change on AGV100, the sensitivity check above found a median change of 0.81 mm and a maximum of 2.06 mm. Changes of similar size or smaller are expected here. The AGV109 plate value applies to S3A-08-01 to 03 and S3B-08-01 to 03. It probably also applies to S4-10-01 to 03: its registered heading was derived from motion and still lands on this body's grid to within 0.1°. No saved definition proves that. No definition is available for AGV100 ID 45 before 10 December, AGV103 ID 41 before 10 December, or the changed AGV110 body. Their registered offsets have not been checked against the plate.
+
 ## Reproduction
 
 The following checks require the original acquisition records, two Motive exports and the dated results archive. Supply paths to those files from a private copy. The first argument to optitrack.py is the parent of the acquisition folders.
@@ -39,6 +57,7 @@ The following checks require the original acquisition records, two Motive export
 ```sh
 python scripts/optitrack.py "$ACQUISITIONS" "$NOV_PROFILE" "$DEC_PROFILE"
 python scripts/plate_check.py "$ACQUISITIONS/s5_human_pilots/373c7ff9b152/modeldef.bin"
+python scripts/plate_check.py "$ACQUISITIONS/s3_collection/3fc4720faa52/modeldef.bin"
 python scripts/spin_check.py "$MTG_RESULTS"
 python scripts/sensitivity.py "$ARCHIVE/results_final_20261214.zip"
 ```
