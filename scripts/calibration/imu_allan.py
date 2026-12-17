@@ -46,7 +46,7 @@ from scipy import signal
 
 AXES = ["gyro_x", "gyro_y", "gyro_z", "accel_x", "accel_y", "accel_z"]
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = ROOT / "agv2_ws/src/agv_bringup/calibration/ext_imu"
+DEFAULT_OUT = ROOT / "calibration/ext_imu"
 
 
 # ----------------------------------------------------------------------------------------------- loading
@@ -320,7 +320,7 @@ RECORD_HEAD = """# External IMU calibration record
 
 One row per analysed static recording, updated by `scripts/calibration/imu_allan.py` (it replaces the row with the
 same robot and recording start, and adds new ones). Method, caveats and how to record: `docs/EXT_IMU_NOISE_CHARACTERISATION.md`.
-Per-robot detail and the Kalibr file: `agv2_ws/src/agv_bringup/calibration/ext_imu/<robot>/`.
+Per-robot detail and the Kalibr file: `calibration/ext_imu/<robot>/`.
 
 - **N sensor**: white noise density from the PSD floor at 1-8 Hz (below the lidar vibration). Gyro rad/s/sqrt(Hz),
   accel m/s^2/sqrt(Hz), axes x / y / z.

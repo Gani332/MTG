@@ -28,7 +28,9 @@ dry = "--dry-run" in sys.argv
 roots = [Path(a) for a in sys.argv[1:] if a != "--dry-run"]
 code = Path(I.__file__).resolve().parents[2]
 registry = code / "publication" / "pipeline" / "robots.json"
-calib = code / "agv2_ws" / "src" / "agv_bringup" / "calibration"
+calib = code / "calibration"
+if not calib.is_dir():  # code checkouts from before the calibration folder moved to the top level
+    calib = code / "agv2_ws" / "src" / "agv_bringup" / "calibration"
 assert registry.is_file() and calib.is_dir(), (registry, calib)
 
 

@@ -421,7 +421,7 @@ fi
 # Write initial manifest
 # ---------------------------------------------------------------------------
 ROS_DISTRO_VAL=$(echo "${ROS_DISTRO:-humble}")
-CALIB_DIR="${ROOT}/agv2_ws/src/agv_bringup/calibration"
+CALIB_DIR="${ROOT}/calibration"
 if [ -d "$CALIB_DIR" ]; then
     CALIB_HASH=$(find "$CALIB_DIR" -type f | sort | xargs sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1)
 else

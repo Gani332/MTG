@@ -3,7 +3,7 @@
 Runs in the shared ROS 2 Humble Singularity image. The recorded /tf_static is not
 used: the laser transform is rebuilt from the CAD registry and scan/odometry
 hand-eye calibration, while odom->base is rebuilt from odom_reint.tum. Lidar heading (pipeline.lidar_cal): the
-MoCap-referenced calibration of the run's own MoCap session (agv2_ws/src/agv_bringup/calibration/lidar/sessions.json),
+MoCap-referenced calibration of the run's own MoCap session (calibration/lidar/sessions.json),
 with the leave-this-run-out value when the run contributed to it; else this run's own scan/odometry fit if it passes
 the gate; else another session's value, flagged CROSS-SESSION. The run's own fit is always recorded next to the value
 used (cfg lidar_calibration_dir overrides the directory; null disables the MoCap calibrations).

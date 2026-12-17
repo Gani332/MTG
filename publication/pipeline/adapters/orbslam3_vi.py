@@ -7,7 +7,7 @@ without both is BLOCKED, not run with guessed values. Default ORB-SLAM3 behaviou
 initialisation (which resets the map until the IMU is initialised; untracked frames lower the coverage).
 Output: camera poses of the largest map (final, offline), converted from ORB-SLAM3's IMU-body poses with the run's
 own extrinsic (pipeline.orbslam3_vi).
-cfg: calib_root (default: the repo's agv2_ws/src/agv_bringup/calibration), registry, orb (ORB_SLAM3 dir, default
+cfg: calib_root (default: the repo's calibration), registry, orb (ORB_SLAM3 dir, default
 $SCR/orbslam3/ORB_SLAM3), sif, binds, perturbation (sensitivity studies only: see pipeline.orbslam3_vi.perturb).
 """
 import json

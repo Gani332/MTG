@@ -17,7 +17,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUTPUT = ROOT / "agv2_ws/src/agv_bringup/calibration/camera_intrinsics.yaml"
+DEFAULT_OUTPUT = ROOT / "calibration/camera_intrinsics.yaml"
 
 
 def camera_info_to_dict(msg: CameraInfo) -> dict:

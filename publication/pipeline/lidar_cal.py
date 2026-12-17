@@ -1,6 +1,6 @@
 """lidar_cal.py: the lidar heading for one robot in one run, from the per-MoCap-session calibration files.
 
-agv2_ws/src/agv_bringup/calibration/lidar/sessions.json lists MoCap sessions, each with its calibration file (written
+calibration/lidar/sessions.json lists MoCap sessions, each with its calibration file (written
 by scripts/calibration/lidar_mocap_calib.py). The lidar heading is fitted against MoCap truth, and the truth heading
 convention differed between sessions (1-3 Dec: 3 Dec supervisor offsets; 7 Dec: marker-plate offsets), so a run must use its own session's file. Rules, in order:
 
@@ -17,8 +17,8 @@ import json
 import math
 from pathlib import Path
 
-CAL_DIR = Path(__file__).resolve().parents[2] / "agv2_ws/src/agv_bringup/calibration/lidar"
-CAMERA_CAL_DIR = Path(__file__).resolve().parents[2] / "agv2_ws/src/agv_bringup/calibration/camera_yaw"
+CAL_DIR = Path(__file__).resolve().parents[2] / "calibration/lidar"
+CAMERA_CAL_DIR = Path(__file__).resolve().parents[2] / "calibration/camera_yaw"
 
 
 def _sessions(cal_dir):

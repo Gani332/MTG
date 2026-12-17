@@ -15,7 +15,7 @@ Steps:
     alignment as the planar ATE, but at the base point), applied to the whole estimated map.
  3. maps: every scan inside the window with an estimated pose within the tolerance and MoCap outside outages is
     placed twice (estimate, MoCap). The lidar heading and beam order come from the MoCap hand-eye calibration
-    (agv_bringup/calibration/lidar), the mount position from robots.json cad_base_to_sensor.laser.
+    (calibration/lidar), the mount position from robots.json cad_base_to_sensor.laser.
  4. metrics, on returns between min and max range:
     * point error: distance between each return's two placements (same beam, same scan): RMSE, median, p90.
       This is exact correspondence, no nearest-neighbour matching.
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline import evaluate as E, lidar as LID, tum  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_CAL = REPO / "agv2_ws/src/agv_bringup/calibration/lidar/lidar_heading_mocap_20261207.json"
+DEFAULT_CAL = REPO / "calibration/lidar/lidar_heading_mocap_20261207.json"
 CELL_M = 0.05
 
 

@@ -21,7 +21,7 @@ Every number here was measured on our robot, unless it says *datasheet* or *hypo
 | Analysis script, runs on a workstation only | `scripts/calibration/imu_allan.py <bag> --robot <name>` |
 | Script self-test | `scripts/calibration/imu_allan.py --selftest` |
 | **Calibrated values, all robots** (one row per run, with bag duration; updated by the script) | `docs/EXT_IMU_CALIBRATION.md` |
-| Per-robot detail and Kalibr file | `agv2_ws/src/agv_bringup/calibration/ext_imu/<robot>/` |
+| Per-robot detail and Kalibr file | `calibration/ext_imu/<robot>/` |
 | 2026-11-26 eight-hour bags | Retained on each robot under `~/agv_data/`; source paths are recorded in each report YAML |
 | Earlier agv111 8 h bag | robot `~/agv_data/allan_20261121_010429` (only copy; temperature log in `~/agv_data/diagnostics/`) |
 

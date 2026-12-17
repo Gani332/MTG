@@ -17,7 +17,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUTPUT = ROOT / "agv2_ws/src/agv_bringup/calibration/imu_intrinsics.yaml"
+DEFAULT_OUTPUT = ROOT / "calibration/imu_intrinsics.yaml"
 GRAVITY_NOMINAL_M_S2 = 9.81
 GRAVITY_TOLERANCE_M_S2 = 0.5
 GYRO_DRIFT_LIMIT_DEG_S = 0.1

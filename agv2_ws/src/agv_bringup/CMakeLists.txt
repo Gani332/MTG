@@ -32,7 +32,7 @@ add_executable(ext_imu_node src/ext_imu_node.cpp)
 target_compile_features(ext_imu_node PUBLIC cxx_std_17)
 ament_target_dependencies(ext_imu_node rclcpp sensor_msgs)
 
-install(DIRECTORY launch config calibration
+install(DIRECTORY launch config
   DESTINATION share/${PROJECT_NAME}
 )
 install(PROGRAMS scripts/rs_imu_capture_supervised.sh DESTINATION lib/${PROJECT_NAME})

@@ -1,7 +1,7 @@
 """OpenVINS (ov_msckf v2.7, ROS 2) monocular-inertial: rectified colour + external IMU, Kalibr calibration.
 
 RUNTIME "vanilla": needs Singularity, swarmslam.sif (ROS 2 Humble) and a built OpenVINS workspace. cfg keys:
-  calib_root  main-branch agv2_ws/src/agv_bringup/calibration     (required)
+  calib_root  main-branch calibration     (required)
   registry    pipeline/robots.json                               (default)
   sif         path to swarmslam.sif   (default ~/orkar/sif/swarmslam.sif)
   ov_ws       OpenVINS colcon workspace (default $SCR/openvins_ws)

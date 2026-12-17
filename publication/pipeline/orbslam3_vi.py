@@ -21,7 +21,7 @@ import numpy as np
 import yaml
 
 PUB = Path(__file__).resolve().parents[1]
-REPO_CALIB = PUB.parent / "agv2_ws" / "src" / "agv_bringup" / "calibration"
+REPO_CALIB = PUB.parent / "calibration"
 sys.path.insert(0, str(PUB))
 from orb_input import prepare  # noqa: E402
 

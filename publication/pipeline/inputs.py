@@ -79,7 +79,7 @@ def camera_time_shift(robot, registry=None, calib_root=None):
     the run once drift is removed. A robot without a committed candidate gets 0 and source None (reported, not hidden)."""
     import yaml
     registry = Path(registry or PUB / "pipeline" / "robots.json")
-    root = Path(calib_root or PUB.parent / "agv2_ws" / "src" / "agv_bringup" / "calibration")
+    root = Path(calib_root or PUB.parent / "calibration")
     reg = json.loads(registry.read_text())["robots"].get(robot) or {}
     if not reg.get("kalibr"):
         return {"camera_time_shift_ns": 0, "camera_time_shift_source": None}

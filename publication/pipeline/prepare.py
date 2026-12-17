@@ -44,7 +44,7 @@ from pipeline.adapters import robot_bag
 PUB = shared.PUB
 REPO = PUB.parent
 REGISTRY = PUB / "pipeline" / "robots.json"
-CALIB = REPO / "agv2_ws" / "src" / "agv_bringup" / "calibration"
+CALIB = REPO / "calibration"
 TRUTH_BUILD = REPO / "scripts" / "data" / "truth_build.py"
 PREPROCESSING = {"apriltag": {"enabled": True, "every_n_frames": 1}}   # as the final run (host_run cfg)
 FRONT_END = "rtabmap_vo"                                                # the fleet back ends' front end
