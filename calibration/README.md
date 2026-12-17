@@ -64,9 +64,9 @@ The model definition saved with S3A-08-03 is byte-identical across all six S3 re
 | AGV106 | 25 Nov | 47, 0 | 38.4, −11.7 | 14.5 mm |
 | AGV109 | 29 | 47, 0 | 31.2, −8.1 | 17.8 mm |
 
-AGV111 has a second assignment 36 mm further back. Its spin estimate rejects it. AGV105 has no assignment below 2 mm, probably because one marker has moved. Its best assignment, with a 4.0 mm residual, agrees with the registered offset.
+AGV111 has a second assignment 36 mm further back. Its spin estimate rejects it. AGV105 has no assignment below the 2 mm acceptance limit, probably because one marker has moved. A diagnostic search with a 6 mm cutoff finds a best candidate with a 4.0 mm residual (45.6, −4.5 mm), which agrees with the registered offset. That candidate is not an accepted fit.
 
-Offsets measured on the robots agree with the plate to within 4 mm. AGV106, AGV109 and AGV112 carry the fleet default (47, 0) and differ by 4.7 to 17.8 mm. Table 4 still uses the registered values for these three robots. For a 24.5 mm change on AGV100, the sensitivity check above found a median change of 0.81 mm and a maximum of 2.06 mm. Changes of similar size or smaller are expected here. The AGV109 plate value applies to S3A-08-01 to 03 and S3B-08-01 to 03. It probably also applies to S4-10-01 to 03: its registered heading was derived from motion and still lands on this body's grid to within 0.1°. No saved definition proves that. No definition is available for AGV100 ID 45 before 10 December, AGV103 ID 41 before 10 December, or the changed AGV110 body. Their registered offsets have not been checked against the plate.
+Offsets measured on the robots agree with the plate to within 4 mm. AGV106, AGV109 and AGV112 carry the fleet default (47, 0) and differ by 4.7 to 17.8 mm. Table 4 still uses the registered values for these three robots. The sensitivity check above found a median change of 0.81 mm and a maximum of 2.06 mm for the AGV100 and AGV103 offsets it tested. Those figures apply only to that test. The effect of the plate values for AGV106, AGV109 and AGV112 has not been measured. The AGV109 plate value applies to S3A-08-01 to 03 and S3B-08-01 to 03. It probably also applies to S4-10-01 to 03: its registered heading was derived from motion and still lands on this body's grid to within 0.1°. No saved definition proves that. No definition is available for AGV100 ID 45 before 10 December, AGV103 ID 41 before 10 December, or the changed AGV110 body. Their registered offsets have not been checked against the plate.
 
 ### Reproduction
 
@@ -76,6 +76,7 @@ The following checks require the original acquisition records, two Motive export
 python scripts/optitrack.py "$ACQUISITIONS" "$NOV_PROFILE" "$DEC_PROFILE"
 python scripts/plate_check.py "$ACQUISITIONS/s5_human_pilots/373c7ff9b152/modeldef.bin"
 python scripts/plate_check.py "$ACQUISITIONS/s3_collection/3fc4720faa52/modeldef.bin"
+python scripts/plate_check.py "$ACQUISITIONS/s3_collection/3fc4720faa52/modeldef.bin" --diagnostic-cutoff 6  # AGV105 diagnostic candidate only
 python scripts/spin_check.py "$MTG_RESULTS"
 python scripts/sensitivity.py "$ARCHIVE/results_final_20261214.zip"
 ```

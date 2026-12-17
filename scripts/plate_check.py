@@ -34,8 +34,8 @@ def bodies(path):
         pos += size
 
 
-def candidates(points, heading):
-    # Test every translation, retaining all fits within 2 mm, not just the nearest offset.
+def candidates(points, heading, cutoff=2.0):
+    # Test every translation, retaining all fits within the cutoff (2 mm acceptance), not just the nearest offset.
     angle = np.radians(np.arange(heading-5, heading+5.01, .1))
     c,s = np.cos(angle),np.sin(angle)
     rot = np.array([[c,-s],[-s,-c]]).transpose(2,0,1)
@@ -45,7 +45,7 @@ def candidates(points, heading):
     shift = (HOLES[idx]-oriented[:,None]).mean(axis=2)
     gap = np.linalg.norm(HOLES[idx]-oriented[:,None]-shift[:,:,None],axis=-1).max(axis=2)
     best = {}
-    for a,b in zip(*np.where(gap<2)):
+    for a,b in zip(*np.where(gap<cutoff)):
         key = tuple(idx[a,b])
         if len(set(key)) < len(points):
             continue
@@ -55,12 +55,19 @@ def candidates(points, heading):
 
 
 if __name__=='__main__':
+    # Acceptance is 2 mm. --diagnostic-cutoff MM lists looser candidates for inspection only; they are not accepted fits.
+    args = sys.argv[1:]
+    cutoff = 2.0
+    if '--diagnostic-cutoff' in args:
+        i = args.index('--diagnostic-cutoff')
+        cutoff = float(args[i+1])
+        del args[i:i+2]
     registry = json.loads((ROOT/'publication/pipeline/robots.json').read_text())['robots']
-    for r,mid,points in bodies(Path(sys.argv[1])):
+    for r,mid,points in bodies(Path(args[0])):
         if r not in registry or r not in ('agv100','agv103','agv101','agv105','agv111','agv112','agv114','agv106','agv109'):
             continue
         rec = registry[r]
         heading = rec['mocap_assets'][-1]['forward_yaw_offset_deg'] if 'mocap_assets' in rec else rec['mocap_forward_yaw_offset_deg']
         ref = np.array(rec['lever_arm_from_pivot_m']['camera'])*1000
-        fits = candidates(points,heading)
+        fits = candidates(points,heading,cutoff)
         print(r,mid,'registered',ref,'fits',[(round(g,2),round(d,2),np.round(v,2).tolist(),round(np.linalg.norm(v-ref),2)) for g,d,v in fits])
