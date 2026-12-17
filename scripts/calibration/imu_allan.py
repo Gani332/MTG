@@ -25,7 +25,7 @@ What it does
                                  moving mean, divided by sqrt(fs); includes all vibration
   5. Writes <out>/<robot>_imu_noise.yaml (everything above, raw and notched, plus provenance),
      <out>/<robot>_kalibr_imu.yaml (Kalibr imu.yaml), <out>/<robot>_allan_curves.csv and plots, and adds or
-     replaces the run's row (robot, start, bag duration, N, B, K) in the fleet record docs/EXT_IMU_CALIBRATION.md.
+     replaces the run's row (robot, start, bag duration, N, B, K) in the fleet record calibration/ext_imu/results.md.
 
 Usage
   scripts/calibration/imu_allan.py <bag-dir|file.mcap|file.npy> --robot agv111 \
@@ -315,11 +315,11 @@ def write_yaml(path, data, header, flow=None):
         yaml.safe_dump(data, fh, sort_keys=False, default_flow_style=flow, width=110)
 
 
-RECORD = ROOT / "docs/EXT_IMU_CALIBRATION.md"
+RECORD = ROOT / "calibration/ext_imu/results.md"
 RECORD_HEAD = """# External IMU calibration record
 
 One row per analysed static recording, updated by `scripts/calibration/imu_allan.py` (it replaces the row with the
-same robot and recording start, and adds new ones). Method, caveats and how to record: `docs/EXT_IMU_NOISE_CHARACTERISATION.md`.
+same robot and recording start, and adds new ones). Method, caveats and how to record: `calibration/ext_imu/noise.md`.
 Per-robot detail and the Kalibr file: `calibration/ext_imu/<robot>/`.
 
 - **N sensor**: white noise density from the PSD floor at 1-8 Hz (below the lidar vibration). Gyro rad/s/sqrt(Hz),
@@ -485,7 +485,7 @@ def main(argv=None):
     ap.add_argument("--note", default="", help="recording conditions, e.g. 'stationary, lidar spinning'")
     ap.add_argument("--temp-log", type=Path)
     ap.add_argument("--out", type=Path)
-    ap.add_argument("--record", type=Path, help="calibration record to update (default: docs/EXT_IMU_CALIBRATION.md)")
+    ap.add_argument("--record", type=Path, help="calibration record to update (default: calibration/ext_imu/results.md)")
     ap.add_argument("--no-notch", action="store_true")
     ap.add_argument("--min-line-ratio", type=float, default=100.0)
     ap.add_argument("--harmonic-ratio", type=float, default=10.0)
@@ -562,7 +562,7 @@ def main(argv=None):
                f"# Kalibr IMU noise model for {args.robot} on LIDAR-FILTERED data (kalibr_prepare.py notches the line).\n"
                "# Noise densities: worst axis, in operation after notching (broadband vibration still included).\n"
                "# Starting point for camera-IMU calibration: scale the densities until Kalibr's normalised gyro and\n"
-               "# accel residuals are ~1 (docs/EXT_IMU_KALIBR.md), then record the scaled file.\n", flow=False)
+               "# accel residuals are ~1 (calibration/ext_imu/kalibr.md), then record the scaled file.\n", flow=False)
 
     with open(out / f"{args.robot}_allan_curves.csv", "w", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")

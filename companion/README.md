@@ -10,7 +10,7 @@ The Table 4 scores include the AGV100 correction in the 16 December all_results.
 
 ## Calibration and provenance
 
-The methods revision uses the 14 December results archive for the sensitivity analysis and communication replay summary (SHA-256 dc7095561f29bf9483d7999663b02c246ead392de8b7ecd06c1d4c90a5a2fb4b). The code is in https://github.com/Gani332/MTG-SLAM at 0e057b7. See docs/calibration.md for the procedure.
+The methods revision uses the 14 December results archive for the sensitivity analysis and communication replay summary (SHA-256 dc7095561f29bf9483d7999663b02c246ead392de8b7ecd06c1d4c90a5a2fb4b). The code is in https://github.com/Gani332/MTG-SLAM at 0e057b7. See calibration/README.md for the procedure.
 
 optitrack_profiles.csv identifies the two source profiles by SHA-256 and distinguishes the 14 recordings with matching camera layouts from the 11 assigned by chronology. The triangulation residual is a property of the camera calibration. The 10 December Motive revisions used ID 16 for AGV100 and ID 39 for AGV103 with heading corrections of −92.9° and +0.873°, respectively. Numeric IDs may be reused across sessions.
 

@@ -7,7 +7,7 @@
 #
 # arm64 only: cv_bridge_boost fails to initialise ("SystemError: initialization of cv_bridge_boost raised unreported
 # exception") unless cv2 is imported first. Mount sitecustomize.py (next to this file) and put its folder first on
-# PYTHONPATH after sourcing the workspace; see docs/EXT_IMU_KALIBR.md.
+# PYTHONPATH after sourcing the workspace; see calibration/ext_imu/kalibr.md.
 FROM ros:noetic-perception
 
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive \

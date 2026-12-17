@@ -204,7 +204,7 @@ def main(argv=None):
     ap.add_argument("clip", type=Path, help="kalibr_record.sh bag directory (ROS 2 MCAP)")
     ap.add_argument("--out", type=Path, help="output directory (default: next to the clip)")
     ap.add_argument("--no-notch", action="store_true", help="write the IMU unfiltered (for comparison runs)")
-    ap.add_argument("--factory", action="store_true", help="hold the camera at its factory intrinsics, read from the clip's /camera/color/camera_info (recommended; see docs/EXT_IMU_KALIBR.md)")
+    ap.add_argument("--factory", action="store_true", help="hold the camera at its factory intrinsics, read from the clip's /camera/color/camera_info (recommended; see calibration/ext_imu/kalibr.md)")
     ap.add_argument("--factory-k", help="fx,fy,cx,cy from the robot's /camera/color/camera_info: undistort the images "
                     "with --factory-d and write a zero-distortion pinhole camchain with this K for Kalibr")
     ap.add_argument("--factory-d", help="k1,k2,p1,p2,k3 (plumb_bob) from the same camera_info")

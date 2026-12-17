@@ -13,7 +13,7 @@
 # transform per clip. Kalibr's intrinsics vary run to run (fx 386.9 vs 389.6 on agv111), so use only to compare.
 #
 # Outputs: <workdir>/<bag>-results-imucam.txt, -camchain-imucam.yaml, -report-imucam.pdf (comparison mode: in
-# <workdir>/joint/). Compare the two clips before accepting (docs/EXT_IMU_KALIBR.md).
+# <workdir>/joint/). Compare the two clips before accepting (calibration/ext_imu/kalibr.md).
 set -euo pipefail
 W=$(cd "$1" && pwd); A=$2; B=$3
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -37,7 +37,7 @@ for c in "$A" "$B"; do
 done' 2>&1 | grep -v "Gdk\|init server\|^$"
   grep -H -A1 "timeshift" "$W/$A-results-imucam.txt" "$W/$B-results-imucam.txt"
   # Normalised IMU residuals: ~1 means imu.yaml's noise matches this data. Otherwise scale the gyro/accel noise
-  # densities by these values and re-run (docs/EXT_IMU_KALIBR.md, step 7).
+  # densities by these values and re-run (calibration/ext_imu/kalibr.md, step 7).
   for c in "$A" "$B"; do
     echo "$c normalised residuals: $(grep -E '^(Gyroscope|Accelerometer) error \(imu0\):' "$W/$c-results-imucam.txt" \
       | sed -E 's/ error \(imu0\): +mean ([0-9.]+).*/ \1/' | tr '\n' ' ')"

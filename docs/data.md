@@ -1,6 +1,6 @@
 # Find the files behind a result
 
-[Start here](../README.md) · [Recording index](../catalogue/recordings.csv) · [Communication replays](../catalogue/replays.csv) · [Calibration](calibration.md)
+[Start here](../README.md) · [Recording index](../catalogue/recordings.csv) · [Communication replays](../catalogue/replays.csv) · [Calibration](../calibration/README.md)
 
 The paper uses **25 physical recordings**. The store holds 28. The three earlier S4 recordings for two, four and six robots remain in the archive. For those team sizes use the 11 December series identified in the catalogue. S6 replays the same measurements under different network conditions and adds no physical recordings.
 

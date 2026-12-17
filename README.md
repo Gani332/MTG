@@ -58,11 +58,11 @@ Run `make verify` to also check dependencies and tests. [Optional data tests](do
 
 ## Trace a result
 
-* **Measurements** — [data layout and field definitions](docs/data.md), [calibration evidence](docs/calibration.md) and [session registry](publication/pipeline/robots.json).
+* **Measurements** — [data layout and field definitions](docs/data.md), [calibration](calibration/README.md) and [session registry](publication/pipeline/robots.json).
 * **Computation** — [benchmark pipeline](publication/pipeline/), [graph replay](publication/gtsam_replay.py) and [scoring](publication/score.py).
 * **Verification** — [test suite](tests/), [store audit](scripts/audit_store.py) and [communication budgets](catalogue/caps.csv).
 * **Robots** — [ROS 2 robot software](agv2_ws/src/) with the [lidar SDK](drivers/YDLidar-SDK/) and [base firmware](firmware/myagv_base/), [setup](scripts/setup_robot_ros2.sh) and [pre-run checks](scripts/diagnostics/) ([design](docs/ROBOT_DIAGNOSTIC_PIPELINE.md)), and the [robot assembly](hardware/robot_assembly/) behind the sensor positions.
 * **Recording** — [session recorder, MoCap-feedback drivers and bag validator](scripts/logging/), [fleet sessions](scripts/scenarios/), [motion-capture bridge](scripts/mocap/), [network setup](scripts/network/) and [recorder settings](configs/).
-* **Calibration and processing** — [calibration tools](scripts/calibration/) with the [IMU noise](docs/EXT_IMU_NOISE_CHARACTERISATION.md), [Kalibr](docs/EXT_IMU_KALIBR.md), [results](docs/EXT_IMU_CALIBRATION.md) and [sensitivity](docs/EXT_IMU_EXTRINSIC_SENSITIVITY.md) notes, and [results processing](scripts/data/).
+* **Calibration and processing** — [calibration](calibration/README.md) (results and evidence for every sensor and the MoCap reference), [calibration tools](scripts/calibration/) and [results processing](scripts/data/).
 
 This review snapshot includes derived example data. Access to the full recordings and prepared store is restricted. Original ROS 2 bags are archived separately. See [provenance and access](docs/experiments.md#provenance) before redistributing.

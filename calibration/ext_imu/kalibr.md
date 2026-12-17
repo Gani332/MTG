@@ -1,8 +1,8 @@
 # External IMU: camera-to-IMU calibration (Kalibr)
 
 How the transform and time offset between the D455 colour camera and the external ISM330DHCX (`/imu`) are
-calibrated, and what agv111 gave. The per-robot results table is in `docs/EXT_IMU_CALIBRATION.md` (section
-"Camera-to-IMU (Kalibr)"). The noise model that feeds Kalibr is in `docs/EXT_IMU_NOISE_CHARACTERISATION.md`.
+calibrated, and what agv111 gave. The per-robot results table is in `calibration/ext_imu/results.md` (section
+"Camera-to-IMU (Kalibr)"). The noise model that feeds Kalibr is in `calibration/ext_imu/noise.md`.
 
 Tested = measured on our robots. Everything else is marked as a hypothesis or a working threshold.
 
@@ -15,7 +15,7 @@ until its normalised IMU residuals are about 1 ("residual-matched"). This is the
 
 | Path | What |
 |---|---|
-| `docs/calibration_targets/aprilgrid_6x8_A3_33mm.{pdf,yaml}` | Target used on agv111: Kalibr AprilGrid, 6x8 tags, 33 mm, spacing 0.3, made with Kalibr's own `kalibr_create_target_pdf` (A4 23 mm version alongside). Kalibr's published A0 target download link is dead. |
+| `calibration/targets/aprilgrid_6x8_A3_33mm.{pdf,yaml}` | Target used on agv111: Kalibr AprilGrid, 6x8 tags, 33 mm, spacing 0.3, made with Kalibr's own `kalibr_create_target_pdf` (A4 23 mm version alongside). Kalibr's published A0 target download link is dead. |
 | `scripts/calibration/kalibr_record.sh` | Robot side. Starts the normal bringup (external IMU on, D455 IMU off, base on a dummy cmd topic), records `/camera/color/image_raw`, `/camera/color/camera_info` and `/imu` for N s, stops everything with SIGINT. |
 | `scripts/calibration/kalibr_prepare.py` | Workstation. Finds the lidar line in the clip, notch-filters `/imu` (zero phase), and with `--factory` undistorts the images with the clip's factory `camera_info` and writes a zero-distortion pinhole camchain with the factory K. Output: ROS1 bag (mono8) + camchain for Kalibr, before/after IMU spectrum. |
 | `scripts/calibration/kalibr_docker/` | `Dockerfile` (Kalibr, ROS1 noetic, pinned commit), `sitecustomize.py` (arm64 workaround), `run_kalibr.sh` (factory mode: camera-IMU per clip with the factory camchain; comparison mode: Kalibr intrinsics). |
@@ -60,7 +60,7 @@ Kalibr only reads ROS1 bags, which is why the workstation step converts. Nothing
    as `<robot>_kalibr_imu_matched.yaml`. Below 1 means the IMU is trusted too little, above 1 too much.
 8. **Accept** only if the two clips agree to under about 0.5 deg rotation, a few mm translation and 1-2 ms time
    shift (working thresholds), and reprojection is well under 1 px. Average the two, store under
-   `calibration/ext_imu/<robot>/kalibr_<date>/`, and add a row to `docs/EXT_IMU_CALIBRATION.md`.
+   `calibration/ext_imu/<robot>/kalibr_<date>/`, and add a row to `calibration/ext_imu/results.md`.
 
 ## agv111 result (2026-11-23, lab)
 

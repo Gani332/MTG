@@ -9,7 +9,7 @@ The external IMU is the Adafruit ISM330DHCX on `/imu`, published by `ext_imu_nod
 
 This page covers its stochastic noise model: white noise, bias instability and random walk, from Allan
 variance. It also covers the lidar vibration that shows up in it. Camera–IMU extrinsics and time offset are a
-separate calibration; see `docs/EXT_IMU_KALIBR.md` for its per-robot status.
+separate calibration; see `calibration/ext_imu/kalibr.md` for its per-robot status.
 
 Every number here was measured on our robot, unless it says *datasheet* or *hypothesis*.
 
@@ -20,7 +20,7 @@ Every number here was measured on our robot, unless it says *datasheet* or *hypo
 | Recording script, runs on the robot | `scripts/calibration/imu_allan_record.sh [hours] [rate_hz]` |
 | Analysis script, runs on a workstation only | `scripts/calibration/imu_allan.py <bag> --robot <name>` |
 | Script self-test | `scripts/calibration/imu_allan.py --selftest` |
-| **Calibrated values, all robots** (one row per run, with bag duration; updated by the script) | `docs/EXT_IMU_CALIBRATION.md` |
+| **Calibrated values, all robots** (one row per run, with bag duration; updated by the script) | `calibration/ext_imu/results.md` |
 | Per-robot detail and Kalibr file | `calibration/ext_imu/<robot>/` |
 | 2026-11-26 eight-hour bags | Retained on each robot under `~/agv_data/`; source paths are recorded in each report YAML |
 | Earlier agv111 8 h bag | robot `~/agv_data/allan_20261121_010429` (only copy; temperature log in `~/agv_data/diagnostics/`) |
@@ -41,7 +41,7 @@ and Allan/PSD plots.
    `python3 scripts/calibration/imu_allan.py <bag dir> --robot <name> --note "stationary, lidar spinning"`.
    - It picks up the temperature log that the recording script copies into the bag.
    - An 8 h bag (6.3M messages) takes about 45 s end to end on the Mac.
-6. **Commit `docs/EXT_IMU_CALIBRATION.md`** (the script has added the run's row) **and the robot's results folder**.
+6. **Commit `calibration/ext_imu/results.md`** (the script has added the run's row) **and the robot's results folder**.
 
 ## Method (what the analysis script does)
 
@@ -121,7 +121,7 @@ open item.
 
 ## Fleet captures (8.01 h static, 2026-11-26)
 
-The ten completed captures listed in `docs/EXT_IMU_CALIBRATION.md` were all stationary with the lidar spinning.
+The ten completed captures listed in `calibration/ext_imu/results.md` were all stationary with the lidar spinning.
 They contain 6.28–6.40 million samples each at 217.6–222.0 Hz. Every bag passed the continuity checks: no gaps
 over five sample periods, backwards timestamps or zero-acceleration samples. The detected narrow vibration
 fundamental was 17.39–18.24 Hz across the fleet.
@@ -189,7 +189,7 @@ under the top plate.
   axis but stays 2–7× above the chip level: the broadband 40–110 Hz vibration is not notched.
 - `imu_allan.py` now writes this as `noise_density_in_operation_filtered` and `<robot>_kalibr_imu_filtered.yaml`.
 - For camera–IMU calibration on filtered data these values are the starting point and are then scaled to Kalibr's
-  residuals (agv111: `agv111_kalibr_imu_matched.yaml`, gyro 1.14e-4, accel 4.7e-3); see `docs/EXT_IMU_KALIBR.md`.
+  residuals (agv111: `agv111_kalibr_imu_matched.yaml`, gyro 1.14e-4, accel 4.7e-3); see `calibration/ext_imu/kalibr.md`.
 
 **For Kalibr and VIO:**
 - `agv111_kalibr_imu.yaml` uses the worst-axis N_eff, which includes the vibration the robot always has: gyro

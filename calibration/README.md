@@ -1,8 +1,26 @@
-# Calibration evidence
+# Calibration
+
+This folder holds every calibration result used by the benchmark, and the evidence behind each one. The robot registry ([robots.json](../publication/pipeline/robots.json)) names the file each robot uses, relative to this folder. The pipeline reads the files from here: `calib_root` defaults to this folder. `prepare.py` records each file's SHA-256 in the cleaned-data manifests, so result files are never edited after use.
+
+## What is calibrated
+
+| Quantity | Where | Method and evidence |
+| --- | --- | --- |
+| Camera intrinsics | Each recording (`/camera/color/camera_info`) | D455 factory values, exported per robot during preparation. Kalibr's refitted intrinsics did not repeat between clips, so they are not used. |
+| External IMU noise (Allan variance) | [ext_imu/](ext_imu/) `<robot>/allan_<date>/` | [Noise characterisation](ext_imu/noise.md), with one row per static recording in [results](ext_imu/results.md) |
+| Camera-to-IMU extrinsic and time shift (Kalibr) | [ext_imu/](ext_imu/) `<robot>/kalibr_<date>/` | [Kalibr procedure](ext_imu/kalibr.md), per-robot [results](ext_imu/results.md) and [extrinsic sensitivity](ext_imu/extrinsic_sensitivity.md) |
+| Calibration targets | [targets/](targets/) | Kalibr AprilGrid boards (PDF and YAML) |
+| Lidar heading per MoCap session | [lidar/](lidar/) | [Lidar README](lidar/README.md) |
+| Camera (visual odometry) heading per MoCap session | [camera_yaw/](camera_yaw/) | [Camera heading README](camera_yaw/README.md) |
+| Optical reference and camera-to-marker offsets | registry `lever_arm_from_pivot_m`, `mocap_assets` | [Below](#mocap-reference-and-camera-to-marker-offsets) |
+
+The tools that produced these results are in [scripts/calibration/](../scripts/calibration/). Some older noise files name `docs/EXT_IMU_KALIBR.md` in their header comment. That procedure is now [ext_imu/kalibr.md](ext_imu/kalibr.md).
+
+## MoCap reference and camera-to-marker offsets
 
 The optical system tracks reflective markers. The mapping graph uses onboard measurements including printed AprilTags. These are separate observations.
 
-## Optical reference
+### Optical reference
 
 | Motive profile | Cameras | Mean 3D residual | 95th percentile | Geometry matches | Date assignments |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -11,7 +29,7 @@ The optical system tracks reflective markers. The mapping graph uses onboard mea
 
 The residuals come from the triangulation fields in the profiles. Each assignment uses the latest applicable profile before acquisition. When camera snapshots exist, the camera identifiers and all inter-camera distances must also agree to within 0.01 mm. This identifies the arrangement even if the room origin moves. Eleven assignments rely on dates alone. See [the profile table](../catalogue/optitrack.csv) for the source hashes and evidence per recording.
 
-## Rebuilt bodies
+### Rebuilt bodies
 
 On 10 December AGV100 and AGV103 were rebuilt in Motive. The SLAM inputs retain the earlier translations. Headings depend on acquisition time. Check the model definition with the date because Motive can reuse an ID. Positions below are relative to the marker pivot with forward and left positive.
 
@@ -24,15 +42,15 @@ The plate fit uses the 18 mm grid, a nominal camera centre 168 mm ahead of the c
 
 An alternative check fits the apparent rotation centre from the marker path over S5 turns. At 10 Hz we smooth angular speed over 0.5 s, retain contiguous samples between 0.3 and 2 rad/s outside flagged gaps, and require at least 45° of net rotation with total span at most 2.15 rad. We solve for one fixed centre per turn and use the median across turns. The estimated forward offset ranges from 46.5 to 50.8 mm for AGV100 and 51.9 to 52.5 mm for AGV103 across the three recordings. Translation during a turn and wheel slip can bias these estimates, especially laterally. Full results for every robot appear in [spins.csv](../catalogue/spins.csv).
 
-## Evaluation reference for Table 4
+### Evaluation reference for Table 4
 
 The 16 December scores use the plate offset for AGV100 (45.6 mm forward, 6.3 mm left) for the rebuilt body in S1-08-02, S1-08-03 and all six S3 and three S5 recordings. AGV103 retains its recorded offset. The correction applies only when scoring against OptiTrack. Keep the original sensor and tag geometry when running SLAM. In the corrected evaluation pipeline the reference comes from `reference_lever_arm_from_pivot_m` for this asset. The results catalogue and reviewer guide use the corrected scores.
 
-## Effect on the reported score
+### Effect on the reported score
 
 The [sensitivity table](../catalogue/sensitivity.csv) holds estimated trajectories, timestamps and headings fixed. It substitutes only the two alternative planar offsets in the optical reference and refits one rigid transform per team. The original scores are checked against the archive before comparison. Across 43 finite full-team solutions from 12 recordings, the median absolute change was 0.81 mm and the largest was 2.06 mm. Several solutions share a recording. These are sensitivity checks on existing outputs. An independent measurement of the mounted camera relative to the markers would be needed to establish absolute accuracy, including orientation. This sensitivity experiment uses the original 14 December baseline for both robots.
 
-## Fleet plate check
+### Fleet plate check
 
 The model definition saved with S3A-08-03 is byte-identical across all six S3 recordings and holds eight bodies. Applying the same plate fit to each gives the table below. AGV106 is absent from that file, so its row uses the 25 November definition, whose body matches the registered heading to 0.1°. For every body present in more than one dated definition (25 November, 10 December, S3), the fitted offsets agree to 0.1 mm.
 
@@ -50,7 +68,7 @@ AGV111 has a second assignment 36 mm further back. Its spin estimate rejects it.
 
 Offsets measured on the robots agree with the plate to within 4 mm. AGV106, AGV109 and AGV112 carry the fleet default (47, 0) and differ by 4.7 to 17.8 mm. Table 4 still uses the registered values for these three robots. For a 24.5 mm change on AGV100, the sensitivity check above found a median change of 0.81 mm and a maximum of 2.06 mm. Changes of similar size or smaller are expected here. The AGV109 plate value applies to S3A-08-01 to 03 and S3B-08-01 to 03. It probably also applies to S4-10-01 to 03: its registered heading was derived from motion and still lands on this body's grid to within 0.1°. No saved definition proves that. No definition is available for AGV100 ID 45 before 10 December, AGV103 ID 41 before 10 December, or the changed AGV110 body. Their registered offsets have not been checked against the plate.
 
-## Reproduction
+### Reproduction
 
 The following checks require the original acquisition records, two Motive exports and the dated results archive. Supply paths to those files from a private copy. The first argument to optitrack.py is the parent of the acquisition folders.
 
