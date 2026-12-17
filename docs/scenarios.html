@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Robot C-SLAM Dataset: Experimental Protocol</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #020817;
+      --panel: #050d1a;
+      --panel-2: #0a1628;
+      --line: #1e293b;
+      --muted: #64748b;
+      --text: #cbd5e1;
+      --bright: #f1f5f9;
+      --green: #34d399;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #f59e0b;
+      --red: #fb7185;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    body { font-family: 'IBM Plex Sans', sans-serif; }
+    button, a { font: inherit; }
+    a { color: var(--cyan); }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .topbar {
+      min-height: 78px;
+      padding: 15px 26px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .eyebrow, .section-label, .mono { font-family: 'IBM Plex Mono', monospace; }
+    .eyebrow { color: #475569; font-size: 9px; letter-spacing: 2.5px; margin-bottom: 4px; }
+    h1 { margin: 0; color: var(--bright); font-size: 19px; line-height: 1.2; letter-spacing: 0; overflow-wrap: anywhere; }
+    .subtitle { margin-top: 4px; color: var(--muted); font: 10px 'IBM Plex Mono', monospace; }
+    .summary-chips { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+    .chip {
+      min-width: 90px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 5px;
+      text-align: center;
+    }
+    .chip strong { display: block; color: var(--bright); font: 600 11px 'IBM Plex Mono', monospace; }
+    .chip span { display: block; color: var(--muted); font: 8px 'IBM Plex Mono', monospace; margin-top: 2px; }
+
+    .notice {
+      padding: 11px 26px;
+      border-bottom: 1px solid var(--line);
+      background: #07101f;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .notice-item { border-left: 2px solid #334155; padding-left: 10px; min-width: 0; }
+    .notice-item strong { display: block; color: #94a3b8; font-size: 10px; margin-bottom: 2px; }
+    .notice-item span { display: block; color: #52627a; font-size: 9px; line-height: 1.35; }
+
+    .app { height: calc(100vh - 154px); display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+    .sidebar { border-right: 1px solid var(--line); overflow-y: auto; }
+    .nav-item {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #0a0f1e;
+      border-left: 3px solid transparent;
+      background: transparent;
+      padding: 12px 14px;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .nav-item:hover { background: #071222; }
+    .nav-item.active { background: var(--panel-2); border-left-color: var(--accent); }
+    .nav-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .nav-id { color: #64748b; font: 600 12px 'IBM Plex Mono', monospace; }
+    .nav-item.active .nav-id { color: var(--accent); }
+    .badge {
+      border: 1px solid currentColor;
+      border-radius: 3px;
+      padding: 2px 5px;
+      color: #475569;
+      font: 7px 'IBM Plex Mono', monospace;
+      white-space: nowrap;
+    }
+    .nav-item.active .badge { color: var(--accent); }
+    .nav-title { display: block; margin-top: 5px; color: #64748b; font-size: 11px; line-height: 1.3; }
+    .nav-item.active .nav-title { color: var(--text); }
+    .nav-meta { display: block; margin-top: 5px; color: #334155; font: 8px 'IBM Plex Mono', monospace; }
+
+    .content { min-width: 0; overflow-y: auto; padding: 24px 28px 36px; }
+    .content-inner { width: min(1160px, 100%); margin: 0 auto; }
+    .page-head { margin-bottom: 17px; }
+    .title-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .page-id { color: var(--bright); font: 700 26px 'IBM Plex Sans', sans-serif; }
+    .page-title { color: var(--accent); font-size: 19px; font-weight: 600; }
+    .status {
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border-radius: 3px;
+      padding: 3px 7px;
+      font: 8px 'IBM Plex Mono', monospace;
+      letter-spacing: 1px;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; color: #52627a; font: 9px 'IBM Plex Mono', monospace; }
+    .meta-row b { color: var(--accent); font-weight: 500; }
+
+    .band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+      margin: 18px 0;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 18px;
+    }
+    .band .section-label { color: var(--accent); }
+    .band p { margin: 0; color: #a8b5c7; font-size: 12px; line-height: 1.6; }
+    .section-label { font-size: 8px; letter-spacing: 1.8px; color: #52627a; }
+
+    .two-col { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .panel { min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; overflow: hidden; }
+    .panel + .panel { margin-top: 14px; }
+    .panel-title { padding: 9px 12px; border-bottom: 1px solid var(--line); color: #52627a; font: 8px 'IBM Plex Mono', monospace; letter-spacing: 1.8px; }
+    .panel-body { padding: 13px 14px; }
+    .diagram { min-height: 235px; display: grid; place-items: center; padding: 8px; }
+    .diagram svg { width: 100%; height: auto; max-height: 270px; }
+
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; margin-bottom: 9px; color: #b7c3d4; font-size: 11px; line-height: 1.5; }
+    .steps li:last-child { margin-bottom: 0; }
+    .step-no { color: var(--accent); font: 9px 'IBM Plex Mono', monospace; padding-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .fact { border-top: 2px solid var(--accent); background: #071222; padding: 11px 12px; min-height: 92px; }
+    .fact strong { display: block; color: #94a3b8; font-size: 10px; margin-bottom: 5px; }
+    .fact p { margin: 0; color: #64748b; font-size: 10px; line-height: 1.5; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    th { color: #52627a; font: 8px 'IBM Plex Mono', monospace; letter-spacing: 1px; text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+    td { color: #94a3b8; padding: 9px 8px; border-bottom: 1px solid #111c2f; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .pass { color: var(--green); }
+    .optional { color: var(--amber); }
+    .impl { display: inline-block; border-radius: 3px; padding: 1px 5px; margin-right: 4px; font: 600 8px 'IBM Plex Mono', monospace; letter-spacing: 0.5px; }
+    .impl-none { color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); background: color-mix(in srgb, var(--red) 10%, transparent); }
+    .impl-partial { color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+    .impl-note { color: var(--red); font: 9px 'IBM Plex Mono', monospace; }
+    .impl-banner { margin: 12px 0; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--red) 45%, transparent); border-left: 3px solid var(--red); background: color-mix(in srgb, var(--red) 8%, transparent); color: var(--text); font-size: 11px; line-height: 1.6; }
+    .impl-banner strong { display: block; color: var(--red); font: 600 9px 'IBM Plex Mono', monospace; letter-spacing: 1px; margin-bottom: 3px; }
+    .warn { color: var(--red); }
+
+    .source-list { display: grid; gap: 8px; }
+    .source-list a { font-size: 10px; text-decoration: none; }
+    .source-list a:hover { text-decoration: underline; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 9px; color: #64748b; font: 8px 'IBM Plex Mono', monospace; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend i { width: 9px; height: 9px; display: inline-block; border: 1px solid currentColor; }
+    .legend .robot-key { border-radius: 50%; background: var(--accent); color: var(--accent); }
+    .legend .tag-key { background: #38bdf8; color: #38bdf8; transform: rotate(45deg); }
+    .legend .box-key { background: #f59e0b33; color: #f59e0b; }
+    .legend .path-key { width: 16px; height: 0; border: 0; border-top: 2px solid var(--accent); }
+    .coord-note { margin: 9px 0 0; color: #52627a; font-size: 9px; line-height: 1.5; }
+    .table-wrap { overflow-x: auto; }
+    .positions td:first-child { color: var(--accent); font: 600 9px 'IBM Plex Mono', monospace; white-space: nowrap; }
+    .positions td:nth-child(2), .positions td:nth-child(3) { font-family: 'IBM Plex Mono', monospace; }
+    .diagram-legend { margin: 0; padding: 0 13px 12px; }
+    .setup-callout { border-left: 2px solid var(--accent); padding: 1px 0 1px 11px; color: #94a3b8; font-size: 10px; line-height: 1.55; }
+    .operator-brief { margin: 14px 0; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: #071222; padding: 11px 13px; color: #b7c3d4; font-size: 11px; line-height: 1.6; }
+    .operator-brief strong { display: block; margin-bottom: 3px; color: var(--accent); font: 8px 'IBM Plex Mono', monospace; letter-spacing: 1.4px; }
+    .footer-note { color: #475569; font-size: 9px; line-height: 1.55; margin-top: 16px; }
+
+    @media (max-width: 900px) {
+      .topbar { align-items: flex-start; }
+      .summary-chips { justify-content: flex-start; }
+      .notice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app { height: auto; min-height: calc(100vh - 154px); grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--line); display: flex; overflow-x: auto; }
+      .nav-item { min-width: 180px; border-bottom: 0; border-right: 1px solid #0a0f1e; }
+      .content { overflow: visible; padding: 20px; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .topbar { padding: 14px 16px; flex-direction: column; }
+      .topbar > div { min-width: 0; width: 100%; }
+      h1 { font-size: 18px; overflow-wrap: normal; }
+      .summary-chips { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chip { min-width: 0; }
+      .notice { padding: 10px 16px; grid-template-columns: 1fr; }
+      .app { min-height: 0; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .band { grid-template-columns: 1fr; gap: 7px; }
+      .content { padding: 18px 14px 30px; }
+      .chip { min-width: 82px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">UCL ROBOTICS AND AI | HERE EAST</div>
+      <h1>Multi-Robot C-SLAM Dataset: Experimental Protocol</h1>
+      <div class="subtitle">Publication collection plan | real robots | 9 x 7 m MoCap arena | ROS 2 multimodal bags</div>
+    </div>
+    <div class="summary-chips">
+      <div class="chip"><strong>10</strong><span>maximum real robots</span></div>
+      <div class="chip"><strong>21</strong><span>planned core physical runs</span></div>
+      <div class="chip"><strong>3</strong><span>valid repeats / condition</span></div>
+      <div class="chip"><strong>MCAP</strong><span>strictly audited storage</span></div>
+    </div>
+  </header>
+
+  <section class="notice" aria-label="Non-negotiable protocol rules">
+    <div class="notice-item"><strong>Freeze the platform</strong><span>No firmware, driver, calibration, mount, or camera-profile changes during the campaign.</span></div>
+    <div class="notice-item"><strong>Record locally</strong><span>Each robot records sensors locally. The supervisor records one authoritative fleet GT bag.</span></div>
+    <div class="notice-item"><strong>Audit before scoring</strong><span>Keep raw bags and flags. Define track eligibility before benchmark results are seen.</span></div>
+    <div class="notice-item"><strong>Ten robots first</strong><span>Protect the repeated 10-robot experiment. Any larger fleet is a separate, optional crowding test.</span></div>
+  </section>
+
+  <main class="app">
+    <nav class="sidebar" id="sidebar" aria-label="Protocol sections"></nav>
+    <section class="content"><div class="content-inner" id="content"></div></section>
+  </main>
+
+  <script type="application/json" id="orkar-protocol">
+{
+  "version": "orkar-protocol-3-collection-draft",
+  "scenario_ids": ["S1","S2","S3","S4","S5","S6","S7"],
+  "arena_m": [
+    9,
+    7
+  ],
+  "survey_status": "nominal only",
+  "boxes_xy": [
+    [
+      1,
+      3.5
+    ],
+    [
+      8,
+      3.5
+    ],
+    [
+      4.5,
+      1.25
+    ],
+    [
+      4.5,
+      5.75
+    ]
+  ],
+  "S1": {
+    "seconds": 480,
+    "repeats": 3,
+    "rings": [
+      {
+        "centre": [
+          3.25,
+          3.5
+        ],
+        "radius": 1.5,
+        "direction": "cw",
+        "phase_deg": [
+          0,
+          90,
+          180,
+          270
+        ]
+      },
+      {
+        "centre": [
+          5.75,
+          3.5
+        ],
+        "radius": 1.5,
+        "direction": "ccw",
+        "phase_deg": [
+          45,
+          135,
+          225,
+          315
+        ]
+      }
+    ]
+  },
+  "S2": {
+    "seconds": 480,
+    "repeats": 3,
+    "columns": 5,
+    "pitch": 1.8,
+    "x_inset": 0.4,
+    "width": 1,
+    "height": 2.4,
+    "y_start": [
+      0.45,
+      4.15
+    ],
+    "slots": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ]
+  },
+  "S3": {
+    "seconds": 480,
+    "repeats": 3,
+    "shuttle_x": [
+      0.65,
+      1.75,
+      2.85,
+      3.95,
+      5.05,
+      6.15,
+      7.25,
+      8.35
+    ],
+    "shuttle_y": [
+      0.65,
+      6.35
+    ],
+    "conditions": {"early":{"not_before_s":120},"delayed":{"not_before_s":180}},
+    "probe_slots": [4,5],
+    "holding_y": [4.3,2.7],
+    "view_xy": [4.5,3.5],
+    "view_heading_deg": 90,
+    "view_dwell_s": 5,
+    "clearance_dwell_s": 2,
+    "crossing_x": [3.95,5.05],
+    "release_policy": "Only the selected probe can enter; wait for fresh GT, a vacant path and operator release. Probe 2 waits until probe 1 is back at its holding mark. Probes return to their own side."
+  },
+  "S4": {
+    "seconds": 360,
+    "repeats": 3,
+    "slots": {
+      "2": [
+        2,
+        9
+      ],
+      "4": [
+        2,
+        4,
+        7,
+        9
+      ],
+      "6": [
+        1,
+        2,
+        4,
+        7,
+        9,
+        10
+      ],
+      "8": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "10": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "S6": {
+    "source": "S4 N=10",
+    "cap_fraction": 0.5,
+    "delay_ms": 100,
+    "loss_fraction": 0.05,
+    "core_profiles": ["C0","C1","C3","C4"],
+    "optional_profiles": ["C2"]
+  },
+  "S5": {
+    "seconds": 480,
+    "slots_from": "S2",
+    "walker_endpoints": [
+      [
+        [
+          2,
+          3.5
+        ],
+        [
+          7,
+          3.5
+        ]
+      ]
+    ],
+    "release_s": [
+      [
+        30,
+        120,
+        210,
+        300,
+        390
+      ]
+    ]
+  },
+  "S7": {
+    "seconds": 480, "repeats": 3, "distance_m": 20, "lanes": 4,
+    "conditions": ["loop","lawnmower"],
+    "zones": [[0.55,3.25,0.55,2.85],[5.75,8.45,0.55,2.85],[0.55,3.25,4.15,6.45],[5.75,8.45,4.15,6.45]]
+  }
+}
+  </script>
+  <script>
+    const protocol = JSON.parse(document.getElementById('orkar-protocol').textContent);
+    const COLORS = {
+      overview: '#38bdf8',
+      s1: '#34d399',
+      s2: '#2dd4bf',
+      s3: '#22c55e',
+      s4: '#60a5fa',
+      s6: '#a78bfa',
+      s5: '#f59e0b',
+      s7: '#fb7185'
+    };
+
+    const wallTags = [
+      {id:'TAG-S', x:4.50, y:0.00, z:0.80, face:'North (+y)', role:'South wall midpoint'},
+      {id:'TAG-N', x:4.50, y:7.00, z:0.80, face:'South (-y)', role:'North wall midpoint'},
+      {id:'TAG-W', x:0.00, y:3.50, z:0.80, face:'East (+x)', role:'West wall midpoint'},
+      {id:'TAG-E', x:9.00, y:3.50, z:0.80, face:'West (-x)', role:'East wall midpoint'}
+    ];
+
+    const boxLandmarks = [
+      {id:'BOX-W', x:1.00, y:3.50, face:'Toward room center', role:'West wooden box'},
+      {id:'BOX-E', x:8.00, y:3.50, face:'Toward room center', role:'East wooden box'},
+      {id:'BOX-S', x:4.50, y:1.25, face:'Toward room center', role:'South wooden box'},
+      {id:'BOX-N', x:4.50, y:5.75, face:'Toward room center', role:'North wooden box'}
+    ];
+
+    const grid = protocol.S2;
+    const slotId = n => 'S' + String(n).padStart(2, '0');
+    const cellSlots = Array.from({length: grid.columns * 2}, (_, i) => {
+      const column = i % grid.columns, row = Math.floor(i / grid.columns);
+      const x0 = column * grid.pitch + grid.x_inset, y0 = grid.y_start[row];
+      return {id:slotId(i+1), column:column+1, row:row ? 'north' : 'south',
+        x0, y0, x1:x0+grid.width, y1:y0+grid.height};
+    });
+    const overlapAssignments = grid.slots.map((n,i) => ({robot:'R'+(i+1),slot:slotId(n)}));
+    const scaleSubsets = Object.fromEntries(Object.entries(protocol.S4.slots)
+      .map(([n,slots]) => ['N='+n,slots.map(slotId)]));
+
+    const coreEnvironment = [
+      'Use one fixed 9 x 7 m arena coordinate frame: origin at the southwest floor corner, +x east, +y north, and +z up.',
+      'Fix TAG-N, TAG-S, TAG-W, and TAG-E at the wall midpoints with tag centers 0.80 m above the floor and facing into the room.',
+      'Place four rigid wooden boxes at the nominal cross-layout centers listed below. Survey their actual centers, yaw, dimensions, and uncertainty before collection.',
+      'Mark each surveyed box footprint and a no-go perimeter computed from robot footprint and measured low-speed stopping distance; every trajectory must stay outside it.',
+      'Keep lighting, camera exposure policy, robot mounts, wheel configuration, and D455 profile unchanged.',
+      'Record every intentional or accidental environment change as a new environment version.'
+    ];
+
+    const commonAcceptance = [
+      'Before motion: verify the surveyed layout against the live poses, routes and heading, applied clearances, fresh GT, synchronized clocks, working storage and local recorders. A protocol diagram is not a collision check.',
+      'Preserve the raw local sensor MCAPs, authoritative fleet GT, run manifest, controller events and all QA warnings. Safety pauses and stops stay enabled; a quality warning alone does not require deleting or silently discarding a run.',
+      'Freeze the scored windows, topic/rate/gap and clock limits in the run manifest before benchmark results. Record the active validator profile and the actual counts, rates, gaps, dropped frames and GT coverage, not just PASS/FAIL.',
+      'For the inertial track, verify the calibrated external /imu gyro and accel with continuous sample timestamps in the scored window. Never fill a dropout with D455 IMU. A valid RGB-D run with missing IMU can be released as RGB-D only, not as an inertial-qualified repeat.',
+      'A run is a counted repeat only if it meets the predefined track and scenario rules. Keep failed, interrupted and hardware-loss attempts in the ledger; report exclusions and do not replace failures in the benchmark table with successful subsets without labelling them.'
+    ];
+
+    const isolation = {
+      S1: {
+        factor: 'Repeated encounter opportunity: the two routes revisit the same crossing zones at different times and viewpoints. There is one physical geometry, not a sweep.',
+        controls: 'Freeze ring positions, starts and phases after rehearsal, camera settings, scene, speed and roster policy. On the same bags compare the same front end with cross-robot matching on versus off.',
+        evidence: 'Overlay measured paths and shared-view events; report time to first valid inter-robot match, match counts, shared-frame success and relative pose error.',
+        paper: 'We use intersecting circles, following the S3E trajectory paradigm, to generate recurring opportunities to observe the same parts of the scene. An intersection marks a candidate encounter, not a ground-truth match.'
+      },
+      S2: {
+        factor: 'Measured amount of static scene seen by both robots. Pairs provide an overlap range within one layout, not assigned low/medium/high treatments.',
+        controls: 'Fixed arena, robot count, route lengths, exposure policy and controller. Record viewpoint separation and texture as covariates; test cross-robot matching on/off on identical inputs.',
+        evidence: 'Use calibrated RGB-D and held-out scoring GT to measure shared static support; show continuous overlap, matching success and all independent repeat points. Pilot must show meaningfully different shared views before freezing the layout.',
+        paper: 'Fixed loops separate physical paths while allowing cameras to share portions of the scene. We characterize the relationship between measured co-visibility and valid cross-robot matches without treating overlap as an independently randomized factor.'
+      },
+      S3: {
+        factor: 'Timing of the first shared observation: early versus delayed admission to the same viewing point.',
+        controls: 'Use the same teams, routes, static target, waypoint, speed and sensor settings. Vary only the earliest time of the shared-view visit; also replay each recording with collaboration disabled.',
+        evidence: 'Record actual crossing and first shared observation times, first correct cross-team closure, merge success, relative map transform error and the fraction localized in the shared frame.',
+        paper: 'Two teams build local maps before entering a common observation zone. This yields a known evaluation event for measuring whether and how quickly their maps can be joined; we score the observed event, not the planned timetable.'
+      },
+      S4: {
+        factor: 'Physical fleet size in a fixed room, and separately the number of input streams supplied to the estimator.',
+        controls: 'Add only predefined slots in physical runs; keep existing paths, speeds, sensing and room fixed. Separately replay nested subsets of the same N=10 bags at each N, with identical input windows, algorithms, hardware and resource limits.',
+        evidence: 'Compare localization error, shared-frame coverage, useful overlap, bytes, time and compute in both analyses. Report all runs and same-slot scores; unmatched density is part of physical scaling, not a nuisance to hide.',
+        paper: 'The physical experiment measures deployment scaling, which includes changes in crowding and visibility. The paired subset analysis changes the number of estimator streams while leaving the recorded physical scene unchanged.'
+      },
+      S6: {
+        factor: 'Communication budget, added delay and packet loss in replay. Each added impairment has a comparison with the same cap.',
+        controls: 'Identical immutable N=10 sensor inputs, local replay timing, calibration, initialization and code. Shape only inter-robot algorithm transport. Freeze one numerical cap per algorithm in a nominal pilot; retain the same cap across impaired profiles and repeats.',
+        evidence: 'Measure achieved throughput, delays, drops and bytes alongside time to merge, shared-frame success and trajectory error. Hold replay seeds fixed or repeat and report them.',
+        paper: 'Paired replay exposes the same physical observations to different link conditions. Differences can therefore be attributed to the tested communication profiles, not a different scene or trajectory.'
+      },
+      S5: {
+        factor: 'A controlled moving occluder: fixed robot routes with no walker versus one walker on a fixed path.',
+        controls: 'Reuse matched no-walker S2 runs with the same arena, slots, exposure and robot profile. Use consented participation, one route, and the same release policy and pace across repeats.',
+        evidence: 'Log actual passes and measure image occlusion or dynamic occupancy. Relate it to tracking loss, match outliers and map artifacts. Do not infer occlusion from walker count alone.',
+        paper: 'A matched no-walker and one-walker comparison measures how a repeatable dynamic obstruction affects collaboration. This is a scoped indoor test, not a general benchmark of crowds.'
+      },
+      S7: {
+        factor: 'Route pattern: systematically cover new space versus repeatedly revisit a perimeter.',
+        controls: 'Same four calibrated robots, four zones, start poses, speed, scene, run length and sensing. Compare distance-matched prefixes as well as the full run.',
+        evidence: 'Score the first 20 m of travel per robot on both routes, plus the full 8 minutes. Report previously unseen static surface, matches, tracking losses and actual turn counts.',
+        paper: 'A matched lawnmower comparison tests whether the collaboration findings persist when robots sweep new space instead of repeating a closed perimeter. The conclusions apply to the tested routes in the same arena.'
+      }
+    };
+
+    const scenarios = [
+      {
+        id: 'PLAN', title: 'Submission Blueprint', tag: 'READ FIRST', color: COLORS.overview,
+        robots: '2-10', conditions: 'core plus matched secondary tests', repeats: '3 each', duration: '21 core physical runs',
+        question: 'How do we produce one coherent, reproducible dataset paper rather than a collection of unrelated demonstrations?',
+        hypothesis: 'When does collaboration improve a shared map? Measure shared views and map merging, separate physical fleet scaling from the number of inputs to the estimator, and replay identical observations under communication limits. Use a surveyed arena to control the experiment, not to claim long-range or cross-environment generalization.',
+        diagram: 'overview'
+      },
+      {
+        id: 'S1', pending: 'Not implemented: time to first inter-robot loop closure; map boundary error. Inter-robot link precision/recall exists only for the GBP/ADMM/MESA graphs (link_check), not Swarm-SLAM.', title: 'Reference Intersecting Circles', tag: 'CORE REFERENCE', color: COLORS.s1,
+        robots: '8', conditions: '1 geometry', repeats: 3, duration: '8 min / run', physicalRuns: 3,
+        question: 'Can the system maintain accurate collaborative localization and mapping through repeated, known inter-robot encounters?',
+        hypothesis: 'Recurring observations at two controlled intersection zones will produce repeatable inter-robot loop-closure opportunities and globally consistent trajectories.',
+        diagram: 'circles', mapMetric: true,
+        setup: [
+          'Use 8 robots: four assigned to each circle. Keep two commissioned robots as hot spares.',
+          'Mark circle centers at (3.25, 3.50) m and (5.75, 3.50) m; use radius 1.50 m for both circles.',
+          'The center separation is 2.50 m, below the 3.00 m radius sum, so the paths genuinely intersect at two controlled zones.',
+          'Assign collision-free starting phases and freeze them after a low-speed dry rehearsal.',
+          'Use the fixed core environment and identical speed/controller parameters for every repeat.'
+        ],
+        positions: protocol.S1.rings.flatMap((ring,j) => ring.phase_deg.map((phase,i) => {
+          const a = phase*Math.PI/180, [x,y] = ring.centre;
+          const yaw = ((phase+(ring.direction==='cw' ? -90 : 90)+540)%360)-180;
+          return ['R'+(4*j+i+1), '('+(x+ring.radius*Math.cos(a)).toFixed(2)+', '+(y+ring.radius*Math.sin(a)).toFixed(2)+')',
+            yaw+' deg', (j?'Right':'Left')+' circle, '+ring.direction.toUpperCase()];
+        })),
+        positionNote: 'Yaw uses the arena frame: 0 deg points east (+x), +90 deg points north (+y). Start tolerances: position +/- 0.05 m and yaw +/- 5 deg. The listed phase pattern is only accepted after a collision-free full-lap rehearsal.',
+        execution: [
+          'Run a 5 s dry check for every robot: GT live, radius error near zero, correct direction, and correct cmd_vel topic.',
+          'Start the central GT recorder, then all eight local MCAP recorders; verify ready acknowledgements from every host.',
+          'Release the synchronized start barrier and execute 8 minutes of motion.',
+          'Keep a safety observer at the two crossing zones; stop the whole fleet if one robot leaves its tolerance corridor.',
+          'Stop motion first, preserve a stationary tail, then stop recorders and copy manifests and QA reports.',
+          'Reposition all robots to the surveyed starts before the next independent repeat.'
+        ],
+        outputs: ['ATE and RPE per robot', 'GT-relative inter-robot error', '[PARTIAL] Loop-closure precision and recall (GBP/ADMM/MESA only); time-to-first not implemented', '[PARTIAL] Map IoU and completeness; boundary error not implemented', 'Per-topic data quality'],
+        value: 'Provides a recognizable reference trajectory related to established C-SLAM circle paradigms, but with simultaneous real robots, indoor MoCap ground truth, RGB-D, LiDAR, IMU, wheel odometry, and controlled intersection geometry.',
+        caution: 'Do not describe this as two intersecting circles unless the corrected centers and radii are used. The earlier half-room centers were 4.5 m apart and could not intersect.'
+      },
+      {
+        id: 'S2', pending: "Not implemented: the measured overlap matrix and every 'versus overlap' analysis. The runs are recorded and scored per run (ATE/RPE, team ATE, maps) only.", title: 'Measured Co-Visibility', tag: 'CORE GEOMETRY', color: COLORS.s2,
+        robots: '8', conditions: 'one layout / 3 measured bins', repeats: 3, duration: '8 min / run', physicalRuns: 3,
+        question: 'How does measured inter-robot scene overlap affect data association, localization, and map consistency?',
+        hypothesis: 'Higher measured co-visibility should increase valid inter-robot loop closures, while low overlap should expose methods that depend on frequent shared observations.',
+        diagram: 'overlap_grid', mapMetric: true,
+        operatorCallout: 'ONE FLOOR SETUP ONLY. Tape the ten-cell grid once, use the eight listed routes, and collect three runs. HIGH, MEDIUM, and LOW are post-run pairwise overlap bins - they are not three different robot layouts.',
+        setup: [
+          'Tape a 5-column by 2-row grid: vertical boundaries x=0, 1.80, 3.60, 5.40, 7.20, 9.00 m and the horizontal boundary y=3.50 m.',
+          'Inside every cell, tape the same counter-clockwise rectangular loop. South loops use y=0.45 to 2.85 m; north loops use y=4.15 to 6.55 m. Each loop is inset 0.40 m from its vertical cell walls, leaving 0.80 m between adjacent centre lines.',
+          'Activate S01, S02, S04, S05, S06, S07, S09, and S10. Leave central cells S03 and S08 empty.',
+          'Place each robot on the southwest corner of its assigned loop facing east. Robots remain inside their own cells for the whole run, so paths never intersect.',
+          'Check that no surveyed box no-go polygon intersects an active loop or start marker. If one does, move and re-survey that box during the pilot, then freeze its pose for every accepted run.',
+          'Use identical speed, counter-clockwise direction, duration, and controller settings for all eight routes and all three repeats.'
+        ],
+        positions: overlapAssignments.map(item => {
+          const slot = cellSlots.find(candidate => candidate.id === item.slot);
+          return [item.robot, `${slot.id} start (${slot.x0.toFixed(2)}, ${slot.y0.toFixed(2)})`, '0 deg / east', `CCW: (${slot.x0.toFixed(2)},${slot.y0.toFixed(2)}) -> (${slot.x1.toFixed(2)},${slot.y0.toFixed(2)}) -> (${slot.x1.toFixed(2)},${slot.y1.toFixed(2)}) -> (${slot.x0.toFixed(2)},${slot.y1.toFixed(2)}) -> start`];
+        }),
+        positionTitle: 'ONE FIXED EIGHT-ROBOT ROUTE ASSIGNMENT',
+        positionNote: 'All eight loops are 1.00 x 2.40 m and counter-clockwise. Start tolerance: position +/- 0.05 m, yaw +/- 5 deg. Logical route labels stay fixed; record the physical AGV-to-route mapping in each run manifest.',
+        secondaryTable: {
+          title: 'PLANNED PAIR STRATA - CONFIRM WITH PILOT CO-VISIBILITY',
+          headers: ['REPORTED BIN', 'PLANNED PAIRS', 'GEOMETRIC REASON', 'FINAL RULE'],
+          rows: [
+            ['HIGH', 'S01-S02, S04-S05, S06-S07, S09-S10', 'Adjacent cells in the same row', 'Retain only pairs above frozen high-overlap threshold'],
+            ['MEDIUM', 'S01-S06, S02-S07, S04-S09, S05-S10', 'Vertically aligned cells across center corridor', 'Retain only pairs inside frozen middle interval'],
+            ['LOW', 'S01-S10, S05-S06, S02-S09, S04-S07', 'Opposite or widely separated cells', 'Retain only pairs below frozen low-overlap threshold']
+          ],
+          note: 'These pair lists are planning strata, not assumed percentages. Compute overlap from shared observed 3D support in the GT frame during the pilot, freeze numerical bin thresholds before benchmarking, and report every pair that changes bin.'
+        },
+        execution: [
+          'Run a full one-lap dry rehearsal and confirm that no robot or no-go polygon crosses a cell boundary.',
+          'Collect three independent accepted fleet runs without changing tape, boxes, or trajectories.',
+          'Rotate physical robot identities across logical routes between repeats and record the assignment; do not move the routes.',
+          'For each run, reconstruct observed 3D voxels or landmarks per robot in the GT frame.',
+          'Compute pairwise overlap as shared static observed support divided by union support. Freeze voxel size, depth/visibility filters, scoring window and match-label rules before benchmarking; exclude moving people and robots from the static overlap metric.',
+          'Apply the frozen pilot thresholds to report LOW, MEDIUM, and HIGH pair groups plus the continuous overlap value.',
+          'Analyze results with run as the independent experimental unit; robot pairs within one run are not independent repeats.'
+        ],
+        outputs: ['[NOT IMPLEMENTED] Measured voxel/landmark overlap matrix', '[NOT IMPLEMENTED] Loop-closure precision and recall vs overlap', '[NOT IMPLEMENTED] ATE/RPE vs overlap', '[NOT IMPLEMENTED] Map consistency vs overlap', '[PARTIAL] Path length (path ratio); visibility covariates not implemented'],
+        value: 'Turns overlap into a measured experimental factor using simultaneous physical robots. This is more defensible than assigning nominal percentages from robot separation alone.',
+        caution: 'Overlap is measured, not randomized. Do not interpret a pairwise trend as the causal effect of overlap or count robot pairs from the same run as independent repeats.'
+      },
+      {
+        id: 'S3', pending: 'Not implemented: merge success, time to first cross-team closure, relative map-transform error, pre/post-merge ATE, boundary distance. A collaboration-disabled replay exists only for Swarm-SLAM (sharing off), not for GBP/ADMM/MESA.', title: 'Early vs Delayed Rendezvous', tag: 'CORE MAPPING', color: COLORS.s3,
+        robots: '8', conditions: 'early / delayed', repeats: '3 per condition', duration: '8 min / run', physicalRuns: 6,
+        question: 'Can independently built submaps be joined accurately after a delayed, controlled shared observation event?',
+        hypothesis: 'A surveyed central feature zone should permit a measurable map merge after an initial period with near-zero cross-team overlap.',
+        diagram: 'merge', mapMetric: true,
+        operatorCallout: 'PILOT REQUIRED. R4 and R5 visit the same view one at a time and return to their own side. Shared-route simulation is not authorization for physical motion. Never release by clock alone.',
+        setup: [
+          'Assign four robots to the left half and four to the right half.',
+          'Use the same fixed environment; place the surveyed central boxes so both teams can observe them during the merge phase.',
+          'Freeze the two probe approaches, holding positions and return paths after a supervised staged rehearsal. Keep all six other robots on their own shuttles.',
+          'Pilot whether the two teams see little common static scene before visiting the viewpoint. If they do not, adjust the target or screening before freezing both conditions.',
+          'Keep the same eight robots and roles across the matched early and delayed runs in each block.'
+        ],
+        positions: [
+          ['R1-R4 left', 'x=0.65,1.75,2.85,3.95; alternating y=0.65/6.35', 'Alternate north/south', 'Left-half vertical shuttles'],
+          ['R5-R8 right', 'x=5.05,6.15,7.25,8.35; alternating y=0.65/6.35', 'Alternate north/south', 'Right-half vertical shuttles'],
+          ['R4 (west probe)', 'Wait (3.95, 4.30)', 'Shared view faces north', 'Via (3.95, 3.50) to (4.50, 3.50), then return'],
+          ['R5 (east probe)', 'Wait (5.05, 2.70)', 'Shared view faces north', 'Via (5.05, 3.50) to (4.50, 3.50), then return']
+        ],
+        positionNote: 'Early: R4 not before 120 s. Delayed: R4 not before 180 s. R5 waits until R4 is back at its holding mark and the route is independently confirmed clear. There is no timed automatic release.',
+        execution: [
+          'Start the shuttles and place both probes at their holding marks by the common staging deadline. Repeat the same approaches in both conditions.',
+          'After the condition earliest time, the operator may release R4, then R5 only after R4 returns and the path is confirmed clear. Record actual release, first usable view and clearance timestamps.',
+          'Both probes return to their own side. Continue capturing until t=8 min. Freeze the minimum usable post-event interval in the pilot before scoring.',
+          'Log the first accepted cross-team loop closure and the map transform immediately before and after it.',
+          'Evaluate left and right submaps separately, then evaluate the merged map against surveyed geometry.',
+          'Measure any pre-event cross-team overlap. If it exceeds the predeclared eligibility limit, label the run as an ordinary merge sequence, not a delayed-merge repeat.'
+        ],
+        outputs: ['[NOT IMPLEMENTED] Merge success rate', '[NOT IMPLEMENTED] Time-to-first cross-team loop closure', '[NOT IMPLEMENTED] Relative map-transform error', '[NOT IMPLEMENTED] Pre/post-merge ATE', '[PARTIAL] Occupancy IoU; boundary distance not implemented'],
+        value: 'Provides a direct mapping experiment rather than relying only on trajectory error. The delayed shared-observation window makes the merge event identifiable in time.',
+        caution: 'Describe the event as controlled and delayed, not necessarily the only possible loop closure unless visibility analysis proves that claim.'
+      },
+      {
+        id: 'S4', pending: 'Not implemented: the matched-subset replay of the N=10 recordings, and CPU/RAM/bandwidth logging. The physical runs are recorded and scored; the N=2 and N=4 runs still need per-group scoring.', title: 'Fleet-Size Scaling', tag: 'CORE SCALE', color: COLORS.s4,
+        robots: 'N = 2, 4, 8, 10; 6 optional', conditions: 'Physical runs + matched subsets', repeats: 3, duration: '6 min analysis window', physicalRuns: '9-12 new',
+        question: 'How do accuracy, collaboration benefit, computation, and communication change as the physical fleet grows?',
+        hypothesis: 'Increasing fleet size should improve observation coverage and loop-closure opportunity, but will increase compute and communication cost and may eventually reduce marginal accuracy gains.',
+        diagram: 'cell_scale', mapMetric: true,
+        operatorCallout: 'SAME TEN TAPED LOOPS FOR EVERY N. The subsets are nested: increasing N only adds robots; it never moves an already-active route. The N=8 point reuses the three accepted S2 bags.',
+        setup: [
+          'Reuse the exact 5-by-2 cell grid and counter-clockwise loop geometry from S2. The ten route labels S01-S10 never move.',
+          'For N=2, 4, 6, 8, and 10, activate only the nested slot subset listed below. Put no robot, bag recorder, or placeholder in an inactive slot.',
+          'All active robots start at the southwest corner of their cell facing east and move counter-clockwise at the same commanded speed.',
+          'Use the first 6 minutes after the synchronized motion barrier as the common analysis window for every N.',
+          'Within each collection block keep the same robot on every shared slot when possible; rotate assignments between independent blocks. Record replacements and analyze their effect rather than silently mixing conditions.',
+          'Before freezing the routes, test that the lowest-count subset has measurable common views. If the nominal low-count slots never share enough static scene, revise the nested slot sets once, then freeze the manifest.',
+          'Keep boxes, tags, camera profile, controller gains, algorithm parameters, and acceptance thresholds unchanged.'
+        ],
+        positions: cellSlots.map(slot => [
+          slot.id,
+          `(${slot.x0.toFixed(2)}, ${slot.y0.toFixed(2)})`,
+          '0 deg / east',
+          `CCW cell ${slot.column} ${slot.row}: SW -> SE -> NE -> NW -> SW`
+        ]),
+        positionTitle: 'TEN FIXED CELL-LOOP SLOTS',
+        positionNote: 'Every loop is 1.00 x 2.40 m. South-row loops span y=0.45-2.85 m; north-row loops span y=4.15-6.55 m. Slots are logical paths, not permanently assigned robot identities.',
+        secondaryTable: {
+          title: 'FLEET-SIZE ACTIVATION MATRIX',
+          headers: ['CONDITION', 'ACTIVE SLOTS', 'DATA COLLECTION', 'EMPTY SLOTS'],
+          rows: [
+            ['N=2', scaleSubsets['N=2'].join(', '), '3 new accepted runs', 'All other slots'],
+            ['N=4', scaleSubsets['N=4'].join(', '), '3 new accepted runs', 'All other slots'],
+            ['N=6', scaleSubsets['N=6'].join(', '), 'Optional interpolation: 3 new matched runs', 'All other slots'],
+            ['N=8', scaleSubsets['N=8'].join(', '), 'Reuse 3 accepted S2 runs; analyze first 6 min', 'S03, S08'],
+            ['N=10', scaleSubsets['N=10'].join(', '), '3 new accepted runs', 'None']
+          ],
+          note: 'This produces 12 core analyzed fleet runs (15 with N=6), of which 9 (12 with N=6) are new. N=8 reuse requires identical environment, routes, speed, sensor profiles, timing and compatible run blocks.'
+        },
+        execution: [
+          'Prepare three collection blocks with N=2, N=4 and N=10 and a matching N=8 S2 run (N=6 is optional). Vary condition order between blocks when practical; record the actual order.',
+          'For each accepted N=10 bag set, replay the exact same scored window with nested N=2, 4, 8 and 10 input streams (N=6 optional). Score the common anchor robots as well as overall fleet results. Do not count replay subsets as new physical repeats.',
+          'Before each run, verify that exactly the listed slots are occupied and all inactive cells are physically empty.',
+          'Reset initial poses and algorithm state between runs; retain all initialization timing logs.',
+          'Record robot-local CPU, memory, disk write rate, and network counters throughout.',
+          'Compute accuracy and resource metrics per robot and per fleet, including uncertainty across repeats.',
+          'Model performance against N while reporting measured overlap rather than claiming N is perfectly isolated.'
+        ],
+        outputs: ['ATE/RPE vs N with uncertainty', 'Loop closures and coverage vs N', '[NOT IMPLEMENTED] CPU/RAM/bandwidth vs N', 'Map quality vs N', '[PARTIAL] Failure and initialization rates (run status recorded, no rate table)', '[NOT IMPLEMENTED] Matched-subset replay of the N=10 recordings'],
+        value: 'This is the central physical-swarm result: a controlled progression to ten simultaneous real robots with full multimodal logging and MoCap ground truth.',
+        caution: 'Call this scaling under a fixed arena and task. The finite room means robot density and overlap inevitably change with N.'
+      },
+      {
+        id: 'S6', pending: 'IN PROGRESS, NO RESULTS YET. GBP/ADMM/MESA: simulated-link harness built and unit-tested (pipeline/comm.py; asynchronous, 1 round = 100 ms); first runs on development data. Swarm-SLAM: per-robot network-namespace + tc harness built (pipeline/runtime/swarm_run_netns.sh), 3-robot smoke test passed; first 10-robot run on development data. Time-to-merge and loop-closure delay in seconds are not measurable with the batch back ends.', title: 'Communication Robustness Replay', tag: 'CORE SYSTEMS', color: COLORS.s6,
+        robots: '10 recorded', conditions: '4 paired profiles + combined stress', repeats: '3 paired bag sets', duration: 'offline replay', physicalRuns: '0 new',
+        question: 'How robust is distributed C-SLAM to reproducible limits on inter-robot communication?',
+        hypothesis: 'Communication constraints will reduce or delay shared loop closures and global optimization, while local odometry should remain unchanged.',
+        diagram: 'network_replay', mapMetric: true,
+        operatorCallout: 'NO LAB FLOOR SETUP AND NO NEW ROBOT RUN. Use three audited S4 N=10 bag sets. All conditions reuse identical observations and affect only inter-robot algorithm traffic.',
+        setup: [
+          'Select the three accepted S4 N=10 fleet bag sets and verify their checksums. These are the only physical inputs to S6.',
+          'Copy each bag set into a read-only replay input directory; never rewrite, filter, or recompress the source bags between profiles.',
+          'Freeze a numerical cap per method from a declared nominal pilot; the starting target is 50% of the measured nominal median, provided it is nonzero and the pilot verifies meaningful throttling.',
+          'Use C0 nominal and C1 cap. Compare C3 (cap + 100 ms) and C4 (cap + 5% packet loss) separately against C1. Optional C2 combines the impairments; it does not isolate either one.',
+          'Apply impairment only inside the reproducible C-SLAM replay container/network namespace, never on the laptop or robot WiFi interface.',
+          'Record the resolved numerical cap, tc/netem commands, random seed, container image, and software commit in every replay manifest.'
+        ],
+        positions: [
+          ['C0 nominal', 'S4 N=10 repeats A, B, C', 'No artificial limit', '3 paired offline replays'],
+          ['C1 capped', 'Same checksummed A, B, C', 'Rate = 50% of C0 median payload', '3 paired offline replays'],
+          ['C3 delay', 'Same checksummed A, B, C', 'C1 rate + 100 ms added delay', '3 paired offline replays'],
+          ['C4 loss', 'Same checksummed A, B, C', 'C1 rate + 5% packet loss', '3 paired offline replays'],
+          ['C2 combined', 'Same checksummed A, B, C', 'C1 rate + delay + loss', 'Optional combined stress']
+        ],
+        positionTitle: 'OFFLINE REPLAY MATRIX - NO ROBOT POSITIONING',
+        positionHeaders: ['PROFILE', 'IMMUTABLE INPUT', 'NETWORK CONDITION', 'OUTPUT'],
+        positionNote: 'Three bag sets x four required profiles = twelve paired replays per method, plus the optional combined stress. Do not treat profiles or random replay seeds as new physical repeats.',
+        execution: [
+          'Verify strict audit and SHA256 checksums for all three S4 N=10 inputs before starting the replay matrix.',
+          'Replay each input under C0, C1, C3 and C4 (C2 optional). Use C1 minus C0 for the cap effect and compare C3 and C4 separately against C1.',
+          'Shape only inter-robot C-SLAM traffic, not rosbag playback, metrics, or host-control traffic.',
+          'Capture bytes sent, messages sent/dropped, delay, queue statistics, optimization time, and loop-closure timestamps.',
+          'Compare conditions within each physical repeat, giving a paired experimental design.',
+          'Publish the replay harness and profiles so users can add their own network conditions.'
+        ],
+        outputs: ['[NOT IMPLEMENTED] ATE/RPE under each profile', '[NOT IMPLEMENTED] Bytes and messages per robot', '[NOT IMPLEMENTED] Loop-closure delay/loss', '[NOT IMPLEMENTED] Optimization latency', '[NOT IMPLEMENTED] Map quality under constrained communication'],
+        value: 'Uses identical physical sensor observations across communication conditions, removing trajectory variability and making the network comparison reproducible.',
+        caution: 'Do not call a fixed cap network saturation. Do not globally shape wlan0 during dataset capture.'
+      },
+      {
+        id: 'S5', pending: 'Not implemented: dynamic-exposure/occlusion measurement and a map-ghosting metric. Not checked: whether walker ground truth was recorded.', title: 'Dynamic-Agent Extension', tag: 'OPTIONAL EXTENSION', color: COLORS.s5,
+        robots: '8 + 0/1 walker', conditions: 'D0 / D1', repeats: 3, duration: '8 min / run', physicalRuns: '3 new',
+        question: 'How do controlled moving agents affect localization, mapping, and inter-robot data association?',
+        hypothesis: 'A moving occluder may reduce useful shared observations and raise outlier rates relative to matched no-walker runs.',
+        diagram: 'dynamic_grid', mapMetric: true, optional: true,
+        operatorCallout: 'OPTIONAL, AFTER THE CORE. Reuse the same eight S2 paths and no-walker controls. Add one walker in the marked corridor only after checking participant permission and safety.',
+        setup: [
+          'Collect only after the headline fleet and merge datasets are secured.',
+          'Use the exact S2 assignments and eight counter-clockwise cell loops. Do not activate S03 or S08.',
+          'Tape W1 horizontally from (2.00, 3.50) to (7.00, 3.50) m. Mark a 0.40 x 0.40 m waiting square centred on each endpoint.',
+          'Verify the full walker path and waiting areas remain outside every enlarged robot route and box exclusion zone; proceed only if the observer can keep these routes physically separate.',
+          'Use 0.70 m/s target walking speed and have the observer clear each scheduled crossing.',
+          'Obtain the required participant consent for recordings and release. Track the walker separately or annotate passes and visibility from synchronized footage.',
+          'Keep clothing, walking speed, start side, route timing, and robot assignment consistent across repeats.'
+        ],
+        positions: overlapAssignments.map(item => {
+          const slot = cellSlots.find(candidate => candidate.id === item.slot);
+          return [item.robot, `${slot.id} start (${slot.x0.toFixed(2)}, ${slot.y0.toFixed(2)})`, '0 deg / east', 'Same counter-clockwise loop as S2'];
+        }).concat([
+          ['Walker W1', '(2.00, 3.50)', 'East on first pass', 'Horizontal to (7.00, 3.50); reverse direction each release']
+        ]),
+        positionTitle: 'ROBOT ROUTES AND WALKER STARTS',
+        positionNote: 'Robot paths must not enter the pedestrian corridor. A safety observer controls each release. Record actual crossing times; tape marks and planned times are nominal.',
+        secondaryTable: {
+          title: 'DYNAMIC CONDITION AND RELEASE SCHEDULE',
+          headers: ['CONDITION', 'ACTIVE WALKERS', 'RELEASE TIMES', 'PHYSICAL COLLECTION'],
+          rows: [
+            ['D0 control', 'None', 'None', 'Reuse the 3 accepted S2 bags'],
+            ['D1', 'W1 only', 't=30, 120, 210, 300, 390 s', '3 new accepted runs']
+          ],
+          note: 'The walker alternates direction and waits at the cleared endpoint between passes. Stop motion if the walker or any robot leaves its marked corridor.'
+        },
+        execution: [
+          'Use the three accepted S2 repeats as D0; do not collect a duplicate zero-walker control.',
+          'Collect three D1 runs with W1 only. Use a matched D0 run for each block and document unavoidable differences.',
+          'Call each release time from the supervisor clock; walkers leave only on the call and alternate direction each pass.',
+          'Log actual walker trajectories and crossing times rather than relying on the script alone.',
+          'Quantify the fraction of sensor observations affected by dynamic occupancy.',
+          'Report both algorithm errors and the dynamic exposure of each run.',
+          'Exclude this extension from the critical submission path if it threatens core data quality or analysis time.'
+        ],
+        outputs: ['[PARTIAL] ATE/RPE (done) vs dynamic exposure (not implemented)', 'Loop-closure outlier rate (GBP/ADMM/MESA link_check)', '[NOT IMPLEMENTED] Map ghosting/dynamic artifacts', '[NOT IMPLEMENTED] Occlusion duration', '[NOT CHECKED] Tracked walker ground truth'],
+        value: 'Adds a controlled resilience challenge aligned with real indoor deployment, without changing the core paper if time is limited.',
+        caution: 'Moving people are not automatically false loop closures. Measure their actual effect instead of assuming the mechanism.'
+      },
+      {
+        id: 'S7', pending: 'Not implemented: 20 m distance-matched prefix scoring, new-static-surface metric, turn and revisit counts. Note: the 8 Dec runs used 8 robots; this protocol specifies 4.', title: 'Coverage versus Revisiting', tag: 'SECONDARY MATCHED TEST', color: COLORS.s7,
+        robots: '4', conditions: 'perimeter loop / lawnmower', repeats: '3 per condition', duration: '8 min / run',
+        physicalRuns: 6, optional: true, diagram: 'coverage',
+        question: 'Does changing where robots revisit the scene change observation coverage or collaboration?',
+        hypothesis: 'Sweeping the interior may expose new static structure, while repeating the perimeter may provide more repeatable matches.',
+        operatorCallout: 'Collect only after the core. Use the same four robots and starts for both routes in each block. Do not reuse scaling-grid runs as controls.',
+        setup: ['Survey the four nominal zones below; verify boxes, stopping margins, live MoCap and headings.', 'Start at the southwest corner of each zone facing east. Both routes stay inside the same zone.'],
+        positions: protocol.S7.zones.map(([x0,x1,y0,y1],i) => [`R${i+1}`, `SW (${x0}, ${y0})`, 'East', `x=[${x0}, ${x1}], y=[${y0}, ${y1}]`]),
+        positionNote: 'Blue: perimeter loop. Pink: four horizontal lanes. The lawnmower reverses through the same lanes at the far end; turns occur in place.',
+        execution: ['Rehearse both routes before freezing their coordinates. Alternate the condition order across blocks.', 'Record eight minutes per run. Score a first-20-m translation prefix per robot and report the full duration separately.'],
+        outputs: ['[NOT IMPLEMENTED] New static surface at matched distance', 'Correct matches and shared-frame coverage', '[NOT IMPLEMENTED] Turn counts, repeat visits and tracking losses'],
+        value: 'Tests whether findings from repeated loops persist on a systematic coverage route in the same arena.',
+        caution: 'This is a route-pattern comparison, not an isolated effect of turn count or a test of generalization between environments.'
+      }
+    ];
+
+    const label = id => id;
+    scenarios.sort((a,b) => label(a.id).localeCompare(label(b.id)));
+
+    const sources = [
+      ['Nature Swarm Robotics collection', 'https://www.nature.com/collections/fhhcicdjad'],
+      ['S3E collaborative SLAM dataset', 'https://dapengfeng.github.io/S3E/'],
+      ['CSE service-environment dataset', 'https://doi.org/10.1109/LRA.2024.3491415'],
+      ['CU-Multi controlled-overlap dataset', 'https://ieeexplore.ieee.org/abstract/document/11697041/'],
+      ['Kimera-Multi physical fleets and replay', 'https://arxiv.org/html/2304.04362'],
+      ['npj Robotics submission guidance', 'https://www.nature.com/npjrobot/for-authors-and-referees/submission-guidelines'],
+      ['Choset and Pignon: boustrophedon coverage', 'https://publications.ri.cmu.edu/coverage-path-planning-the-boustrophedon-decomposition']
+    ];
+
+    let active = 0;
+
+    function esc(value) {
+      return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+
+    function tagged(item) {
+      const m = String(item).match(/^\[(NOT IMPLEMENTED|PARTIAL|NOT CHECKED)\]\s*/);
+      return m ? `<span class="impl impl-${m[1] === 'PARTIAL' ? 'partial' : 'none'}">${m[1]}</span> ${esc(item.slice(m[0].length))}` : esc(item);
+    }
+
+    function list(items) {
+      return `<ol class="steps">${items.map((item, i) => `<li><span class="step-no">${String(i + 1).padStart(2, '0')}</span><span>${tagged(item)}</span></li>`).join('')}</ol>`;
+    }
+
+    const ARENA_PLOT = {left: 30, top: 24, width: 300, height: 232};
+
+    function mapX(x) {
+      return ARENA_PLOT.left + (x / 9) * ARENA_PLOT.width;
+    }
+
+    function mapY(y) {
+      return ARENA_PLOT.top + ARENA_PLOT.height - (y / 7) * ARENA_PLOT.height;
+    }
+
+    function arenaInfrastructure(detailed = false) {
+      const xGrid = Array.from({length: 8}, (_, i) => i + 1).map(x =>
+        `<line x1="${mapX(x).toFixed(1)}" y1="24" x2="${mapX(x).toFixed(1)}" y2="256" stroke="#142238" stroke-width="0.7"/>`
+      ).join('');
+      const yGrid = Array.from({length: 6}, (_, i) => i + 1).map(y =>
+        `<line x1="30" y1="${mapY(y).toFixed(1)}" x2="330" y2="${mapY(y).toFixed(1)}" stroke="#142238" stroke-width="0.7"/>`
+      ).join('');
+      const boxes = boxLandmarks.map(box => {
+        const x = mapX(box.x);
+        const y = mapY(box.y);
+        return `<g><rect x="${(x - 7).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="14" height="12" rx="1" fill="#f59e0b2b" stroke="#f59e0b" stroke-width="1.5"/>${detailed ? `<text x="${(x + 10).toFixed(1)}" y="${(y + 3).toFixed(1)}" fill="#f59e0b" font-size="7" font-family="IBM Plex Mono">${box.id}</text>` : ''}</g>`;
+      }).join('');
+      const tagLabels = {
+        'TAG-N': {dx: 8, dy: 14, anchor: 'start'},
+        'TAG-S': {dx: 8, dy: -9, anchor: 'start'},
+        'TAG-W': {dx: 10, dy: -8, anchor: 'start'},
+        'TAG-E': {dx: -10, dy: -8, anchor: 'end'}
+      };
+      const tags = wallTags.map(tag => {
+        const x = mapX(tag.x);
+        const y = mapY(tag.y);
+        const label = tagLabels[tag.id];
+        return `<g><rect x="${(x - 4).toFixed(1)}" y="${(y - 4).toFixed(1)}" width="8" height="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})"/>${detailed ? `<text x="${(x + label.dx).toFixed(1)}" y="${(y + label.dy).toFixed(1)}" text-anchor="${label.anchor}" fill="#7dd3fc" font-size="7" font-family="IBM Plex Mono">${tag.id}</text>` : ''}</g>`;
+      }).join('');
+      const ticks = detailed ? `
+        ${[0,3,6,9].map(x => `<text x="${mapX(x).toFixed(1)}" y="268" text-anchor="middle" fill="#475569" font-size="7" font-family="IBM Plex Mono">${x}</text>`).join('')}
+        ${[0,3.5,7].map(y => `<text x="23" y="${(mapY(y) + 2.5).toFixed(1)}" text-anchor="end" fill="#475569" font-size="7" font-family="IBM Plex Mono">${y}</text>`).join('')}
+        <path d="M42 243 H74 M42 243 V211" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+        <path d="M74 243 l-6 -3 v6 Z M42 211 l-3 6 h6 Z" fill="#94a3b8"/>
+        <text x="78" y="246" fill="#94a3b8" font-size="7" font-family="IBM Plex Mono">+x / E</text>
+        <text x="46" y="207" fill="#94a3b8" font-size="7" font-family="IBM Plex Mono">+y / N</text>
+        <text x="44" y="253" fill="#64748b" font-size="6.5" font-family="IBM Plex Mono">origin SW</text>` : '';
+      return `${xGrid}${yGrid}${boxes}${tags}${ticks}`;
+    }
+
+    function arena(inner, caption = '', detailed = false) {
+      return `<svg viewBox="0 0 360 292" role="img" aria-label="Scenario path diagram">
+        <rect x="30" y="24" width="300" height="232" rx="4" fill="#071222" stroke="#334155" stroke-width="2"/>
+        <text x="180" y="15" text-anchor="middle" fill="#64748b" font-size="9" font-family="IBM Plex Mono">NORTH / +y</text>
+        ${arenaInfrastructure(detailed)}
+        ${inner}
+        ${caption ? `<text x="180" y="286" text-anchor="middle" fill="#64748b" font-size="8" font-family="IBM Plex Mono">${caption}</text>` : ''}
+      </svg>`;
+    }
+
+    function dots(points, color, r = 5) {
+      return points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#020817" stroke-width="2"/>`).join('');
+    }
+
+    function robotAt(label, x, y, color) {
+      const px = mapX(x).toFixed(1);
+      const py = mapY(y).toFixed(1);
+      return `<g><circle cx="${px}" cy="${py}" r="7" fill="${color}" stroke="#020817" stroke-width="2"/><text x="${px}" y="${(Number(py) + 2.3).toFixed(1)}" text-anchor="middle" fill="#020817" font-size="6.5" font-weight="700" font-family="IBM Plex Mono">${label.replace('R','')}</text></g>`;
+    }
+
+    function cellGridLines() {
+      return `${[1.80,3.60,5.40,7.20].map(x => `<line x1="${mapX(x).toFixed(1)}" y1="24" x2="${mapX(x).toFixed(1)}" y2="256" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>`).join('')}
+        <line x1="30" y1="${mapY(3.50).toFixed(1)}" x2="330" y2="${mapY(3.50).toFixed(1)}" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>`;
+    }
+
+    function cellLoop(slot, color, robotLabel = '', opacity = 1, dashed = false) {
+      const x0 = mapX(slot.x0);
+      const x1 = mapX(slot.x1);
+      const y0 = mapY(slot.y0);
+      const y1 = mapY(slot.y1);
+      const cx = (x0 + x1) / 2;
+      const cy = (y0 + y1) / 2;
+      return `<g opacity="${opacity}">
+        <path d="M${x0.toFixed(1)} ${y0.toFixed(1)} H${x1.toFixed(1)} V${y1.toFixed(1)} H${x0.toFixed(1)} Z" fill="${color}0d" stroke="${color}" stroke-width="1.7" ${dashed ? 'stroke-dasharray="5 4"' : ''}/>
+        ${dashed ? '' : `<path d="M${(x0 + 3).toFixed(1)} ${(y0 - 3).toFixed(1)} H${mapX(slot.x0 + 0.35).toFixed(1)}" stroke="${color}" stroke-width="1.5" marker-end="url(#cell-arrow)"/>`}
+        <text x="${cx.toFixed(1)}" y="${(cy + 2.5).toFixed(1)}" text-anchor="middle" fill="${color}" font-size="7" font-family="IBM Plex Mono">${slot.id}</text>
+        ${dashed ? '' : (robotLabel ? robotAt(robotLabel, slot.x0, slot.y0, color) : `<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="4" fill="${color}" stroke="#020817" stroke-width="1.5"/>`)}
+      </g>`;
+    }
+
+    function diagramLegend(type, color) {
+      if (type === 'network_replay') return `<div class="legend diagram-legend" style="--accent:${color}"><span><i class="robot-key"></i>immutable bag set</span><span><i class="path-key"></i>offline replay flow</span><span>no live robots</span></div>`;
+      if (type === 'overlap_grid') return `<div class="legend diagram-legend" style="--accent:${color}"><span><i class="path-key"></i>active counter-clockwise loop</span><span><i class="robot-key"></i>robot start</span><span><i class="tag-key"></i>wall AprilTag</span><span><i class="box-key"></i>wooden box</span></div>`;
+      if (type === 'cell_scale') return `<div class="legend diagram-legend" style="--accent:${color}"><span><i class="path-key"></i>fixed slot</span><span><i class="robot-key"></i>southwest start</span><span>activate only listed subset</span></div>`;
+      if (type === 'dynamic_grid') return `<div class="legend diagram-legend" style="--accent:${color}"><span><i class="path-key"></i>robot loop</span><span style="color:#f59e0b">W1 single walker</span><span><i class="box-key"></i>wooden box</span></div>`;
+      const hasArena = ['circles', 'merge'].includes(type);
+      return `<div class="legend diagram-legend" style="--accent:${color}">
+        <span><i class="path-key"></i>trajectory</span>
+        <span><i class="robot-key"></i>robot start</span>
+        ${hasArena ? '<span><i class="tag-key"></i>wall AprilTag</span><span><i class="box-key"></i>wooden box</span>' : ''}
+      </div>`;
+    }
+
+    function diagram(type, color) {
+      if (type === 'arena') return arena('', 'all dimensions in metres; survey actual box poses', true);
+      if (type === 'circles') return arena(`
+        <defs>
+          <marker id="s1-left-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#34d399"/></marker>
+          <marker id="s1-right-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#38bdf8"/></marker>
+        </defs>
+        <ellipse cx="${mapX(3.25).toFixed(1)}" cy="${mapY(3.50).toFixed(1)}" rx="50" ry="49.7" fill="none" stroke="#34d399" stroke-width="3"/>
+        <ellipse cx="${mapX(5.75).toFixed(1)}" cy="${mapY(3.50).toFixed(1)}" rx="50" ry="49.7" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <path d="M${mapX(3.00).toFixed(1)} ${mapY(5.00).toFixed(1)} H${mapX(3.58).toFixed(1)}" stroke="#34d399" stroke-width="2" marker-end="url(#s1-left-arrow)"/>
+        <path d="M${mapX(6.05).toFixed(1)} ${mapY(5.00).toFixed(1)} H${mapX(5.47).toFixed(1)}" stroke="#38bdf8" stroke-width="2" marker-end="url(#s1-right-arrow)"/>
+        <circle cx="${mapX(4.50).toFixed(1)}" cy="${mapY(4.33).toFixed(1)}" r="5" fill="#f59e0b" stroke="#020817" stroke-width="2"/>
+        <circle cx="${mapX(4.50).toFixed(1)}" cy="${mapY(2.67).toFixed(1)}" r="5" fill="#f59e0b" stroke="#020817" stroke-width="2"/>
+        ${robotAt('R1',4.75,3.50,'#34d399')}${robotAt('R2',3.25,5.00,'#34d399')}${robotAt('R3',1.75,3.50,'#34d399')}${robotAt('R4',3.25,2.00,'#34d399')}
+        ${robotAt('R5',6.81,4.56,'#38bdf8')}${robotAt('R6',4.69,4.56,'#38bdf8')}${robotAt('R7',4.69,2.44,'#38bdf8')}${robotAt('R8',6.81,2.44,'#38bdf8')}
+        <text x="${mapX(2.52).toFixed(1)}" y="${mapY(4.78).toFixed(1)}" fill="#34d399" font-size="8" font-family="IBM Plex Mono">CW</text>
+        <text x="${mapX(6.38).toFixed(1)}" y="${mapY(4.78).toFixed(1)}" fill="#38bdf8" font-size="8" font-family="IBM Plex Mono">CCW</text>`, 'centres (3.25,3.50) / (5.75,3.50) | radius 1.50 m');
+      if (type === 'overlap_grid') return arena(`
+        <defs><marker id="cell-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#2dd4bf"/></marker></defs>
+        ${cellGridLines()}
+        ${cellSlots.map(slot => {
+          const assignment = overlapAssignments.find(item => item.slot === slot.id);
+          return assignment ? cellLoop(slot, '#2dd4bf', assignment.robot) : cellLoop(slot, '#475569', '', 0.45, true);
+        }).join('')}
+        <text x="${mapX(4.50).toFixed(1)}" y="${mapY(1.65).toFixed(1)}" text-anchor="middle" fill="#64748b" font-size="6.5" font-family="IBM Plex Mono">EMPTY</text>
+        <text x="${mapX(4.50).toFixed(1)}" y="${mapY(5.35).toFixed(1)}" text-anchor="middle" fill="#64748b" font-size="6.5" font-family="IBM Plex Mono">EMPTY</text>`, 'one fixed layout | pairwise overlap measured after each run');
+      if (type === 'merge') return arena(`
+        <defs>
+          <marker id="merge-east" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#22c55e"/></marker>
+          <marker id="merge-west" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#38bdf8"/></marker>
+        </defs>
+        <line x1="${mapX(4.50).toFixed(1)}" y1="24" x2="${mapX(4.50).toFixed(1)}" y2="256" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="7 5"/>
+        ${[0.65,1.75,2.85,3.95].map(x => `<path d="M${mapX(x).toFixed(1)} ${mapY(0.65).toFixed(1)} V${mapY(6.35).toFixed(1)}" stroke="#22c55e" stroke-width="1.7" stroke-dasharray="5 4"/>`).join('')}
+        ${[5.05,6.15,7.25,8.35].map(x => `<path d="M${mapX(x).toFixed(1)} ${mapY(0.65).toFixed(1)} V${mapY(6.35).toFixed(1)}" stroke="#38bdf8" stroke-width="1.7" stroke-dasharray="5 4"/>`).join('')}
+        ${protocol.S3.probe_slots.map((slot, i) => {
+          const x = protocol.S3.shuttle_x[slot-1], y = protocol.S3.holding_y[i];
+          const [vx,vy] = protocol.S3.view_xy, c = i ? '#38bdf8' : '#22c55e';
+          return `<path d="M${mapX(x)} ${mapY(y)} V${mapY(vy)} H${mapX(vx)}" fill="none" stroke="${c}" stroke-width="2" marker-end="url(#merge-${i?'west':'east'})"/>`;
+        }).join('')}
+        ${robotAt('R1',0.65,0.65,'#22c55e')}${robotAt('R2',1.75,6.35,'#22c55e')}${robotAt('R3',2.85,0.65,'#22c55e')}${robotAt('R4',3.95,6.35,'#22c55e')}
+        ${robotAt('R5',5.05,0.65,'#38bdf8')}${robotAt('R6',6.15,6.35,'#38bdf8')}${robotAt('R7',7.25,0.65,'#38bdf8')}${robotAt('R8',8.35,6.35,'#38bdf8')}
+        <text x="${mapX(2.15).toFixed(1)}" y="42" text-anchor="middle" fill="#22c55e" font-size="7" font-family="IBM Plex Mono">LEFT TEAM</text>
+        <text x="${mapX(6.85).toFixed(1)}" y="42" text-anchor="middle" fill="#38bdf8" font-size="7" font-family="IBM Plex Mono">RIGHT TEAM</text>`, 'R4 then R5: shared north-facing view, then return');
+      if (type === 'coverage') return arena(protocol.S7.zones.map(([x0,x1,y0,y1], i) => {
+        const sweep = Array.from({length:protocol.S7.lanes}, (_, j) => {
+          const y = y0 + j*(y1-y0)/(protocol.S7.lanes-1);
+          const ends = j%2 ? [x1,x0] : [x0,x1];
+          return ends.map(x => `${mapX(x)},${mapY(y)}`).join(' ');
+        }).join(' ');
+        return `<rect x="${mapX(x0)}" y="${mapY(y1)}" width="${mapX(x1)-mapX(x0)}" height="${mapY(y0)-mapY(y1)}" fill="none" stroke="#38bdf8" stroke-width="3"/>`
+          + `<polyline points="${sweep}" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4 3"/>`
+          + robotAt(`R${i+1}`,x0,y0,'#38bdf8');
+      }).join(''), 'blue: perimeter baseline | pink: four connected sweeps');
+      if (type === 'cell_scale') return arena(`
+        <defs><marker id="cell-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#60a5fa"/></marker></defs>
+        ${cellGridLines()}
+        ${cellSlots.map(slot => cellLoop(slot, '#60a5fa')).join('')}`, 'ten permanent slots | activate only the subset listed below');
+      if (type === 'network_replay') return `<svg viewBox="0 0 360 280" role="img" aria-label="Offline communication replay matrix">
+        <defs><marker id="replay-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#64748b"/></marker></defs>
+        <text x="68" y="24" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="IBM Plex Mono">IMMUTABLE S4 N=10 INPUTS</text>
+        ${['A','B','C'].map((label,i) => `<g><rect x="18" y="${42+i*54}" width="100" height="36" rx="4" fill="#a78bfa10" stroke="#a78bfa"/><text x="68" y="${58+i*54}" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="IBM Plex Mono">BAG SET ${label}</text><text x="68" y="${70+i*54}" text-anchor="middle" fill="#64748b" font-size="6.5">audited + SHA256</text></g>`).join('')}
+        <path d="M126 114 H170" stroke="#64748b" stroke-width="2" marker-end="url(#replay-arrow)"/>
+        <rect x="178" y="87" width="58" height="54" rx="5" fill="#a78bfa18" stroke="#a78bfa"/>
+        <text x="207" y="108" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="IBM Plex Mono">REPLAY</text><text x="207" y="120" text-anchor="middle" fill="#94a3b8" font-size="7">HARNESS</text><text x="207" y="132" text-anchor="middle" fill="#64748b" font-size="6">same seed</text>
+        ${[
+          ['C0','nominal',28],['C1','cap',70],['C3','cap + delay',112],['C4','cap + loss',154],['C2','combined (optional)',196]
+        ].map(([id,label,y]) => `<g><path d="M244 114 C258 114 250 ${y+18} 258 ${y+18}" fill="none" stroke="#64748b" marker-end="url(#replay-arrow)"/><rect x="266" y="${y}" width="76" height="36" rx="4" fill="#a78bfa10" stroke="#a78bfa"/><text x="304" y="${y+15}" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="IBM Plex Mono">${id}</text><text x="304" y="${y+27}" text-anchor="middle" fill="#64748b" font-size="6.5">${label}</text></g>`).join('')}
+        <rect x="61" y="239" width="238" height="31" rx="4" fill="#071222" stroke="#334155"/>
+        <text x="180" y="253" text-anchor="middle" fill="#cbd5e1" font-size="8" font-family="IBM Plex Mono">12 CORE REPLAYS = 3 BAG SETS x 4 PROFILES</text>
+        <text x="180" y="264" text-anchor="middle" fill="#64748b" font-size="6.5">paired accuracy + loop closure + bandwidth + latency</text>
+      </svg>`;
+      if (type === 'dynamic_grid') return arena(`
+        <defs>
+          <marker id="cell-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#38bdf8"/></marker>
+          <marker id="walker-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7Z" fill="#f59e0b"/></marker>
+        </defs>
+        ${cellGridLines()}
+        ${cellSlots.map(slot => {
+          const assignment = overlapAssignments.find(item => item.slot === slot.id);
+          return assignment ? cellLoop(slot, '#38bdf8', assignment.robot) : cellLoop(slot, '#475569', '', 0.28, true);
+        }).join('')}
+        <path d="M${mapX(2.00).toFixed(1)} ${mapY(3.50).toFixed(1)} H${mapX(7.00).toFixed(1)}" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#walker-arrow)"/>
+        <circle cx="${mapX(2.00).toFixed(1)}" cy="${mapY(3.50).toFixed(1)}" r="6" fill="#f59e0b" stroke="#020817" stroke-width="2"/>
+        <text x="${mapX(2.15).toFixed(1)}" y="${(mapY(3.50)-8).toFixed(1)}" fill="#f59e0b" font-size="7" font-family="IBM Plex Mono">W1</text>`, 'blue: fixed robot loops | W1: single walker');
+      return `<svg viewBox="0 0 360 280" role="img" aria-label="Final protocol overview">
+        <line x1="180" y1="35" x2="180" y2="235" stroke="#334155" stroke-width="2"/>
+        ${[
+          [55,'FREEZE','platform + calibration'],[100,'COLLECT','21 unique core runs'],[145,'AUDIT','track eligibility + failure ledger'],[190,'BENCHMARK','accuracy + map + systems'],[235,'RELEASE','bags + code + metadata']
+        ].map(([y,a,b]) => `<circle cx="180" cy="${y}" r="7" fill="${color}"/><text x="198" y="${y-2}" fill="#cbd5e1" font-size="10" font-family="IBM Plex Mono">${a}</text><text x="198" y="${y+12}" fill="#64748b" font-size="9">${b}</text>`).join('')}
+      </svg>`;
+    }
+
+    function renderSidebar() {
+      document.getElementById('sidebar').innerHTML = scenarios.map((s, i) => `
+        <button class="nav-item ${i === active ? 'active' : ''}" style="--accent:${s.color}" data-index="${i}">
+          <span class="nav-head"><span class="nav-id">${label(s.id)}</span><span class="badge">${s.tag}</span></span>
+          <span class="nav-title">${s.title}</span>
+          <span class="nav-meta">${s.robots} robots | ${s.repeats} repeats</span>
+        </button>`).join('');
+      document.querySelectorAll('.nav-item').forEach(button => button.addEventListener('click', () => {
+        active = Number(button.dataset.index);
+        render();
+      }));
+    }
+
+    function positionsPanel(s) {
+      if (!s.positions || !s.positions.length) return '';
+      const rows = s.positions.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('');
+      const headers = s.positionHeaders || ['ROBOT / SLOT', 'START / CONDITION', 'INITIAL HEADING', 'TRAJECTORY / EVENT'];
+      return `<div class="panel positions" style="--accent:${s.color};margin-top:14px">
+        <div class="panel-title">${esc(s.positionTitle || 'ROBOT STARTS, INITIAL HEADING, AND TRAJECTORY')}</div>
+        <div class="panel-body" style="padding:4px 8px 10px">
+          <div class="table-wrap"><table><thead><tr>${headers.map(header => `<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+          <p class="coord-note">${esc(s.positionNote)}</p>
+        </div>
+      </div>`;
+    }
+
+    function secondaryTablePanel(s) {
+      if (!s.secondaryTable) return '';
+      const table = s.secondaryTable;
+      const rows = table.rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('');
+      return `<div class="panel positions" style="--accent:${s.color};margin-top:14px">
+        <div class="panel-title">${esc(table.title)}</div>
+        <div class="panel-body" style="padding:4px 8px 10px">
+          <div class="table-wrap"><table><thead><tr>${table.headers.map(header => `<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+          <p class="coord-note">${esc(table.note)}</p>
+        </div>
+      </div>`;
+    }
+
+    function overviewContent(s) {
+      const matrix = scenarios.slice(1).map(x => `
+        <tr><td style="color:${x.color};font-weight:600">${label(x.id)}</td><td>${esc(x.title)}${x.pending ? `<br><small class="impl-note">${x.pending.startsWith('NOT IMPLEMENTED') ? 'Not implemented' : x.pending.startsWith('IN PROGRESS') ? 'In progress, no results' : 'Analysis partly not implemented'}</small>` : ''}</td><td>${esc(x.robots)}</td><td>${esc(x.conditions)}</td><td>${esc(x.repeats)}</td><td>${x.physicalRuns}</td><td class="${x.optional ? 'optional' : 'pass'}">${x.optional ? 'Optional' : 'Required'}</td></tr>`).join('');
+      const tagRows = wallTags.map(tag => `<tr><td style="color:#38bdf8;font-family:'IBM Plex Mono',monospace">${tag.id}</td><td>(${tag.x.toFixed(2)}, ${tag.y.toFixed(2)}, ${tag.z.toFixed(2)})</td><td>${tag.face}</td><td>${tag.role}</td></tr>`).join('');
+      const boxRows = boxLandmarks.map(box => `<tr><td style="color:#f59e0b;font-family:'IBM Plex Mono',monospace">${box.id}</td><td>(${box.x.toFixed(2)}, ${box.y.toFixed(2)})</td><td>${box.face}</td><td>${box.role}</td></tr>`).join('');
+      return `
+        <div class="page-head" style="--accent:${s.color}">
+          <div class="title-line"><span class="page-id">PLAN</span><span class="page-title">Submission Blueprint</span><span class="status">READ FIRST</span></div>
+          <div class="meta-row"><span><b>21</b> core runs / 150 min motion</span><span><b>33</b> with all extensions / 240 min</span><span><b>10</b> headline fleet ceiling</span></div>
+        </div>
+        <div class="band" style="--accent:${s.color}"><span class="section-label">PAPER THESIS</span><p>${esc(s.hypothesis)}</p></div>
+        <div class="panel" style="--accent:${s.color};margin-top:14px"><div class="panel-title">COLLECTION ORDER WITH TEN ROBOTS AVAILABLE</div><div class="panel-body">${list([
+          'First verify roster, power, storage, installed calibration, common clocks and GT coverage. Freeze the survey and run manifest, including scored interval and release eligibility. Nominal marks are not clearance approval.',
+          'Tape and pilot the shared S2/S4 grid once. Inspect shared RGB-D views for the lowest-count subset and do a supervised rehearsal of all ten paths, including the centre cells and surveyed boxes. If a check fails, correct before counting a run.',
+          'Prioritize S4 scaling: N=10 and N=2 anchors, then N=8 (also S2) and N=4. Put each condition in three independent blocks. Old geometry or time schedules are separate protocol versions.',
+          'Collect three S1 and three of each S3 rendezvous condition after their own rehearsals. Save and audit each run before moving marks.',
+          'No lab time for S6. The extensions are S7 paired coverage (6 runs), S5 walker (3 runs with matched S2 controls), and N=6 scaling (3 runs). Do not sacrifice core repeats to finish the matrix in one day.'
+        ])}</div></div>
+        <div class="two-col" style="--accent:${s.color}">
+          <div>
+            <div class="panel"><div class="panel-title">COLLECTION PIPELINE</div><div class="diagram">${diagram('overview', s.color)}</div></div>
+            <div class="panel"><div class="panel-title">FLEET SIZE DECISION</div><div class="panel-body"><p style="margin:0;color:#94a3b8;font-size:11px;line-height:1.6"><strong style="color:${s.color}">Secure repeated N=10 runs first.</strong> A later N=14 test is a separate fixed-arena crowding extension only. Keep the original routes, validate any additional routes and use the same acquisition criteria. A single exploratory run does not belong on the repeated scaling curve.</p></div></div>
+          </div>
+          <div>
+            <div class="panel"><div class="panel-title">REQUIRED RUN MATRIX</div><div class="panel-body" style="padding:4px 8px 8px;overflow-x:auto"><table><thead><tr><th>ID</th><th>SCENARIO</th><th>ROBOTS</th><th>CONDITIONS</th><th>REPEATS</th><th>RUNS</th><th>STATUS</th></tr></thead><tbody>${matrix}</tbody></table></div></div>
+            <div class="panel"><div class="panel-title">FIXED CORE ENVIRONMENT</div><div class="panel-body">${list(coreEnvironment)}</div></div>
+          </div>
+        </div>
+        <div class="grid-2" style="--accent:${s.color}">
+          <div class="panel">
+            <div class="panel-title">PERMANENT ARENA REFERENCE</div>
+            <div class="diagram">${diagram('arena', s.color)}</div>
+            <div class="legend diagram-legend"><span><i class="tag-key"></i>required wall AprilTag</span><span><i class="box-key"></i>wooden box center</span></div>
+          </div>
+          <div>
+            <div class="panel"><div class="panel-title">CARDINAL WALL APRILTAGS</div><div class="panel-body" style="padding:4px 8px 8px"><div class="table-wrap"><table><thead><tr><th>MARK</th><th>CENTER XYZ (m)</th><th>FACES</th><th>LOCATION</th></tr></thead><tbody>${tagRows}</tbody></table></div><p class="coord-note">N/S/E/W are semantic labels. Record each tag family, decoded numeric ID, printed size, measured pose, and pose uncertainty in the environment manifest.</p></div></div>
+            <div class="panel"><div class="panel-title">WOODEN BOX LANDMARKS</div><div class="panel-body" style="padding:4px 8px 8px"><div class="table-wrap"><table><thead><tr><th>OBJECT</th><th>NOMINAL CENTER XY (m)</th><th>ORIENTATION</th><th>ROLE</th></tr></thead><tbody>${boxRows}</tbody></table></div><p class="coord-note">These are placement targets, not assumed ground truth. Survey the actual center, yaw, width, depth, height, and exclusion polygon before the first accepted run.</p></div></div>
+          </div>
+        </div>
+        <div class="grid-2" style="--accent:${s.color}">
+          <div class="panel"><div class="panel-title">PHYSICAL SETUP ORDER</div><div class="panel-body">${list([
+            'Tape the southwest origin, +x east axis, +y north axis, and the 9 x 7 m usable boundary.',
+            'Mount the four cardinal wall tags at their listed centers, facing inward; survey and photograph each one.',
+            'Place and survey the four wooden boxes; tape both the footprint and expanded robot no-go perimeter.',
+            'Add removable scenario marks: circle centers/radii, cell-loop corners, merge gates, and robot start arrows.',
+            'Export one environment manifest and overhead reference photo; freeze both for the full campaign.',
+            'Set robots on the named marks, align yaw to the arrow, then run the five-second dry motion check.'
+          ])}</div></div>
+          <div class="panel"><div class="panel-title">APRILTAG POLICY</div><div class="panel-body">${list([
+            'The four cardinal wall tags are required fixed landmarks and must remain unchanged in every core run.',
+            'Object-mounted AprilTags are not required: the wooden boxes are located by the environment survey, not by online tag detection.',
+            'If object tags are added, fit one unique inward-facing tag per box before the pilot and freeze its ID, size, height, and transform for every run.',
+            'Report fiducial-assisted results separately. The primary baseline sees the raw images but is not given a tag detector or surveyed tag coordinates; do not call images with printed tags marker-free.'
+          ])}<div class="setup-callout" style="margin-top:12px">Do not add or remove a tag, rotate a box, or shift a path after accepted collection begins. Any such change creates a new environment version.</div></div></div>
+        </div>
+        <div class="grid-3" style="--accent:${s.color};margin-top:14px">
+          <div class="fact"><strong>Research question 1</strong><p>How does collaboration geometry and measured overlap affect loop closure, localization, and mapping?</p></div>
+          <div class="fact"><strong>Research question 2</strong><p>How does performance and resource cost scale from two to ten simultaneous physical robots?</p></div>
+          <div class="fact"><strong>Research question 3</strong><p>How robust is distributed C-SLAM when the same physical observations cross constrained networks?</p></div>
+        </div>
+        <div class="grid-2" style="--accent:${s.color}">
+          <div class="panel"><div class="panel-title">SAFETY, DATA QUALITY AND REPEAT ELIGIBILITY</div><div class="panel-body">${list(commonAcceptance)}</div></div>
+          <div class="panel"><div class="panel-title">RELEASE CONTENTS</div><div class="panel-body">${list([
+            'Robot-local raw MCAP bags plus one synchronized fleet ground-truth bag per run.',
+            'Per-robot calibration, URDF/TF, firmware, driver versions, rigid-body transforms, and hardware serials.',
+            'Evidence: independent camera-IMU calibration clip agreement, Allan noise model, MoCap-to-base transforms, and timing residuals under full recording load. Keep the calibration and time mappings separate from the raw bag.',
+            'Machine-readable run manifests, environment survey, path definitions, operator notes, and strict QA reports.',
+            'Paired collaboration-on/off results with the same front end, representative independent collaborative methods, and a pinned command that reproduces a reported result from a released bag.',
+            'Evaluation code for trajectories, loop closures, maps, overlap, communication, and dataset integrity.',
+            'Explicit rejected-run ledger so selection criteria are transparent.'
+          ])}</div></div>
+        </div>
+        <div class="grid-2" style="--accent:${s.color}">
+          <div class="panel"><div class="panel-title">PRIMARY METRICS</div><div class="panel-body">${list([
+            'Localization: ATE, translational/rotational RPE, and GT-relative inter-robot error. Use one shared-frame alignment for global scores and report the localized fraction; per-robot alignment can hide failed merges.',
+            'Data association: loop-closure precision, recall, time-to-first, and accepted/rejected counts.',
+            'Mapping: score agreement only where an independently surveyed reference supports it. Otherwise report observed coverage and explicitly leave map accuracy unscored.',
+            'Systems: CPU, RAM, storage throughput, bytes/messages transmitted, latency, and processing time.',
+            'Reliability: successful initialization, run completion, sensor continuity, and failure classification.'
+          ])}</div></div>
+          <div class="panel"><div class="panel-title">EVIDENCE AND SCOPE</div><div class="panel-body"><div class="source-list">${sources.map(([name,url]) => `<a href="${url}" target="_blank" rel="noreferrer">${esc(name)}</a>`).join('')}</div><p class="footer-note">This protocol does not claim that a scenario count guarantees a venue. The paper must make one coherent contribution, benchmark credible methods, release reproducible artifacts, and support every novelty statement with a completed literature review.</p></div></div>
+        </div>`;
+    }
+
+    function scenarioContent(s) {
+      const design = isolation[s.id];
+      return `
+        <div class="page-head" style="--accent:${s.color}">
+          <div class="title-line"><span class="page-id">${label(s.id)}</span><span class="page-title">${esc(s.title)}</span><span class="status">${s.tag}</span></div>
+          <div class="meta-row"><span>robots: <b>${esc(s.robots)}</b></span><span>conditions: <b>${esc(s.conditions)}</b></span><span>repeats: <b>${esc(s.repeats)}</b></span><span>duration: <b>${esc(s.duration)}</b></span><span>physical runs: <b>${s.physicalRuns}</b></span></div>
+        </div>
+        ${s.pending ? `<div class="impl-banner"><strong>IMPLEMENTATION STATUS</strong>${esc(s.pending)}</div>` : ''}
+        <div class="band" style="--accent:${s.color}"><span class="section-label">RESEARCH QUESTION</span><p>${esc(s.question)}</p></div>
+        <div class="band" style="--accent:${s.color}"><span class="section-label">PLANNED HYPOTHESIS</span><p>${esc(s.hypothesis)}</p></div>
+        ${s.operatorCallout ? `<div class="operator-brief" style="--accent:${s.color}"><strong>OPERATOR SUMMARY</strong>${esc(s.operatorCallout)}</div>` : ''}
+        <div class="grid-2" style="--accent:${s.color}">
+          <div class="fact"><strong>Factor tested</strong><p>${esc(design.factor)}</p></div>
+          <div class="fact"><strong>What stays fixed</strong><p>${esc(design.controls)}</p></div>
+          <div class="fact"><strong>Evidence to collect</strong><p>${esc(design.evidence)}</p></div>
+          <div class="fact"><strong>Paper justification</strong><p>${esc(design.paper)}</p></div>
+        </div>
+        <div class="two-col" style="--accent:${s.color}">
+          <div>
+            <div class="panel"><div class="panel-title">PATH / CONDITION DIAGRAM</div><div class="diagram">${diagram(s.diagram, s.color)}</div>${diagramLegend(s.diagram, s.color)}</div>
+            <div class="panel"><div class="panel-title">PAPER VALUE</div><div class="panel-body"><p style="margin:0;color:#94a3b8;font-size:11px;line-height:1.65">${esc(s.value)}</p></div></div>
+            <div class="panel"><div class="panel-title" style="color:${s.color}">INTERPRETATION LIMIT</div><div class="panel-body"><p style="margin:0;color:#94a3b8;font-size:11px;line-height:1.65">${esc(s.caution)}</p></div></div>
+          </div>
+          <div>
+            <div class="panel"><div class="panel-title">SETUP</div><div class="panel-body">${list(s.setup)}</div></div>
+            <div class="panel"><div class="panel-title">EXECUTION</div><div class="panel-body">${list(s.execution)}</div></div>
+          </div>
+        </div>
+        ${positionsPanel(s)}
+        ${secondaryTablePanel(s)}
+        <div class="grid-2" style="--accent:${s.color}">
+          <div class="panel"><div class="panel-title">${s.id === 'S6' ? 'REPLAY ELIGIBILITY' : 'SAFETY AND REPEAT ELIGIBILITY'}</div><div class="panel-body">${list(s.id === 'S6' ? ['Use audited, checksummed source runs for the chosen sensor track.', 'Do not change the source data or the score window between profiles.', 'Record any replay failures and verify the impairment reached only inter-robot traffic.'] : commonAcceptance)}</div></div>
+          <div class="panel"><div class="panel-title">SCENARIO OUTPUTS</div><div class="panel-body">${list(s.outputs)}</div></div>
+        </div>
+        <p class="footer-note">Keep unsuccessful attempts and warnings in the ledger. Count only repeats that meet the predefined rules for that track. Do not revise admission criteria after seeing algorithm results.</p>`;
+    }
+
+    function render() {
+      const s = scenarios[active];
+      renderSidebar();
+      const content = document.getElementById('content');
+      content.style.setProperty('--accent', s.color);
+      content.innerHTML = active === 0 ? overviewContent(s) : scenarioContent(s);
+      document.querySelector('.content').scrollTop = 0;
+    }
+
+    render();
+  </script>
+</body>
+</html>
