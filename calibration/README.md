@@ -42,15 +42,28 @@ The plate fit uses the 18 mm grid, a nominal camera centre 168 mm ahead of the c
 
 An alternative check fits the apparent rotation centre from the marker path over S5 turns. At 10 Hz we smooth angular speed over 0.5 s, retain contiguous samples between 0.3 and 2 rad/s outside flagged gaps, and require at least 45° of net rotation with total span at most 2.15 rad. We solve for one fixed centre per turn and use the median across turns. The estimated forward offset ranges from 46.5 to 50.8 mm for AGV100 and 51.9 to 52.5 mm for AGV103 across the three recordings. Translation during a turn and wheel slip can bias these estimates, especially laterally. Full results for every robot appear in [spins.csv](../catalogue/spins.csv).
 
-### Evaluation reference for Table 4
+### Evaluation reference for Table 3
+
+The 18 December evaluation registry uses the dated marker layouts in [robots.json](../publication/pipeline/robots.json). The physical offsets used to construct the graphs are unchanged. For scoring, use the reference offset valid for the entire evaluation window. See [the comparison](../companion/reference_comparison.csv) for 106 solutions on 23 recordings. The 87 solutions used for shared maps are supplemented by 19 Gauss–Newton MESA runs for this sensitivity check only. The median and maximum absolute changes from the 16 December reference are 0.50 and 1.11 mm.
+
+| Layout | Source of planar camera offset | Limits |
+|---|---|---|
+| AGV100 before the 10 December rebuild | Robot tag sightings in S2-08-03 and S4-10-01 to 03 | The original definition is unavailable. The later body uses a plate fit. |
+| AGV103 on 8 December | Tag sightings from the three S4 ten-robot runs | The earlier and later definitions have separate plate fits. |
+| AGV110 on 8 December | Tag sightings from the same S4 recordings | The original definition is unavailable. |
+| AGV106 | Forward component from sightings and lateral component from plate geometry | Separate camera and tag-box fits both indicated a forward displacement from nominal geometry. |
+
+Some calibration observations come from evaluation recordings. This comparison measures sensitivity to the offsets. Absolute mount accuracy requires an independent physical survey. The registry documents the dates, fitted offsets, controls and exceptions for individual robots.
+
+### Historical checks before the fleet revision
 
 The 16 December scores use the plate offset for AGV100 (45.6 mm forward, 6.3 mm left) for the rebuilt body in S1-08-02, S1-08-03 and all six S3 and three S5 recordings. AGV103 retains its recorded offset. The correction applies only when scoring against OptiTrack. Keep the original sensor and tag geometry when running SLAM. In the corrected evaluation pipeline the reference comes from `reference_lever_arm_from_pivot_m` for this asset. The results catalogue and reviewer guide use the corrected scores.
 
-### Effect on the reported score
+### Earlier AGV100 and AGV103 sensitivity check
 
 The [sensitivity table](../catalogue/sensitivity.csv) holds estimated trajectories, timestamps and headings fixed. It substitutes only the two alternative planar offsets in the optical reference and refits one rigid transform per team. The original scores are checked against the archive before comparison. Across 43 finite full-team solutions from 12 recordings, the median absolute change was 0.81 mm and the largest was 2.06 mm. Several solutions share a recording. These are sensitivity checks on existing outputs. An independent measurement of the mounted camera relative to the markers would be needed to establish absolute accuracy, including orientation. This sensitivity experiment uses the original 14 December baseline for both robots.
 
-### Fleet plate check
+### Plate diagnostics against the earlier registry
 
 The model definition saved with S3A-08-03 is byte-identical across all six S3 recordings and holds eight bodies. Applying the same plate fit to each gives the table below. AGV106 is absent from that file, so its row uses the 25 November definition, whose body matches the registered heading to 0.1°. For every body present in more than one dated definition (25 November, 10 December, S3), the fitted offsets agree to 0.1 mm.
 
@@ -66,7 +79,7 @@ The model definition saved with S3A-08-03 is byte-identical across all six S3 re
 
 AGV111 has a second assignment 36 mm further back. Its spin estimate rejects it. AGV105 has no assignment below the 2 mm acceptance limit, probably because one marker has moved. A diagnostic search with a 6 mm cutoff finds a best candidate with a 4.0 mm residual (45.6, −4.5 mm), which agrees with the registered offset. That candidate is not an accepted fit.
 
-Offsets measured on the robots agree with the plate to within 4 mm. AGV106, AGV109 and AGV112 carry the fleet default (47, 0) and differ by 4.7 to 17.8 mm. Table 4 still uses the registered values for these three robots. The sensitivity check above found a median change of 0.81 mm and a maximum of 2.06 mm for the AGV100 and AGV103 offsets it tested. Those figures apply only to that test. The effect of the plate values for AGV106, AGV109 and AGV112 has not been measured. The AGV109 plate value applies to S3A-08-01 to 03 and S3B-08-01 to 03. It probably also applies to S4-10-01 to 03: its registered heading was derived from motion and still lands on this body's grid to within 0.1°. No saved definition proves that. No definition is available for AGV100 ID 45 before 10 December, AGV103 ID 41 before 10 December, or the changed AGV110 body. Their registered offsets have not been checked against the plate.
+In the earlier registry, offsets measured on the robots agreed with the plate to within 4 mm. AGV106, AGV109 and AGV112 carry the fleet default (47, 0) and differ by 4.7 to 17.8 mm. Table 4 still uses the registered values for these three robots. The sensitivity check above found a median change of 0.81 mm and a maximum of 2.06 mm for the AGV100 and AGV103 offsets it tested. Those figures apply only to that test. For the evaluation revision, use the comparison above. The AGV109 plate value applies to S3A-08-01 to 03 and S3B-08-01 to 03. It probably also applies to S4-10-01 to 03: its registered heading was derived from motion and still lands on this body's grid to within 0.1°. No saved definition proves that. No definition is available for AGV100 ID 45 before 10 December, AGV103 ID 41 before 10 December, or the changed AGV110 body. The current registry records the reconstructed translations and the recovered 7 December definition for AGV103.
 
 ### Reproduction
 

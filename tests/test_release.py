@@ -17,7 +17,7 @@ import gtsam_replay
 
 class Release(unittest.TestCase):
     def test_score(self):
-        self.assertAlmostEqual(mtg.demo(),6.03015,places=5)
+        self.assertAlmostEqual(mtg.demo(),6.08662,places=5)
 
     def test_catalogue(self):
         records=mtg.catalogue()

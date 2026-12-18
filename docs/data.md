@@ -2,7 +2,7 @@
 
 [Start here](../README.md) · [Recording index](../catalogue/recordings.csv) · [Communication replays](../catalogue/replays.csv) · [Calibration](../calibration/README.md)
 
-The paper uses **25 physical recordings**. The store holds 28. The three earlier S4 recordings for two, four and six robots remain in the archive. For those team sizes use the 11 December series identified in the catalogue. S6 replays the same measurements under different network conditions and adds no physical recordings.
+The paper uses **25 physical recordings**. Each recording has original bags in raw_data and evaluation files in results. Six recordings also have prepared inputs in cleaned_data, one per physical scenario. These are S1-08-03, S2-08-03, S3B-08-02, S4-10-03, S5-08-02 and S7-08-01. S6 replays the same measurements under different network conditions and adds no physical recordings.
 
 ## 1. Choose a recording
 
@@ -13,31 +13,35 @@ python3 mtg.py list
 python3 mtg.py show S1-08-01
 ```
 
-In **S1-08-01**, S1 means encounters, 08 means eight robots and 01 preserves the acquisition number. For example, S4-02-02 is the only two-robot recording in Table 4. Its position in the table is 1 even though the acquisition number is 02.
+In **S1-08-01**, S1 means encounters, 08 means eight robots and 01 preserves the acquisition number. For example, S4-02-02 is the only two-robot recording in Table 3. Its position in the table is 1 even though the acquisition number is 02.
 
 | Catalogue field | How to use it |
 | --- | --- |
 | recording_id | Join paper results and calibration records. |
-| recording | Append this exact relative path to cleaned_data or results. S3 has a condition folder and S4 has a team-size folder. |
-| bag_folder, run_id | Identify the original recording on the separate ROS 2 archive. |
+| recording | Append this exact path to raw_data or results. S3 has a condition folder and S4 has a team-size folder. |
+| bag_folder, run_id | Identify the original acquisition before export. |
+| prepared_inputs | If yes, the same relative path also exists under cleaned_data. |
 | roster, robots | Use the space-separated IDs for this run. The calibration registry includes additional robots. |
 | duration_s, release_epoch_s | Scheduled duration in seconds and start timestamp in Unix seconds. For scoring use the recorded evaluation window and excluded intervals. |
 | streams_spanning, streams_expected | Counts of streams spanning the planned interval and expected streams. A spanning stream can still have gaps. |
 | reference_coverage_pct | Percentage of reference instants supported on the evaluation grid. |
-| table_position | Order within a slash-separated Table 4 cell. |
+| table_position | Order within a slash-separated Table 3 cell. |
 | *_median_cm | Median of the individual robot errors, with one alignment per robot. |
 | *_team_cm, *_status, *_reported_groups | Team error in cm, stopping status and reported group sizes. Keep these together. A blank score is never zero. |
 
 ## 2. Open only what you need
 
-For authorised users, STORE is the mounted project root or a local copy preserving its layout. The restricted UCL path is `/cs/research/intelsys/MRSLAM`. For S1-08-01 the folder map is
+For authorised users, STORE is the mounted project root or a local copy preserving its layout. The restricted UCL path is `/cs/research/intelsys/MRSLAM`. For S1-08-03 the folder map is
 
 ```text
 STORE/
 ├── calibration/
 │   ├── robots.json                         session and robot geometry
 │   └── camera/camera_intrinsics.csv        match recording AND robot
-├── cleaned_data/S1/2026-12-07_8robots_run1/
+├── raw_data/S1/2026-12-11_8robots_run3/agv100/
+│   ├── SHA256SUMS
+│   └── sensors/                            MCAP bag and metadata.yaml
+├── cleaned_data/S1/2026-12-11_8robots_run3/
 │   ├── prep_manifest.json                  source hashes and configuration
 │   ├── VERIFY.txt                          preparation comparison
 │   ├── inputs/agv100/                      one folder per robot
@@ -45,9 +49,9 @@ STORE/
 │   │   ├── imu.npz + clock.json            external IMU and time mapping
 │   │   ├── scans.npz + odom_reint.tum      LiDAR and wheel odometry
 │   │   └── apriltags.jsonl                 detections per frame
-│   └── truth/                              reference poses and exclusions
+│   └── truth/                              preparation snapshot, use results for scoring
 └── results/
-    ├── S1/2026-12-07_8robots_run1/
+    ├── S1/2026-12-11_8robots_run3/
     │   ├── truth/                          reference used for scoring
     │   ├── per_robot/                      individual trajectories
     │   └── fleet/admm/                     graph.json and fleet.json
@@ -56,14 +60,14 @@ STORE/
         └── online/gbp_C2/                  one incremental replay
 ```
 
-**To check Table 4**, use results only. The [replay guide](experiments.md) gives the exact commands. For S4, Table 4 uses full recordings and the fleet-size analysis compares six-minute intervals. For S6, use the matching S4 ten-robot folder name directly under results/S6. The method and mode identify the appropriate link budget.
+**To check Table 3**, use results only. The [replay guide](experiments.md) gives the exact commands. For S4, Table 3 uses full recordings and the fleet-size analysis compares six-minute intervals. For S6, use the matching S4 ten-robot folder name directly under results/S6. The method and mode identify the appropriate link budget.
 
 **To process sensor input**, start with one robot. On Linux, run these commands from the repository root. They verify a private copy before extracting it. Allow space for both the archive and the extracted frames.
 
 ```sh
 set -e
 STORE=/cs/research/intelsys/MRSLAM
-SRC="$STORE/cleaned_data/S1/2026-12-07_8robots_run1/inputs/agv100"
+SRC="$STORE/cleaned_data/S1/2026-12-11_8robots_run3/inputs/agv100"
 mkdir -p work
 DEST=$(mktemp -d "$PWD/work/agv100.XXXXXX")
 cp "$SRC/rgbd.tar" "$SRC/rgbd.tar.sha256" "$DEST/"
@@ -77,6 +81,6 @@ Use the camera intrinsics for the same recording and robot. Check the matched ti
 
 **Physical runs.** A single rigid alignment preserves relative positions in a shared map. A disconnected team has no full-team score (NC). D indicates divergence. A dagger marks a finite estimate at the iteration limit. Compare errors alongside coverage and convergence.
 
-**Network replay.** Use [replays.csv](../catalogue/replays.csv) for Figure 18, including ATE_cm, scored_robots, status and the sizes of connected groups. An eight-robot score and a ten-robot score cover different populations. The archival [communication.csv](../catalogue/communication.csv) reports metres with less precision for batch runs. Online rows omit batch convergence. The paper companion contains the time series and milestones for Figure 18.
+**Network replay.** Use [replays.csv](../catalogue/replays.csv) for Figure 9, including ATE_cm, scored_robots, status and the sizes of connected groups. An eight-robot score and a ten-robot score cover different populations. The archival [communication.csv](../catalogue/communication.csv) reports metres with less precision for batch runs. Online rows omit batch convergence. The paper companion contains the time series and milestones for Figure 9.
 
-**Integrity.** Run `python3 scripts/audit_store.py "$STORE"` on a complete mount. This reads metadata, camera entries, file presence, results and replay locations. Add `--images` to stream and hash every paper RGB-D archive. That reads hundreds of gigabytes. To verify the calibration files independently on Linux, run `(cd "$STORE/calibration" && sha256sum -c SHA256SUMS)`.
+**Integrity.** Run `python3 scripts/audit_store.py "$STORE"` on a complete mount. This reads metadata, camera entries, file presence, results and replay locations. Add `--images` to stream and hash the 50 prepared RGB-D archives. That reads hundreds of gigabytes. To verify the calibration files independently on Linux, run `(cd "$STORE/calibration" && sha256sum -c SHA256SUMS)`.

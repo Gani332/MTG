@@ -5,13 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
-    'S1': ('Encounters', '11', 'Can later laps recover a missed encounter?'),
-    'S2': ('Shared views', '12', 'What connects the two rows of routes?'),
-    'S3': ('Rendezvous', '13', 'Compare a single planned visit pair (A) with repeated visits (B).'),
-    'S4': ('Fleet size', '14–16', 'Compare team sizes. Table 4 uses full runs. The matched comparison uses the first six minutes.'),
-    'S5': ('Dynamic obstruction', '17', 'Compare the pedestrian recordings with the same routes in S2.'),
-    'S6': ('Communication', '18', 'Compare link conditions on the same three ten-robot S4 recordings.'),
-    'S7': ('Coverage', '19', 'Do further observations help after most of the room is mapped?')
+    'S1': ('Encounters', '2', 'Can later laps recover a missed encounter?'),
+    'S2': ('Shared views', '3', 'What connects the two rows of routes?'),
+    'S3': ('Rendezvous', '4', 'Compare a single planned visit pair (A) with repeated visits (B).'),
+    'S4': ('Fleet size', '5–7', 'Compare team sizes. Table 3 uses full runs. The matched comparison uses the first six minutes.'),
+    'S5': ('Dynamic obstruction', '8', 'Compare the pedestrian recordings with the same routes in S2.'),
+    'S6': ('Communication', '9', 'Compare link conditions on the same three ten-robot S4 recordings.'),
+    'S7': ('Coverage', '10', 'Do further observations help when the team retraces its routes?')
 }
 COLS = ('orbslam3', 'orbslam3_vi', 'rtabmap_vo', 'slam_toolbox')
 SOLVERS = ('gtsam','gbp','admm','mesa')
@@ -45,19 +45,20 @@ def physical(records):
         links.append(f'<a href="#{code}">{code}</a>')
     team = [[link]+[score(r,s) for s in SOLVERS] for link,r in zip(links,records)]
     local = [[link]+[f"{float(r[m+'_median_cm']):.2f}" for m in COLS] for link,r in zip(links,records)]
-    out = ['<h3>Table 4b · Team error (cm)</h3>', table(['Recording','GTSAM','GBP','ADMM','MESA'], team),
+    out = ['<h3>Table 3b · Team error (cm)</h3>', table(['Recording','GTSAM','GBP','ADMM','MESA'], team),
            '<p class="note">† Iteration limit &nbsp; · &nbsp; D Diverged &nbsp; · &nbsp; NC Disconnected team</p>',
-           '<h3>Table 4a · Median individual error (cm)</h3>',
+           '<h3>Table 3a · Median individual error (cm)</h3>',
            table(['Recording','ORB-SLAM3','ORB-SLAM3 + IMU','RTAB-Map VO','SLAM Toolbox'],local),
            '<h3>Recording locations</h3>']
     for raw in records:
         r = {k:escape(v) for k,v in raw.items()}
         path = r['recording']
+        inputs = f'<code>cleaned_data/{path}/</code>' if r['prepared_inputs']=='yes' else ''
         out.append(f"""<article id="{r['recording_id']}"><strong>{r['recording_id']}</strong> · {r['robots']} robots · {r['duration_s']} s
-        <p>{r['roster']}</p><code>cleaned_data/{path}/</code><code>results/{path}/</code>
+        <p>{r['roster']}</p><code>raw_data/{path}/</code>{inputs}<code>results/{path}/</code>
         <details><summary>Original bag and verification</summary><p>Archive folder &nbsp; {r['bag_folder']}</p>
         <code>python3 mtg.py show {r['recording_id']}</code>
-        <p>Check prep_manifest.json for hashes and calibration. The folder inputs/ holds one directory per robot. See truth/ for the reference and fleet/ in results for team estimates.</p></details></article>""")
+        <p>Check each robot’s SHA256SUMS in raw_data. In results, see truth/ for the evaluation reference and fleet/ for team estimates.</p></details></article>""")
     return ''.join(out)
 
 
@@ -103,13 +104,13 @@ svg{{width:100%;height:auto;min-width:650px}}.scroll{{overflow-x:auto}}.note,sma
 table{{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}}th,td{{padding:9px;text-align:right;border-bottom:1px solid #d7e4e9;white-space:nowrap}}th:first-child{{text-align:left}}thead{{background:#edf4f6;font-size:14px}}
 article{{border-left:3px solid #228789;padding:5px 14px;margin:16px 0;overflow-wrap:anywhere}}article:target{{background:#e9f6f3}}article p{{font-size:14px}}code{{display:block;overflow-wrap:anywhere;padding:3px 0}}details{{margin-top:8px}}
 @media print{{section{{break-before:page}}article,table{{break-inside:avoid}}body{{font-size:11px}}.scroll{{overflow:visible}}}}
-</style><main id="top"><header><small>MTG-SLAM &nbsp; / &nbsp; REVIEW GUIDE</small><h1>Mind the Gap</h1>
+</style><main id="top"><header><small>MTG &nbsp; / &nbsp; REVIEW GUIDE</small><h1>Mind the Gap</h1>
 <p>25 recordings &nbsp; · &nbsp; 194 robot trajectories &nbsp; · &nbsp; 25.2 robot-hours &nbsp; · &nbsp; 75 communication replays</p>
 <p>Choose a scenario, then select a recording ID to find its folders. Paths start at the root of the authorised data store. The final two digits of each ID preserve its original recording number.</p><nav>{nav}</nav>
 <div class="scroll">{diagram}</div><h3>Check one result offline</h3>
-<p>In the <a href="https://github.com/Gani332/MTG-SLAM">MTG-SLAM repository</a>, run the command below with Python 3.11. The included eight-robot example gives 6.03 cm for ADMM in S1-08-01.</p><code>python3 mtg.py demo</code>
+<p>In the <a href="https://github.com/Gani332/MTG">MTG repository</a>, run the command below with Python 3.11. The included eight-robot example gives 6.09 cm for ADMM in S1-08-01.</p><code>python3 mtg.py demo</code>
 <p>Absolute trajectory error (ATE) measures the root mean square distance between estimated and reference positions. Team ATE preserves relative placement by using one alignment. Individual scores fit each robot separately.</p>
-<details><summary>Where do I find the data?</summary><p>Start with cleaned_data for sensor inputs and reference poses, calibration for mounting geometry and camera parameters, or results for estimates. RGB-D images are in each robot’s rgbd.tar. Copy and verify one archive in a separate workspace before unpacking. The original ROS 2 bags are held separately. For S6, open the source run under results/S6, then batch or online and the method plus profile, for example gbp_C2.</p>
+<details><summary>Where do I find the data?</summary><p>Start with raw_data for ROS 2 bags, calibration for camera parameters and mounting geometry, or results for estimates and evaluation references. For one example per physical scenario, cleaned_data also provides a preparation manifest and sensor inputs including an rgbd.tar per robot. Copy and verify one archive in a separate workspace before unpacking. For S6, open the source run under results/S6, then batch or online and the method plus profile, for example gbp_C2.</p>
 <p>The store includes three earlier S4 recordings outside the paper. Use the exact paths below. S6 has replay outputs only. The repository guide in docs/data.md describes fields, units and checks.</p></details></header>"""]
     for key,(name,fig,question) in SCENARIOS.items():
         parts.append(f'<section id="{key}"><small>RESULTS · FIG. {fig}</small><h2>{key} · {name}</h2><p>{question}</p>')

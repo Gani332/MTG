@@ -28,12 +28,18 @@ class Reviewer(unittest.TestCase):
     def test_guide(self):
         page = reviewer.render()
         self.assertEqual(page, (ROOT/'docs/reviewer.html').read_text())
+        self.assertEqual(page.count('<code>raw_data/'), 25)
+        self.assertEqual(page.count('<code>cleaned_data/'), 6)
+        for row in reviewer.rows('recordings'):
+            path = row['recording']
+            self.assertIn(f'<code>results/{path}/</code>', page)
+            self.assertEqual(f'<code>cleaned_data/{path}/</code>' in page, row['prepared_inputs']=='yes')
         links = AnchorCheck()
         links.feed(page)
         self.assertEqual(len(set(links.identifiers)),len(links.identifiers))
         self.assertFalse(links.targets-set(links.identifiers))
         self.assertEqual(page.count('<article id='),25)
-        for item in ('6.03', '93.63', '8.46 (8/10)', '(9/10)', 'NC', '<b>D</b>', '†'):
+        for item in ('6.09', '93.62', '8.47 (8/10)', '(9/10)', 'NC', '<b>D</b>', '†'):
             self.assertIn(item, page)
 
     def test_s6_join(self):

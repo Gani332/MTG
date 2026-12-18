@@ -1,35 +1,32 @@
-# MTG-SLAM Results | 16 December 2026 scoring revision
+# MTG results · 18 December 2026
 
-The benchmark tables in this directory use the 13 December final-v1 archive with SHA-256
-31e8b84721fd0be950728baf598180404103adcf1aa646eef2236acb5bc62824.
-The optical reference uses a fitted floor plane. The Motive camera calibration and the offset checks below do not constitute an independent survey of the laboratory floor.
+Start with [the 25 recordings](benchmark_results.csv). Use the recording ID to follow a result across the companion. The first two digits after the scenario denote the team size. The last two retain the acquisition number.
 
-## Evaluation revision of 16 December
+| Question | Files | How to read them |
+|---|---|---|
+| How accurately were routes and maps estimated? | [Paper results](paper_results.csv), [map metrics](map_metrics.csv), [repeatability](map_repeatability.csv) | Individual trajectory errors in Table 3a are medians across robots. Table 3b aligns the whole team. Tables 4 and 5 give F1 in percent at 10 cm. The detailed map file uses fractions. |
+| Which estimates contributed? | [All 2,875 outcomes](all_outcomes.csv), [individual scores](individual_summary.csv), [matched ORB estimates](matched_orb.csv), [shared alignments](shared_alignment.csv) | ATE uses metres in the full export and centimetres in the summaries. Compare ORB configurations at common supported 10 Hz samples within each robot. Refit each trajectory separately, then take medians across robots and recordings. |
+| Did the reference change the result? | [Sensitivity](reference_comparison.csv), [offset provenance](../calibration/README.md) | Compare the prior evaluation in commit 156ed9f with the 18 December registry on the same estimates. The 106 solutions include 19 extra MESA Gauss–Newton results used only for sensitivity. |
+| What changes with team size? | [Selected streams](s4/README.md), [360-second scores](s4_360s.csv), [physical teams](s4/physical.csv) | The first six minutes support matched physical comparisons. Use the full ten-robot recordings for Table 3. |
+| What changes with communication? | [Replay guide](s6/README.md), [75 results](s6/replays.csv), [Figure 9](s6/figure9.csv) | S6 replays S4. Inspect group size and solver status alongside the score. |
 
-The Table 4 scores include the AGV100 correction in the 16 December all_results.csv export (SHA-256 16ea7917f906e0f0e1e72576a81348deadaa01584b36f54158fa22f1595c0f0a). In S1-08-02 and S1-08-03 and all six S3 and three S5 recordings, ID 16 uses a camera offset of 45.6 mm forward and 6.3 mm left for evaluation only. AGV103 retains 44 mm forward and 8 mm right. The input geometry, solver configurations, masks and recording selection are unchanged. All 205 amended rows are represented in all_outcomes.csv. Status and assessment labels retain the manuscript archive definitions. The companion tables, matched-pose comparisons and plots use the corrected evaluation offset. The historical sensitivity experiment compares the original offsets with the two plate fits, independently of the choice for the main results.
+A dagger marks a returned estimate at the iteration limit. D indicates divergence and NC denotes a disconnected team. The solver logs can establish divergence even when a process returned successfully. The raw export status and the assessment are separate fields. Individual map scores report how many trajectories contributed.
 
-## Calibration and provenance
+## Reproduction
 
-The methods revision uses the 14 December results archive for the sensitivity analysis and communication replay summary (SHA-256 dc7095561f29bf9483d7999663b02c246ead392de8b7ecd06c1d4c90a5a2fb4b). The code is in https://github.com/Gani332/MTG-SLAM at 0e057b7. See calibration/README.md for the procedure.
+From the repository root, run the following commands. The second requires NumPy.
 
-optitrack_profiles.csv identifies the two source profiles by SHA-256 and distinguishes the 14 recordings with matching camera layouts from the 11 assigned by chronology. The triangulation residual is a property of the camera calibration. The 10 December Motive revisions used ID 16 for AGV100 and ID 39 for AGV103 with heading corrections of −92.9° and +0.873°, respectively. Numeric IDs may be reused across sessions.
+    python3 mtg.py demo
+    python3 scripts/check_release.py
 
-turn_checks.csv gives the median apparent pivot from turns of at least 45° in S5. Wheel slip and translation can bias this diagnostic. In mount_sensitivity.csv, alternative camera offsets are (45.6, 6.3) mm for AGV100 and (49.2, −4.5) mm for AGV103 in forward and left coordinates. The registered offsets were (69, −1) and (44, −8) mm. Headings and optimiser inputs are held fixed. The last column reports the signed change in millimetres. The text summarises its magnitude. These estimates measure sensitivity to two alternative translations and cannot establish a universal error bound.
+The demo fits a single rigid transformation to the eight robots in S1-08-01. The checks independently refit the original six trajectories at identical supported keyframes in 18 S4 selections. They also verify the score tables, map metrics, sensitivity comparisons and replay statuses. They do not rerun perception from the raw recordings.
 
-## Recordings and comparisons
+[Earlier working files](historical-16-dec/README.md) are retained separately. Their scores predate the reference revision. Use the dated tables above for the current manuscript. The current companion does not reproduce every exploratory trace in the figures.
 
-Join tables on recording_id. recording_ids.csv lists bag folders, recording order, roster, duration and recording quality from the acquisition inventory. There are 25 recordings, 194 robot trajectories and 25.2 scheduled robot-hours. We retain all 25 entries of the previously defined manuscript set. For S4 at two, four and six robots the revised 11 December series replaces the earlier series as a block. Original sequence numbers remain unchanged. S4 uses complete recordings in Table 4. The three rows of s4_360s.csv are additional six-minute cuts of the same ten-robot recordings. s6_results.csv lists all 75 communication experiments and their statuses. communication_caps.csv gives the budget in bytes per directed link per 100 ms round.
+## Source exports
 
-benchmark_results.csv gives each Table 4 entry in centimetres. The table_position column identifies the order within cells. For each recording the four individual methods summarise all robots with the median planar root mean square position error. We use each recording once in across-recording medians. individual_summary.csv also gives wheel baselines and coverage. Every individual score here comes from a robot-specific rigid fit without rescaling. In S4-02-02, the 247.10 cm ORB-SLAM3 inertial median reflects 1.09 cm for AGV101 and 493.11 cm for AGV105. Their coverages were 97.55% and 60.27%, respectively.
-
-matched_orb.csv contains an additional analysis of colour and depth tracking with and without external inertial measurements. We used the camera frame and the exported plane basis and lever arm for each track. We matched the nearest estimate and reference to a common 10 Hz grid within the supported interval and 250 ms of the grid time, excluding flagged gaps. We refitted each configuration on the intersection of the two masks for that robot. Paired scores use these times. Table 4a retains each configuration's original benchmark score. The grid check uses the alignment diagnostics, which can differ slightly in sample count from the archive's headline scorer.
-
-## Team scores
-
-graph_check.csv verifies the initial states, times and input factors in the distributed graphs, omitting final poses and solver weights. Each GTSAM input hash matched the ADMM graph. shared_alignment.csv gives the comparison between fitting all positions together and fitting each robot separately on the same matched positions. The latter pools squared residuals over robots before taking the square root. All 87 full-team scores agree with Table 4b to two decimal places. We do not assume that solver convergence guarantees correct placement. The measurements left the two-robot S4 recording disconnected and the four-robot recording in two pairs.
-
-all_outcomes.csv retains the source rows for the manuscript recordings, including failed runs, partial results, disconnected groups and scores in metres. A method with no exported row for a robot has no reported score for it. An export_status of ok means a value was written. Use assessment and benchmark_results.csv to interpret convergence and divergence before quoting any score. The five standard MESA cases in solver_flags.csv have explicit divergence messages in their run logs. Their raw estimates are excluded from performance summaries. The mesa_gn variant is separate. Additional methods such as OpenVINS and Swarm-SLAM have incomplete results or very large errors and require separate validation before interpretation.
-
-## Scenario analyses
-
-The s1, s2, s3, s4, s5, s6 and s7 folders contain the data behind Figures 11–19. S3, S4, S5 and S6 use the 14 December archive. Each subfolder includes a guide. In S4 each selection is initialised from its own retained measurements. In S1, S2, S3 and S7 the graph replays keep the starting poses, weak priors, gauge, odometry, fixed landmarks and laser measurements from each recording. We vary only observations of tags on robots within the motion window. The GTSAM Levenberg–Marquardt fits use the original factor weights and robust losses. We check the custom tag Jacobians numerically, require a non-increasing objective and check that the optimiser returns before the iteration limit. Solutions for each recording use one rigid team alignment per fit at the same camera keyframes with valid reference support. We exclude flagged outages and interpolate reference poses only across intervals up to 250 ms. Table 4 instead reports the exported scores on a regular grid. A controlled replay tests sensitivity to specific measurements in an existing graph. It does not reconstruct when a system would have detected or communicated a match online.
+The source hashes refer to the files in the UCL store before filtering to the paper roster. The reference changes affect evaluation only. The physical sensor offsets used to construct the graphs are unchanged.
+    bae7b669f21fa8e6e4c291e61ac25948b3d1f7105c2b2081e556bdc7389b248e  results/all_results.csv
+    1af300d1755371588baa770a8aac6bb1c3466ca9c734061ab4fa96f124380f16  results/maps_results.csv
+    d657d3a534fe4b0b71bc6b43bfd9c2596d61fc69cb468888d1762dbd89063d5c  results/S6/s6_results.csv
+    e4bb505fccc2dc0410afd5b816a72724b3a6f1def03116b28cabd3a1eb907945  calibration/robots.json

@@ -1,0 +1,5 @@
+recording,mode,method,profile,bytes_per_directed_link_per_100ms,added_delay_ms,loss_percent,time_to_nine_s,time_to_ten_s,shared_ATE_cm
+S4-10-01,incremental,GBP,C1,1604,0,0,209,461,16.37
+S4-10-01,incremental,GBP,C3,1604,100,0,209,461,16.48
+S4-10-01,incremental,GBP,C4,1604,0,5,210,461,16.85
+S4-10-01,incremental,GBP,C2,1604,100,5,425,461,93.62
