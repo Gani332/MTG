@@ -1,4 +1,4 @@
-# Mind the Gap · MTG-SLAM
+# Mind the Gap · MTG Dataset
 
 **How accurately can a team of robots place its routes in one shared map?** This repository accompanies *Mind the Gap (MTG): A Multi-Robot Trajectory Graph Dataset for Indoor Collaborative SLAM*. The paper studies 25 indoor recordings, 194 robot trajectories and 25.2 robot-hours. Teams range from two to ten robots.
 

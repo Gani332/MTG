@@ -1,4 +1,4 @@
-"""Check a prepared MTG-SLAM store without changing any of its files."""
+"""Check a prepared MTG Dataset store without changing any of its files."""
 import argparse
 import csv
 import hashlib

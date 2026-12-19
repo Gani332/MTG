@@ -1,4 +1,4 @@
-"""Run one MTG-SLAM graph, preserving variable IDs and timestamps. Score separately."""
+"""Run one MTG Dataset graph, preserving variable IDs and timestamps. Score separately."""
 import hashlib, importlib.metadata, json, sys
 from pathlib import Path
 import numpy as np

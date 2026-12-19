@@ -9,7 +9,7 @@ svg{width:100%;height:auto;min-width:650px}.scroll{overflow-x:auto}.note,small{f
 table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}th,td{padding:9px;text-align:right;border-bottom:1px solid #d7e4e9;white-space:nowrap}th:first-child{text-align:left}thead{background:#edf4f6;font-size:14px}
 article{border-left:3px solid #228789;padding:5px 14px;margin:16px 0;overflow-wrap:anywhere}article:target{background:#e9f6f3}article p{font-size:14px}code{display:block;overflow-wrap:anywhere;padding:3px 0}details{margin-top:8px}
 @media print{section{break-before:page}article,table{break-inside:avoid}body{font-size:11px}.scroll{overflow:visible}}
-</style><main id="top"><header><small>MTG-SLAM &nbsp; / &nbsp; REVIEW GUIDE</small><h1>Mind the Gap</h1>
+</style><main id="top"><header><small>MTG Dataset &nbsp; / &nbsp; REVIEW GUIDE</small><h1>Mind the Gap</h1>
 <p>25 recordings &nbsp; · &nbsp; 194 robot trajectories &nbsp; · &nbsp; 25.2 robot-hours &nbsp; · &nbsp; 75 communication replays</p>
 <p>Choose a scenario, then select a recording ID to find its folders. Paths start at the root of the authorised data store. The final two digits of each ID preserve its original recording number.</p><nav><a href="#S1">S1 · Encounters</a><a href="#S2">S2 · Shared views</a><a href="#S3">S3 · Rendezvous</a><a href="#S4">S4 · Fleet size</a><a href="#S5">S5 · Dynamic obstruction</a><a href="#S6">S6 · Communication</a><a href="#S7">S7 · Coverage</a></nav>
 <div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="291" viewBox="0 0 1000 291" role="img" aria-labelledby="name desc">
@@ -32,7 +32,7 @@ article{border-left:3px solid #228789;padding:5px 14px;margin:16px 0;overflow-wr
 <text x="33" y="265" class="k">S6 REPLAY</text><text x="149" y="265">Use the three ten-robot S4 recordings and vary message delivery during estimation.</text>
 </svg>
 </div><h3>Check one result offline</h3>
-<p>In the <a href="https://github.com/Gani332/MTG-SLAM">MTG-SLAM repository</a>, run the command below with Python 3.11. The included eight-robot example gives 6.09 cm for ADMM in S1-08-01.</p><code>python3 mtg.py demo</code>
+<p>In the <a href="https://github.com/Gani332/MTG-SLAM">MTG Dataset repository</a>, run the command below with Python 3.11. The included eight-robot example gives 6.09 cm for ADMM in S1-08-01.</p><code>python3 mtg.py demo</code>
 <p>Absolute trajectory error (ATE) measures the root mean square distance between estimated and reference positions. Team ATE preserves relative placement by using one alignment. Individual scores fit each robot separately.</p>
 <details><summary>Where do I find the data?</summary><p>Start with raw_data for the original ROS 2 recordings, cleaned_data for prepared sensor inputs and reference poses (one recording per scenario), calibration for mounting geometry and camera parameters, or results for estimates. RGB-D images are in each robot’s rgbd.tar. Copy and verify one archive in a separate workspace before unpacking. For S6, open the source run under results/S6, then batch or online and the method plus profile, for example gbp_C2.</p>
 <p>Use the exact paths below. S6 has replay outputs only. The repository guide in docs/data.md describes fields, units and checks.</p></details></header>

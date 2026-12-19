@@ -1,4 +1,4 @@
-# MTG-SLAM Results
+# MTG Dataset results
 
 The tables in this directory come from the final results on the data store (results/trajectory_results.csv, SHA-256
 bae7b669f21fa8e6e4c291e61ac25948b3d1f7105c2b2081e556bdc7389b248e, and results/S6/s6_results.csv, SHA-256

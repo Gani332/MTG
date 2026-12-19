@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MTG-SLAM | Browse recordings, score trajectories and replay frozen graphs."""
+"""MTG Dataset | Browse recordings, score trajectories and replay frozen graphs."""
 import argparse
 import csv
 import gzip
