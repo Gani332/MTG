@@ -145,9 +145,10 @@ def run(rgbd, frames, imu, T_ic, shift, noise, work, cfg, orb_dir):
     if not exe.is_file():
         raise SystemExit(f"ORB-SLAM3 RGB-D-inertial runner not built at {exe} (pipeline/runtime/orbslam3_build.sh)")
     cmd = ["singularity", "exec", "--cleanenv"]
-    for b in cfg.get("binds", ["/scratch0"]):
+    from pipeline.adapters.openvins import BINDS, SIF
+    for b in cfg.get("binds", BINDS):
         cmd += ["--bind", b]
-    cmd += [str(cfg.get("sif") or Path.home() / "orkar/sif/swarmslam.sif"), "bash", "-c",
+    cmd += [str(cfg.get("sif") or SIF), "bash", "-c",
             f"cd {run_dir} && OMP_NUM_THREADS=2 LD_LIBRARY_PATH={orb}/lib:{orb}/Thirdparty/DBoW2/lib:"
             f"{orb}/Thirdparty/g2o/lib:{orb.parent}/install/lib:$LD_LIBRARY_PATH {exe} {orb}/Vocabulary/ORBvoc.txt "
             f"{work / 'settings.yaml'} {rgbd} {work / 'assoc.txt'} {imu}"]

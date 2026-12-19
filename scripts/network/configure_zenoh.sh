@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the official Eclipse Zenoh ROS 2 DDS bridge for ORKAR ground truth.
+# Install the official Eclipse Zenoh ROS 2 DDS bridge for MTG ground truth.
 
 set -euo pipefail
 

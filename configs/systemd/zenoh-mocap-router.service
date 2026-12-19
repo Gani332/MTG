@@ -1,5 +1,5 @@
 [Unit]
-Description=ORKAR Zenoh MoCap router (exports /optitrack/rigid_bodies/orkar_agv* to the robots)
+Description=MTG Zenoh MoCap router (exports /optitrack/rigid_bodies/orkar_agv* to the robots)
 # The router builds one publisher route per discovered DDS writer and keeps
 # forwarding through a removed route, so it must start after the NatNet pose
 # source and restart whenever that source restarts (BindsTo + PartOf).

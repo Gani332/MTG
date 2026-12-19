@@ -15,6 +15,8 @@ SCENARIOS = {
 }
 COLS = ('orbslam3', 'orbslam3_vi', 'rtabmap_vo', 'slam_toolbox')
 SOLVERS = ('gtsam','gbp','admm','mesa')
+# Recordings whose prepared sensor inputs are on the store; the others can be prepared from raw_data.
+CLEANED = {'S1-08-03', 'S2-08-03', 'S3B-08-02', 'S4-10-03', 'S5-08-02', 'S7-08-01'}
 
 
 def rows(name):
@@ -53,11 +55,14 @@ def physical(records):
     for raw in records:
         r = {k:escape(v) for k,v in raw.items()}
         path = r['recording']
+        has = raw['recording_id'] in CLEANED
+        cleaned = f"<code>cleaned_data/{path}/</code>" if has else ''
+        note = 'In cleaned_data, prep_manifest.json records hashes and calibration and inputs/ holds one directory per robot. ' if has else ''
         out.append(f"""<article id="{r['recording_id']}"><strong>{r['recording_id']}</strong> · {r['robots']} robots · {r['duration_s']} s
-        <p>{r['roster']}</p><code>cleaned_data/{path}/</code><code>results/{path}/</code>
-        <details><summary>Original bag and verification</summary><p>Archive folder &nbsp; {r['bag_folder']}</p>
+        <p>{r['roster']}</p><code>raw_data/{path}/</code>{cleaned}<code>results/{path}/</code>
+        <details><summary>Original recording and verification</summary><p>Session ID &nbsp; {r['bag_folder']}</p>
         <code>python3 mtg.py show {r['recording_id']}</code>
-        <p>Check prep_manifest.json for hashes and calibration. The folder inputs/ holds one directory per robot. See truth/ for the reference and fleet/ in results for team estimates.</p></details></article>""")
+        <p>raw_data holds one folder per robot with its ROS 2 bag and SHA256SUMS. {note}See truth/ in results for the reference used for scoring and fleet/ for team estimates.</p></details></article>""")
     return ''.join(out)
 
 
@@ -107,10 +112,10 @@ article{{border-left:3px solid #228789;padding:5px 14px;margin:16px 0;overflow-w
 <p>25 recordings &nbsp; · &nbsp; 194 robot trajectories &nbsp; · &nbsp; 25.2 robot-hours &nbsp; · &nbsp; 75 communication replays</p>
 <p>Choose a scenario, then select a recording ID to find its folders. Paths start at the root of the authorised data store. The final two digits of each ID preserve its original recording number.</p><nav>{nav}</nav>
 <div class="scroll">{diagram}</div><h3>Check one result offline</h3>
-<p>In the <a href="https://github.com/Gani332/MTG-SLAM">MTG-SLAM repository</a>, run the command below with Python 3.11. The included eight-robot example gives 6.03 cm for ADMM in S1-08-01.</p><code>python3 mtg.py demo</code>
+<p>In the <a href="https://github.com/Gani332/MTG-SLAM">MTG-SLAM repository</a>, run the command below with Python 3.11. The included eight-robot example gives 6.09 cm for ADMM in S1-08-01.</p><code>python3 mtg.py demo</code>
 <p>Absolute trajectory error (ATE) measures the root mean square distance between estimated and reference positions. Team ATE preserves relative placement by using one alignment. Individual scores fit each robot separately.</p>
-<details><summary>Where do I find the data?</summary><p>Start with cleaned_data for sensor inputs and reference poses, calibration for mounting geometry and camera parameters, or results for estimates. RGB-D images are in each robot’s rgbd.tar. Copy and verify one archive in a separate workspace before unpacking. The original ROS 2 bags are held separately. For S6, open the source run under results/S6, then batch or online and the method plus profile, for example gbp_C2.</p>
-<p>The store includes three earlier S4 recordings outside the paper. Use the exact paths below. S6 has replay outputs only. The repository guide in docs/data.md describes fields, units and checks.</p></details></header>"""]
+<details><summary>Where do I find the data?</summary><p>Start with raw_data for the original ROS 2 recordings, cleaned_data for prepared sensor inputs and reference poses (one recording per scenario), calibration for mounting geometry and camera parameters, or results for estimates. RGB-D images are in each robot’s rgbd.tar. Copy and verify one archive in a separate workspace before unpacking. For S6, open the source run under results/S6, then batch or online and the method plus profile, for example gbp_C2.</p>
+<p>Use the exact paths below. S6 has replay outputs only. The repository guide in docs/data.md describes fields, units and checks.</p></details></header>"""]
     for key,(name,fig,question) in SCENARIOS.items():
         parts.append(f'<section id="{key}"><small>RESULTS · FIG. {fig}</small><h2>{key} · {name}</h2><p>{question}</p>')
         if key=='S6':

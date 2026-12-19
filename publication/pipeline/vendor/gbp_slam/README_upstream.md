@@ -1,8 +1,8 @@
-# ORKAR SLAM Pipeline
+# GBP SLAM pipeline
 
 An offline multi-robot SLAM pipeline built around a distributed Gaussian Belief Propagation (GBP) back-end. Each robot independently builds a local pose graph from RGB-D visual odometry, wheel odometry, and intra-robot loop closures. The per-robot graphs are then fused into a joint factor graph using inter-robot AprilTag and visual loop-closure constraints, which GBP optimises by passing belief messages across robots iteratively until the graph converges to a globally consistent set of trajectories. Ground-truth evaluation uses PhaseSpace motion-capture trajectories.
 
-The pipeline is designed to work with any number of robots and any trajectory pattern. The concentric circle sequences (S1) and lawnmower sequences (S2–S4) from the ORKAR benchmark are used as reference examples throughout this README, but the pipeline is not specific to them.
+The pipeline is designed to work with any number of robots and any trajectory pattern. The concentric circle sequences (S1) and lawnmower sequences (S2–S4) from the MTG benchmark are used as reference examples throughout this README, but the pipeline is not specific to them.
 
 ## Directory Structure
 

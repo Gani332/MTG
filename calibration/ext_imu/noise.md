@@ -1,8 +1,7 @@
 # External IMU noise characterisation (ISM330DHCX)
 
-Status (2026-11-27): ten of the twelve in-scope robots have completed eight-hour Allan captures and analysis:
-agv100, agv101, agv102, agv104, agv106, agv107, agv108, agv111, agv112 and agv114. agv109 and agv110 do not
-have Allan captures yet. agv103, agv105 and agv113 are outside this 12-robot roster.
+Every robot in the dataset has a static Allan capture of seven to eight hours (`calibration/ext_imu/results.md`):
+six in the fleet capture of 26 Nov, agv103, agv109 and agv110 on 27 Nov, and agv105 on 9 Dec.
 
 The external IMU is the Adafruit ISM330DHCX on `/imu`, published by `ext_imu_node` from the kernel
 `st_lsm6dsx` driver over software SPI. Its 208 Hz ODR setting runs at 217.6 Hz in host time.
@@ -121,14 +120,14 @@ open item.
 
 ## Fleet captures (8.01 h static, 2026-11-26)
 
-The ten completed captures listed in `calibration/ext_imu/results.md` were all stationary with the lidar spinning.
-They contain 6.28–6.40 million samples each at 217.6–222.0 Hz. Every bag passed the continuity checks: no gaps
+The six fleet captures of 26 Nov in `calibration/ext_imu/results.md` (agv100, agv101, agv106, agv111, agv112 and
+agv114) were all stationary with the lidar spinning, at 217.6–222.0 Hz. Every bag passed the continuity checks: no gaps
 over five sample periods, backwards timestamps or zero-acceleration samples. The detected narrow vibration
 fundamental was 17.39–18.24 Hz across the fleet.
 
 The sensor-only PSD floors are consistent across robots: gyro 6.56e-5–1.08e-4 rad/s/√Hz and accel
-4.21e-4–5.76e-4 m/s²/√Hz across all axes. In-operation scatter varies much more; agv107 is the largest observed
-outlier (gyro 4.17e-3 and accel 7.26e-2 in the worst axes), with agv100 also elevated (2.89e-3 and 5.28e-2).
+4.21e-4–5.33e-4 m/s²/√Hz across all axes. In-operation scatter varies much more; agv100 is the largest
+(gyro 2.89e-3 and accel 5.28e-2 in the worst axes).
 Notching the narrow lidar lines brings gyro scatter close to the sensor floor, but does not remove broad
 acceleration vibration. Treat the in-operation figures as run-specific, and use the per-run B and K values with
 the duration caveat above; several K values remain upper bounds.

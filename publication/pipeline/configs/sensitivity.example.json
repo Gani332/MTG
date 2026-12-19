@@ -1,6 +1,6 @@
 {
  "run_out": "/path/to/results/<run>",
- "package": "/path/to/ORKAR-<scenario>-<run>",
+ "package": "/path/to/<scenario>-<run>",
  "robots": ["agv111"],
  "method": "orbslam3_vi",
  "grid": {

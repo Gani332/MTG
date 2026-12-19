@@ -1,4 +1,4 @@
 recording,tag,category,recording_id,roster,orbslam3_median_cm,orbslam3_vi_median_cm,rtabmap_vo_median_cm,slam_toolbox_median_cm,gtsam_team_cm,gtsam_status,gtsam_reported_groups,gbp_team_cm,gbp_status,gbp_reported_groups,admm_team_cm,admm_status,admm_reported_groups,mesa_team_cm,mesa_status,mesa_reported_groups
-S4/N10_360s/2026-12-08_10robots_run1,cfd931fdd681,360s cut,,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,,,,,7.63,converged,10,7.86,unconverged,10,8.43,converged,10,7.64,converged,10
-S4/N10_360s/2026-12-08_10robots_run2,a67c9781ca79,360s cut,,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,,,,,7.5,converged,10,6.82,unconverged,10,7.43,converged,10,7.5,converged,10
-S4/N10_360s/2026-12-08_10robots_run3,efed9bec2b0b,360s cut,,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,,,,,7.98,converged,10,7.12,unconverged,10,7.25,converged,10,7.98,converged,10
+S4/N10_360s/2026-12-08_10robots_run1,cfd931fdd681,360s cut,,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,,,,,7.57,converged,10,7.80,unconverged,10,8.38,converged,10,7.58,converged,10
+S4/N10_360s/2026-12-08_10robots_run2,a67c9781ca79,360s cut,,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,,,,,7.47,converged,10,6.78,unconverged,10,7.39,converged,10,7.47,converged,10
+S4/N10_360s/2026-12-08_10robots_run3,efed9bec2b0b,360s cut,,agv100 agv101 agv103 agv105 agv106 agv109 agv110 agv111 agv112 agv114,,,,,7.90,converged,10,7.03,unconverged,10,7.16,converged,10,7.90,converged,10

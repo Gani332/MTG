@@ -1,5 +1,5 @@
 [Unit]
-Description=ORKAR Zenoh ROS 2 ground-truth bridge
+Description=MTG Zenoh ROS 2 ground-truth bridge
 After=network-online.target
 Wants=network-online.target
 

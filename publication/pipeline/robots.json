@@ -240,7 +240,7 @@
               -0.0081
             ]
           },
-          "reference_lever_arm_source": "Camera position relative to this layout's pivot, used only when scoring against the MoCap reference; the graph geometry (lever_arm_from_pivot_m) is unchanged and base and imu keep their camera-relative offsets. Plate fit of this layout's Motive definition (fit 0.52 mm); the match to the recordings was confirmed by travel direction, and the estimate from sightings between robots agrees within 3.5 mm."
+          "reference_lever_arm_source": "Camera position relative to this layout's pivot, used only when scoring against the MoCap reference; the graph geometry (lever_arm_from_pivot_m) is unchanged and base and imu keep their camera-relative offsets. Plate fit of this layout's 25 Nov 2026 Motive definition (calibration/mocap/modeldef_20261125.bin, with the registry heading; fit 0.52 mm); the match to the recordings was confirmed by travel direction, and the estimate from sightings between robots agrees within 3.5 mm."
         },
         {
           "valid_utc": [
@@ -544,7 +544,7 @@
               -0.0117
             ]
           },
-          "reference_lever_arm_source": "Camera position relative to this layout's pivot, used only when scoring against the MoCap reference; the graph geometry (lever_arm_from_pivot_m) is unchanged and base and imu keep their camera-relative offsets. Lateral from the plate fit. Forward estimated from sightings between robots (each robot carries an AprilTag box at a fixed position relative to its camera; one robot seeing another's box, with both robots' MoCap poses, constrains the offsets), median over six recordings: on this robot the camera and the tag box, solved separately, both sit 6-10 mm further forward than the plate fit and CAD predict."
+          "reference_lever_arm_source": "Camera position relative to this layout's pivot, used only when scoring against the MoCap reference; the graph geometry (lever_arm_from_pivot_m) is unchanged and base and imu keep their camera-relative offsets. Lateral from the plate fit of the 25 Nov 2026 Motive definition (calibration/mocap/modeldef_20261125.bin, with the registry heading). Forward estimated from sightings between robots (each robot carries an AprilTag box at a fixed position relative to its camera; one robot seeing another's box, with both robots' MoCap poses, constrains the offsets), median over six recordings: on this robot the camera and the tag box, solved separately, both sit 6-10 mm further forward than the plate fit and CAD predict."
         }
       ]
     },

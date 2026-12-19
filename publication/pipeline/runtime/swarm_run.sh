@@ -11,7 +11,7 @@ set -uo pipefail
 COND=${1:?on|off}; DATA=$(cd "${2:?data_dir}" && pwd); OUT=${3:?out_dir}; N=${4:?n_agents}; MAXF=${5:-}
 [ "$COND" = on ] || [ "$COND" = off ] || { echo "condition must be on or off" >&2; exit 2; }
 [ "$N" -ge 1 ] 2>/dev/null || { echo "n_agents must be >= 1" >&2; exit 2; }
-SIF=${SIF:-$HOME/orkar/sif/swarmslam.sif}
+SIF=${SIF:-${MTG_SIF:-${SCR:-$HOME/mtg-slam-work}/sif/swarmslam.sif}}
 [ -e "$OUT" ] && { echo "$OUT exists; use a fresh output directory" >&2; exit 2; }
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 HERE=$(cd "$(dirname "$0")" && pwd)

@@ -1,10 +1,10 @@
 """RTAB-Map 0.23.14 RGB-D visual odometry (rtabmap_replay in swarmslam.sif), the S1-proven front end.
 
-RUNTIME "vanilla". Chain (unchanged from runtime/slamcmp/real_job.sh): shared RGB-D export -> private copy ->
+RUNTIME "container". Chain (unchanged from runtime/slamcmp/real_job.sh): shared RGB-D export -> private copy ->
 rgbd_pairs.py manifest -> mount_flip.py (cameras are upside down; flips the copy in place, never the shared export,
 which OpenVINS needs in the calibrated orientation) -> rtabmap_replay -> rgbd_pairs.py restamp (exact ns ids).
-cfg: rtab (binary, default $SCR/rtabmap_replay_build/rtabmap_replay), sif (default ~/orkar/sif/swarmslam.sif),
-binds (host paths mounted into Singularity; default ["/scratch0"]).
+cfg: rtab (binary, default $SCR/rtabmap_replay_build/rtabmap_replay), sif (default $MTG_SIF),
+binds (host paths mounted into Singularity; default $MTG_BINDS).
 Output: camera pose in RTAB-Map's odometry frame (x forward, z up after the flip; x, y, z, yaw only).
 """
 import csv
@@ -16,11 +16,11 @@ import sys
 from pathlib import Path
 
 from pipeline import inputs as shared, tum
-from pipeline.adapters.openvins import SCR, shared_inputs
+from pipeline.adapters.openvins import BINDS, SCR, SIF, shared_inputs
 
 NAME = "rtabmap_vo"
 INPUTS = ("rgbd",)
-RUNTIME = "vanilla"
+RUNTIME = "container"
 PUB = Path(__file__).resolve().parents[2]
 SC = PUB / "physical_profile" / "slam_comparison"
 
@@ -36,8 +36,8 @@ def run(robot_dir: Path, robot: str, out: Path, cfg: dict):
         subprocess.run([sys.executable, str(SC / "rgbd_pairs.py"), "manifest", str(work)], check=True)
         subprocess.run([sys.executable, str(SC / "mount_flip.py"), str(work)], check=True)
     rtab = Path(cfg.get("rtab") or SCR / "rtabmap_replay_build" / "rtabmap_replay")
-    sif = Path(cfg.get("sif") or Path.home() / "orkar/sif/swarmslam.sif")
-    binds = cfg.get("binds", ["/scratch0"])
+    sif = Path(cfg.get("sif") or SIF)
+    binds = cfg.get("binds", BINDS)
     if not isinstance(binds, list) or not all(isinstance(path, str) and Path(path).exists() for path in binds):
         raise ValueError("adapter binds must be a list of existing host paths")
     vo = out / "vo"

@@ -1,4 +1,4 @@
-"""N-agent Swarm-SLAM replay for the modular pipeline: runtime/swarmslam/replay_s2b.py (ORKAR copy, --odom-frame) with
+"""N-agent Swarm-SLAM replay for the modular pipeline: runtime/swarmslam/replay_s2b.py (our copy, --odom-frame) with
 the archived two-agent S2b restriction removed. Agents, slots and robot ids come from the manifest
 (pipeline/fleet/swarmslam.py writes it: robot_id 0..N-1 in manifest order, folder <slot>-input). Timing, decoding,
 frames, digests and the optical-frame odometry fix are unchanged.

@@ -1,5 +1,5 @@
 [Unit]
-Description=ORKAR NatNet to ROS 2 pose source
+Description=MTG NatNet to ROS 2 pose source
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=60

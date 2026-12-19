@@ -32,7 +32,7 @@ def demo():
     value = result['planar_ate_rmse_m'] * 100
     print(f"S1-08-01 | ADMM | {result['represented_robots']} robots | "
           f"{len(data):,} matched positions | shared ATE {value:.5f} cm")
-    if len(data) != 37431 or result['represented_robots'] != 8 or abs(value-6.03015) > 1e-5:
+    if len(data) != 37431 or result['represented_robots'] != 8 or abs(value-6.08662) > 1e-5:
         raise SystemExit('Score does not reproduce the packaged reference.')
     return value
 

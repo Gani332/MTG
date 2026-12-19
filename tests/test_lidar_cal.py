@@ -85,21 +85,22 @@ class LidarCalTest(unittest.TestCase):
             self.assertIsNone(LC.lidar_in_front_end_other_sessions("agv2", 1100, 1400, "other_front_end", d, cam))
 
     def test_repository_sessions(self):
-        """The committed files: each run uses its own day's session (1, 3 or 7 Dec)."""
+        """The committed files: each run uses its own day's session (7, 8, 10 or 11 Dec), leaving itself out."""
         s1r1 = (1796643293.29, 1796643774.26)            # S1 7 Dec run 1, a contributing recording
         h = LC.heading("agv106", *s1r1)
         self.assertEqual(h["left_out"], "S1/2026-12-07_8robots_run1"); self.assertAlmostEqual(math.degrees(h["phi_rad"]), 178.66, 2)
-        self.assertIsNone(LC.heading("agv108", 1796677316.64, 1796677796.63))   # S4 N=10: agv108's only 7 Dec run
-        s5 = (1796327266.02, 1796327746.01)              # S5 3 Dec: plate-convention 3 Dec session, S5 left out
-        h = LC.heading("agv108", *s5)
-        self.assertEqual(h["session"], "2026-12-03"); self.assertAlmostEqual(math.degrees(h["phi_rad"]), 177.27, 2)
-        self.assertEqual(h["left_out"], "S5/2026-12-03_8robots")
-        s4_1dec = (1796150085.74, 1796150445.74)         # S4 1 Dec 6 robots: plate-convention 1 Dec session, 6r left out
-        h = LC.heading("agv111", *s4_1dec); c = LC.camera_yaw("agv111", *s4_1dec)
-        self.assertEqual(h["session"], "2026-12-01"); self.assertEqual(h["left_out"], "S4/2026-12-01_6robots")
-        self.assertAlmostEqual(math.degrees(h["phi_rad"]), 177.48, 2); self.assertAlmostEqual(math.degrees(c["phi_rad"]), 0.43, 2)
-        self.assertIsNone(LC.heading("agv103", *s4_1dec))   # agv103's only 1 Dec run: per-run fallback
-
+        s7 = (1796758276.16, 1796758756.16)              # S7 8 Dec run 1: agv103 against the corrected 8 Dec reference
+        h = LC.heading("agv103", *s7)
+        self.assertEqual(h["session"], "2026-12-08"); self.assertEqual(h["left_out"], "S7/2026-12-08_8robots_run1")
+        self.assertAlmostEqual(math.degrees(h["phi_rad"]), 184.34, 2)
+        s5 = (1796907310.89, 1796907790.89)              # S5 10 Dec run 2: agv103's rebuilt layout
+        h = LC.heading("agv103", *s5); c = LC.camera_yaw("agv103", *s5)
+        self.assertEqual(h["session"], "2026-12-10"); self.assertEqual(h["left_out"], "S5/2026-12-10_8robots_run2")
+        self.assertAlmostEqual(math.degrees(h["phi_rad"]), 184.32, 2); self.assertAlmostEqual(math.degrees(c["phi_rad"]), 0.25, 2)
+        s1r3 = (1796986218.87, 1796986698.87)            # S1 11 Dec run 3
+        h = LC.heading("agv111", *s1r3)
+        self.assertEqual(h["session"], "2026-12-11"); self.assertAlmostEqual(math.degrees(h["phi_rad"]), 176.70, 2)
+        self.assertIsNone(LC.heading("agv111", 1796150085.74, 1796150445.74))   # 1 Dec: no session in the release
 
 def camera_dir(tmp, front_end="rtabmap_vo"):
     """Camera (front-end) heading files with the same sessions as cal_dir: agv1 +2.0 deg pooled, A1 left out +1.5."""

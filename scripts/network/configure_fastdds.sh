@@ -140,7 +140,7 @@ configure_server() {
     }
     install_text /etc/systemd/system/orkar-fastdds-discovery.service 0644 \
 "[Unit]
-Description=ORKAR Fast DDS Discovery Server
+Description=MTG Fast DDS Discovery Server
 After=network-online.target
 Wants=network-online.target
 
@@ -221,7 +221,7 @@ MOCAP_FRAME_TIMEOUT_SEC=5
 MOCAP_RIGID_BODIES=\"${mappings}\""
     install_text /etc/systemd/system/orkar-mocap-bridge.service 0644 \
 "[Unit]
-Description=ORKAR NatNet to ROS 2 MoCap Bridge
+Description=MTG NatNet to ROS 2 MoCap Bridge
 After=network-online.target orkar-fastdds-discovery.service
 Wants=network-online.target
 

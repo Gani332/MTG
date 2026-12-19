@@ -470,7 +470,7 @@ install_ydlidar_uart_rule() {
             exit 1
         fi
     fi
-    rule_content="# ORKAR AGV LiDAR is wired to the Raspberry Pi GPIO header primary UART.
+    rule_content="# MTG AGV LiDAR is wired to the Raspberry Pi GPIO header primary UART.
 # Resolve /dev/serial0 during setup and bind /dev/ydlidar to that kernel device.
 KERNEL==\"${target}\", SUBSYSTEM==\"tty\", SYMLINK+=\"ydlidar\", GROUP=\"dialout\", MODE=\"0660\""
 

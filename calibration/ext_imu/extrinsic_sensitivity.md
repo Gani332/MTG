@@ -105,7 +105,7 @@ acceleration 11–27 °/s² RMS) that couple to a vertical error.
 
 ## Reproduce
 
-Code (gazebo-sim worktree, branch `gazebo-sim-profile-review`, not yet committed):
+Code (in this repository):
 - `publication/pipeline/runtime/orbslam3_rgbd_inertial_offline.cc` (the offline runner);
 - `publication/pipeline/runtime/orbslam3_build.sh` (the build);
 - `publication/pipeline/experiments/extrinsic_sensitivity.py` (the sweep and scoring).

@@ -3,7 +3,7 @@
   NAME      registry name used in run configs ("fleet_algorithms")
   KIND      "fleet"
   REQUIRES  per-robot adapters whose outputs it consumes (run first, e.g. ("rtabmap_vo",))
-  RUNTIME   "local" or "vanilla"
+  RUNTIME   "local" or "container"
   run(package, robots, out_root, cfg) -> dict
             writes out_root/<NAME>_<condition>/<robot>/trajectory.{tum,json} and out_root/<NAME>_<condition>/fleet.json
             with "shared_frame_groups": lists of robots whose trajectories are in ONE map frame (scored as a team)

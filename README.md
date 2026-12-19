@@ -11,10 +11,10 @@ python3 mtg.py demo
 ```
 
 ```text
-S1-08-01 | ADMM | 8 robots | 37,431 matched positions | shared ATE 6.03015 cm
+S1-08-01 | ADMM | 8 robots | 37,431 matched positions | shared ATE 6.08662 cm
 ```
 
-This reproduces **6.03 cm in Table 4b** from the included ADMM estimates and OptiTrack positions. It works offline with standard Python. The score is the root mean square position error after fitting one rotation and translation to all eight trajectories. A separate fit per robot could hide errors in how the robots are placed relative to each other.
+This reproduces **6.09 cm in Table 4b** from the included ADMM estimates and OptiTrack positions. It works offline with standard Python. The score is the root mean square position error after fitting one rotation and translation to all eight trajectories. A separate fit per robot could hide errors in how the robots are placed relative to each other.
 
 | I want to… | Start with | Access needed |
 | --- | --- | --- |

@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline import evaluate as E, lidar as LID, tum  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-DEFAULT_CAL = REPO / "calibration/lidar/lidar_heading_mocap_20261207.json"
+DEFAULT_CAL = REPO / "calibration/lidar/lidar_heading_mocap_session_20261207.json"
 CELL_M = 0.05
 
 

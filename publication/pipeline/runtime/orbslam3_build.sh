@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Build ORB-SLAM3 (upstream 4452a3c) + Pangolin v0.6 inside swarmslam.sif (Ubuntu 22.04, OpenCV 4.5, gcc 11).
-# Usage: singularity exec -B /scratch0 ~/orkar/sif/swarmslam.sif bash orbslam3_build.sh [BUILD_DIR]
+# Usage: singularity exec -B "$SCR" "$MTG_SIF" bash orbslam3_build.sh [BUILD_DIR]   (defaults: see adapters/openvins.py)
 # Only build fixes and two example edits (viewer off; also save SaveTrajectoryEuRoC = largest map), plus the offline
 # RGB-D-inertial runner (orbslam3_rgbd_inertial_offline.cc next to this script). No change to the library.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
-B=${1:-${SCR:-/scratch0/NOT_BACKED_UP/tmp/$USER/orkar}/orbslam3}; mkdir -p "$B"; cd "$B"
+B=${1:-${SCR:-$HOME/mtg-slam-work}/orbslam3}; mkdir -p "$B"; cd "$B"
 [ -d Pangolin ] || git clone -q https://github.com/stevenlovegrove/Pangolin.git && (cd Pangolin && git checkout -q v0.6)
 # Pangolin v0.6 + gcc 11: missing <limits> include
 grep -q "<limits>" Pangolin/include/pangolin/gl/colour.h || sed -i 's/#include <stdexcept>/#include <stdexcept>\n#include <limits>/' Pangolin/include/pangolin/gl/colour.h
@@ -90,7 +90,7 @@ PY
 cp "$HERE/orbslam3_rgbd_inertial_offline.cc" Examples/RGB-D-Inertial/rgbd_inertial_offline.cc
 grep -q rgbd_inertial_offline CMakeLists.txt || cat >> CMakeLists.txt <<'X'
 
-# ORKAR: offline RGB-D-inertial runner (no RealSense SDK needed)
+# Offline RGB-D-inertial runner (no RealSense SDK needed)
 add_executable(rgbd_inertial_offline Examples/RGB-D-Inertial/rgbd_inertial_offline.cc)
 target_link_libraries(rgbd_inertial_offline ${PROJECT_NAME})
 set_target_properties(rgbd_inertial_offline PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/Examples/RGB-D-Inertial)

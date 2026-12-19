@@ -2,7 +2,7 @@
 
 [Start here](../README.md) · [Recording index](../catalogue/recordings.csv) · [Communication replays](../catalogue/replays.csv) · [Calibration](../calibration/README.md)
 
-The paper uses **25 physical recordings**. The store holds 28. The three earlier S4 recordings for two, four and six robots remain in the archive. For those team sizes use the 11 December series identified in the catalogue. S6 replays the same measurements under different network conditions and adds no physical recordings.
+The paper uses **25 physical recordings**, and the store holds all of them. Every recording has its original robot recordings (raw_data) and benchmark results (results). Six recordings, one per physical scenario, also have prepared sensor inputs (cleaned_data): S1-08-03, S2-08-03, S3B-08-02, S4-10-03, S5-08-02 and S7-08-01. The other inputs can be prepared from the raw recordings with the pipeline. S6 replays the same measurements under different network conditions and adds no physical recordings.
 
 ## 1. Choose a recording
 
@@ -30,14 +30,19 @@ In **S1-08-01**, S1 means encounters, 08 means eight robots and 01 preserves the
 
 ## 2. Open only what you need
 
-For authorised users, STORE is the mounted project root or a local copy preserving its layout. The restricted UCL path is `/cs/research/intelsys/MRSLAM`. For S1-08-01 the folder map is
+For authorised users, STORE is the mounted project root or a local copy preserving its layout. The restricted UCL path is `/cs/research/intelsys/MRSLAM`. For S1-08-03 the folder map is
 
 ```text
 STORE/
 ├── calibration/
 │   ├── robots.json                         session and robot geometry
 │   └── camera/camera_intrinsics.csv        match recording AND robot
-├── cleaned_data/S1/2026-12-07_8robots_run1/
+├── raw_data/S1/2026-12-11_8robots_run3/
+│   └── agv100/                             one folder per robot
+│       ├── sensors/                        ROS 2 bag (MCAP)
+│       ├── SHA256SUMS                      checksums for the folder
+│       └── bag_windows.json, *.log         recording session records
+├── cleaned_data/S1/2026-12-11_8robots_run3/
 │   ├── prep_manifest.json                  source hashes and configuration
 │   ├── VERIFY.txt                          preparation comparison
 │   ├── inputs/agv100/                      one folder per robot
@@ -47,7 +52,7 @@ STORE/
 │   │   └── apriltags.jsonl                 detections per frame
 │   └── truth/                              reference poses and exclusions
 └── results/
-    ├── S1/2026-12-07_8robots_run1/
+    ├── S1/2026-12-11_8robots_run3/
     │   ├── truth/                          reference used for scoring
     │   ├── per_robot/                      individual trajectories
     │   └── fleet/admm/                     graph.json and fleet.json
@@ -63,7 +68,7 @@ STORE/
 ```sh
 set -e
 STORE=/cs/research/intelsys/MRSLAM
-SRC="$STORE/cleaned_data/S1/2026-12-07_8robots_run1/inputs/agv100"
+SRC="$STORE/cleaned_data/S1/2026-12-11_8robots_run3/inputs/agv100"
 mkdir -p work
 DEST=$(mktemp -d "$PWD/work/agv100.XXXXXX")
 cp "$SRC/rgbd.tar" "$SRC/rgbd.tar.sha256" "$DEST/"
@@ -79,4 +84,4 @@ Use the camera intrinsics for the same recording and robot. Check the matched ti
 
 **Network replay.** Use [replays.csv](../catalogue/replays.csv) for Figure 18, including ATE_cm, scored_robots, status and the sizes of connected groups. An eight-robot score and a ten-robot score cover different populations. The archival [communication.csv](../catalogue/communication.csv) reports metres with less precision for batch runs. Online rows omit batch convergence. The paper companion contains the time series and milestones for Figure 18.
 
-**Integrity.** Run `python3 scripts/audit_store.py "$STORE"` on a complete mount. This reads metadata, camera entries, file presence, results and replay locations. Add `--images` to stream and hash every paper RGB-D archive. That reads hundreds of gigabytes. To verify the calibration files independently on Linux, run `(cd "$STORE/calibration" && sha256sum -c SHA256SUMS)`.
+**Integrity.** Run `python3 scripts/audit_store.py "$STORE"` on a complete mount. It checks every recording's raw folders, results and camera entries, and, for the six recordings with prepared inputs, the manifests, verification reports and input files. It also checks the S6 replay locations. Add `--images` to verify every raw recording against its SHA256SUMS and hash every RGB-D archive; that reads about 1 TB. To verify the calibration files independently on Linux, run `(cd "$STORE/calibration" && sha256sum -c SHA256SUMS)`.

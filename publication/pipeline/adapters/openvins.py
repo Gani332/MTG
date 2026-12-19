@@ -1,11 +1,11 @@
 """OpenVINS (ov_msckf v2.7, ROS 2) monocular-inertial: rectified colour + external IMU, Kalibr calibration.
 
-RUNTIME "vanilla": needs Singularity, swarmslam.sif (ROS 2 Humble) and a built OpenVINS workspace. cfg keys:
+RUNTIME "container": needs Singularity, swarmslam.sif (ROS 2 Humble) and a built OpenVINS workspace. cfg keys:
   calib_root  main-branch calibration     (required)
   registry    pipeline/robots.json                               (default)
-  sif         path to swarmslam.sif   (default ~/orkar/sif/swarmslam.sif)
+  sif         path to swarmslam.sif   (default $MTG_SIF, else $SCR/sif/swarmslam.sif)
   ov_ws       OpenVINS colcon workspace (default $SCR/openvins_ws)
-  binds       host paths mounted into Singularity (default ["/scratch0"])
+  binds       host paths mounted into Singularity (default $MTG_BINDS, else [$SCR])
   rate        bag playback rate (default 1.0)
   overrides   {estimator_config key: value} applied to the euroc_mav template
 Shared inputs are cached in <out_root>/inputs/<robot>/{rgbd,vio}. Output: IMU pose in OpenVINS's gravity-aligned
@@ -25,9 +25,13 @@ from pipeline import tum, vio_input
 
 NAME = "openvins"
 INPUTS = ("rgbd", "imu")
-RUNTIME = "vanilla"
+RUNTIME = "container"
 PUB = Path(__file__).resolve().parents[2]
-SCR = Path(os.environ.get("SCR", f"/scratch0/NOT_BACKED_UP/tmp/{os.environ.get('USER', '')}/orkar"))
+# Where the container builds and scratch outputs live, the container image, and the host paths mounted into it.
+# Override with the SCR, MTG_SIF and MTG_BINDS (colon-separated) environment variables or the per-run cfg keys.
+SCR = Path(os.environ.get("SCR", Path.home() / "mtg-slam-work"))
+SIF = Path(os.environ.get("MTG_SIF", SCR / "sif" / "swarmslam.sif"))
+BINDS = [b for b in os.environ.get("MTG_BINDS", str(SCR)).split(":") if b]
 
 DEFAULTS = {"use_stereo": "false", "max_cameras": "1", "calib_cam_extrinsics": "false",
             "calib_cam_intrinsics": "false", "calib_cam_timeoffset": "false",
@@ -72,7 +76,7 @@ def run(robot_dir: Path, robot: str, out: Path, cfg: dict):
                         "--imu", cfg.get("imu", "notched")])
     info = json.loads(manifest.read_text())
     ov_ws = Path(cfg.get("ov_ws") or SCR / "openvins_ws")
-    sif = Path(cfg.get("sif") or Path.home() / "orkar/sif/swarmslam.sif")
+    sif = Path(cfg.get("sif") or SIF)
     conf = out / "config"; conf.mkdir(exist_ok=True)
     for f in ("kalibr_imucam_chain.yaml", "kalibr_imu_chain.yaml"):
         shutil.copy(vio / f, conf / f)
@@ -80,7 +84,7 @@ def run(robot_dir: Path, robot: str, out: Path, cfg: dict):
               "filepath_std": f'"{out / "ov_estimate_std.txt"}"', **{k: str(v) for k, v in cfg.get("overrides", {}).items()}}
     patch_config(ov_ws / "src/open_vins/config/euroc_mav/estimator_config.yaml", conf / "estimator_config.yaml", values)
     (out / "ov_estimate.txt").unlink(missing_ok=True)
-    binds = cfg.get("binds", ["/scratch0"])
+    binds = cfg.get("binds", BINDS)
     if not isinstance(binds, list) or not all(isinstance(path, str) and Path(path).exists() for path in binds):
         raise ValueError("adapter binds must be a list of existing host paths")
     cmd = ["singularity", "exec", "--cleanenv"]

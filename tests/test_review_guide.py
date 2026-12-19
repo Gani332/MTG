@@ -33,7 +33,7 @@ class Reviewer(unittest.TestCase):
         self.assertEqual(len(set(links.identifiers)),len(links.identifiers))
         self.assertFalse(links.targets-set(links.identifiers))
         self.assertEqual(page.count('<article id='),25)
-        for item in ('6.03', '93.63', '8.46 (8/10)', '(9/10)', 'NC', '<b>D</b>', '†'):
+        for item in ('6.09', '93.62', '8.47 (8/10)', '(9/10)', 'NC', '<b>D</b>', '†'):
             self.assertIn(item, page)
 
     def test_s6_join(self):

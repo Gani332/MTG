@@ -49,7 +49,7 @@ class PipelineRunTests(unittest.TestCase):
             }))
             base = {"out": str(root / "out"), "robots": ["agv101"], "truth": str(truth), "algorithms": []}
             cfg = root / "cfg.json"
-            for extra in ({}, {"only_runtime": "vanilla"}):
+            for extra in ({}, {"only_runtime": "container"}, {"only_runtime": "vanilla"}):
                 cfg.write_text(json.dumps({**base, **extra}))
                 with self.assertRaises(SystemExit) as e:
                     main(cfg)

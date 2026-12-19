@@ -2,7 +2,7 @@
 
   NAME      registry name used in run configs
   INPUTS    input kinds it consumes (odom, rgbd, imu, scan, ...)
-  RUNTIME   "local" (this machine) or "vanilla" (UCL GPU host, Singularity)
+  RUNTIME   "local" (this machine) or "container" (Singularity image; see adapters/openvins.py for SCR, MTG_SIF, MTG_BINDS)
   run(robot_dir, robot, out, cfg) -> dict   writes out/trajectory.tum + out/trajectory.json (pipeline.tum)
 
 Adding an algorithm = adding one module here and listing it in a run config.

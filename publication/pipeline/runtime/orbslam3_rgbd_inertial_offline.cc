@@ -1,5 +1,5 @@
 /**
- * ORKAR: offline RGB-D-inertial runner for upstream ORB-SLAM3 (4452a3c).
+ * Offline RGB-D-inertial runner for upstream ORB-SLAM3 (4452a3c).
  * Upstream ships RGB-D-inertial only as a live RealSense example; this is Examples/RGB-D/rgbd_tum.cc with the IMU
  * feeding of Examples/Monocular-Inertial/mono_inertial_euroc.cc (all IMU samples up to each frame time are passed to
  * TrackRGBD). No change to the library. Viewer off.

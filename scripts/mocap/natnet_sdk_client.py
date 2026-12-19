@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adapter from OptiTrack PythonClient 4.4 to the ORKAR bridge API."""
+"""Adapter from OptiTrack PythonClient 4.4 to the MTG bridge API."""
 
 import os
 import queue

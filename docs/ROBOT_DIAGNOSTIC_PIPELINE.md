@@ -177,7 +177,7 @@ For a freshly flashed ROS 2 robot, run the standard provisioning path first:
 
 ```bash
 cd ~/slam_project
-SUDO_PASSWORD=ubuntu bash scripts/setup_robot_ros2.sh agv102
+SUDO_PASSWORD=<robot-password> bash scripts/setup_robot_ros2.sh agv102
 ```
 
 That script installs/pins the RealSense tools used by the gate, checks
@@ -441,7 +441,7 @@ USB gate:                       USB 3.x / 5000 Mb/s
 | `1.2 d455_physical_swap_evidence` | A D455 physical-path failure exists but camera/cable/host-port A/B evidence is not recorded | Complete the generated D455 swap checklist, then rerun with swap confirmations or notes |
 | `2.1 d455_usb_autosuspend` | Linux may autosuspend the D455 during long runs | Set D455 USB `power/control=on` and rerun doctor |
 | `1.2 d455_usb_autosuspend_delay` | D455 `autosuspend_delay_ms` is not `-1` | Run the targeted `d455-autosuspend` fix, power-cycle, and rerun doctor |
-| `2.2 realsense_tools` | RealSense tools are not installed | Run `SUDO_PASSWORD=ubuntu bash scripts/setup_robot_ros2.sh <robot_id> --skip-build`, or the targeted `realsense-standalone-tools` fix |
+| `2.2 realsense_tools` | RealSense tools are not installed | Run `SUDO_PASSWORD=<robot-password> bash scripts/setup_robot_ros2.sh <robot_id> --skip-build`, or the targeted `realsense-standalone-tools` fix |
 | `2.2 realsense_apt_source` | The Intel RealSense apt source is missing, duplicated, legacy, or using the explicit key-mismatch fallback | Rerun `scripts/setup_robot_ros2.sh`; `trusted=yes` is acceptable only when logged with expected package versions |
 | `2.2 realsense_package_holds` | Installed standalone or ROS RealSense packages are not pinned against accidental upgrades | Rerun `scripts/setup_robot_ros2.sh` or `apt-mark hold` the standardized packages |
 | `2.2 realsense_python_binding` | `pyrealsense2` is missing or mismatched, so the standalone stream gate cannot run | Install the matching `pyrealsense2` binding before using the dataset gate |
@@ -481,7 +481,7 @@ bash scripts/diagnostics/robot_doctor.sh agv102 --profile preflight
 
 The fix writes a D455-specific udev rule and sets the currently connected D455
 to `power/control=on`. It does not change any other USB device.
-For non-interactive SSH automation, set `SUDO_PASSWORD=ubuntu` on the remote
+For non-interactive SSH automation, set `SUDO_PASSWORD=<robot-password>` on the remote
 command invocation.
 
 For `2.1 d455_uvc_binding`:
@@ -489,7 +489,7 @@ For `2.1 d455_uvc_binding`:
 ```bash
 cd ~/slam_project
 bash scripts/diagnostics/apply_robot_doctor_fix.sh --fix d455-uvc-bind
-SUDO_PASSWORD=ubuntu bash scripts/diagnostics/apply_robot_doctor_fix.sh --apply --fix d455-uvc-bind
+SUDO_PASSWORD=<robot-password> bash scripts/diagnostics/apply_robot_doctor_fix.sh --apply --fix d455-uvc-bind
 bash scripts/diagnostics/robot_doctor.sh agv102 --profile preflight
 ```
 
@@ -503,7 +503,7 @@ For a transient `2.1 realsense_control_query` / `set_xu` UVC timeout where
 ```bash
 cd ~/slam_project
 bash scripts/diagnostics/apply_robot_doctor_fix.sh --fix d455-usb-reset
-SUDO_PASSWORD=ubuntu bash scripts/diagnostics/apply_robot_doctor_fix.sh --apply --fix d455-usb-reset
+SUDO_PASSWORD=<robot-password> bash scripts/diagnostics/apply_robot_doctor_fix.sh --apply --fix d455-usb-reset
 bash scripts/diagnostics/robot_doctor.sh agv102 --profile preflight
 ```
 
@@ -513,7 +513,7 @@ remain unbound, use the stronger authorization cycle:
 ```bash
 cd ~/slam_project
 bash scripts/diagnostics/apply_robot_doctor_fix.sh --fix d455-authorize-cycle
-SUDO_PASSWORD=ubuntu bash scripts/diagnostics/apply_robot_doctor_fix.sh --apply --fix d455-authorize-cycle
+SUDO_PASSWORD=<robot-password> bash scripts/diagnostics/apply_robot_doctor_fix.sh --apply --fix d455-authorize-cycle
 bash scripts/diagnostics/robot_doctor.sh agv102 --profile preflight
 ```
 

@@ -93,7 +93,7 @@ def camera_time_shift(robot, registry=None, calib_root=None):
 def check_calibration(inputs_root, robots=None, registry=None, calib_root=None):
     """Refuse to run on inputs whose applied camera time shift differs from the registry's current Kalibr candidate.
     Every robot under inputs_root (or the named robots) that has a clock.json is checked; all mismatches are listed in
-    one SystemExit. Changes nothing: fix the inputs (apply_camera_time_shift / correct_timeshift.py) and rerun.
+    one SystemExit. Changes nothing: fix the inputs (apply_camera_time_shift) and rerun.
     Added 12 Dec after 28/206 robot-recordings of the final run were built before their shift was registered."""
     root = Path(inputs_root)
     if not root.is_dir():

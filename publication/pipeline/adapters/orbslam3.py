@@ -1,6 +1,6 @@
 """ORB-SLAM3 RGB-D (upstream UZ-SLAMLab/ORB_SLAM3 4452a3c, official Examples/RGB-D/rgbd_tum), single robot.
 
-RUNTIME "vanilla". Built in swarmslam.sif (Ubuntu 22.04) by runtime/orbslam3_build.sh: Pangolin v0.6, C++14 and
+RUNTIME "container". Built in swarmslam.sif (Ubuntu 22.04) by runtime/orbslam3_build.sh: Pangolin v0.6, C++14 and
 OpenCV 4.5 build fixes, viewer disabled in the example. No algorithm change; default ORB-SLAM3 RGB-D behaviour
 including its own loop closure and bundle adjustment, so it is a complete single-robot SLAM baseline (not a front end).
 Input: the shared cleaned RGB-D export, unflipped (ORB features are rotation invariant), colour intrinsics from the
@@ -21,11 +21,11 @@ import sys
 from pathlib import Path
 
 from pipeline import inputs as shared, tum
-from pipeline.adapters.openvins import SCR, shared_inputs
+from pipeline.adapters.openvins import BINDS, SCR, SIF, shared_inputs
 
 NAME = "orbslam3"
 INPUTS = ("rgbd",)
-RUNTIME = "vanilla"
+RUNTIME = "container"
 PUB = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PUB))
 from orb_input import prepare  # noqa: E402
@@ -60,8 +60,8 @@ def run(robot_dir: Path, robot: str, out: Path, cfg: dict):
     vocab = orb / "Vocabulary" / "ORBvoc.txt"
     if not exe.is_file() or not vocab.is_file():
         raise SystemExit(f"ORB-SLAM3 not built at {orb} (run pipeline/runtime/orbslam3_build.sh)")
-    sif = Path(cfg.get("sif") or Path.home() / "orkar/sif/swarmslam.sif")
-    binds = cfg.get("binds", ["/scratch0"])
+    sif = Path(cfg.get("sif") or SIF)
+    binds = cfg.get("binds", BINDS)
     setup = out / "orb_input"
     shutil.rmtree(setup, ignore_errors=True)
     prepare(rgbd, setup)

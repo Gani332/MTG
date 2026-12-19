@@ -26,7 +26,7 @@ from pipeline.adapters import robot_bag
 
 NAME = "slam_toolbox"
 INPUTS = ("scan", "odom")
-RUNTIME = "vanilla"
+RUNTIME = "container"
 PUB = Path(__file__).resolve().parents[2]
 RUNTIME_DIR = PUB / "pipeline" / "runtime"
 LIDAR_CAL_DIR = lidar_cal.CAL_DIR
@@ -383,8 +383,9 @@ def run(robot_dir: Path, robot: str, out: Path, cfg: dict):
     n_messages = _build_input(bag, scans, odom_t, odom_pose, calibration, input_dir, min_range, max_range)
     params = out / "slam_toolbox.yaml"
     _write_params(params, min_range, max_range, cfg.get("slam_params"))
-    sif = Path(cfg.get("sif") or Path.home() / "orkar/sif/swarmslam.sif")
-    binds = cfg.get("binds", ["/scratch0"])
+    from pipeline.adapters.openvins import BINDS, SIF
+    sif = Path(cfg.get("sif") or SIF)
+    binds = cfg.get("binds", BINDS)
     if not isinstance(binds, list) or not all(isinstance(path, str) and Path(path).exists() for path in binds):
         raise ValueError("adapter binds must be a list of existing host paths")
     cmd = ["singularity", "exec", "--cleanenv"]

@@ -1,6 +1,6 @@
 """ORB-SLAM3 RGB-D-inertial (upstream 4452a3c, offline runner runtime/orbslam3_rgbd_inertial_offline.cc), single robot.
 
-RUNTIME "vanilla". Same build as the RGB-D adapter (runtime/orbslam3_build.sh). Inputs: the shared cleaned RGB-D
+RUNTIME "container". Same build as the RGB-D adapter (runtime/orbslam3_build.sh). Inputs: the shared cleaned RGB-D
 export (host-clock pairs) and the lidar-notched external IMU; the robot's committed Kalibr extrinsic + time shift and
 Kalibr IMU noise model from the registry (robots.json "kalibr", "imu_noise") under the calibration root. A robot
 without both is BLOCKED, not run with guessed values. Default ORB-SLAM3 behaviour incl. loop closure and IMU
@@ -18,7 +18,7 @@ from pipeline.adapters.openvins import SCR, shared_inputs
 
 NAME = "orbslam3_vi"
 INPUTS = ("rgbd", "imu")
-RUNTIME = "vanilla"
+RUNTIME = "container"
 PUB = Path(__file__).resolve().parents[2]
 
 

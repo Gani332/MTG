@@ -14,30 +14,41 @@ def digest(path):
     return h.hexdigest()
 
 
+def check_sums(folder):
+    """Verify a raw robot folder against its SHA256SUMS (reads every byte)."""
+    bad = []
+    for line in (folder/'SHA256SUMS').read_text().splitlines():
+        if line.strip():
+            want, name = line.split(maxsplit=1)
+            if digest(folder/name.strip().lstrip('*')) != want:
+                bad.append(f'{folder}/{name.strip()} checksum mismatch')
+    return bad
+
+
 def audit(root, catalogue, images=False):
+    """raw_data and results for every recording; cleaned_data wherever a recording has prepared inputs."""
     problems = []
-    count = 0
-    registry = digest(root/'calibration/robots.json')
+    count = cleaned = 0
+    prepared_with = digest(root/'calibration/robots_prepare_96d5456.json')
     with (root/'calibration/camera/camera_intrinsics.csv').open() as f:
         cameras = {(r['recording'],r['robot']) for r in csv.DictReader(f)}
     with catalogue.open() as stream:
         rows = list(csv.DictReader(stream))
     for row in rows:
         rel = row['recording']
-        directory = root/'cleaned_data'/rel
-        results = root/'results'/rel
+        raw, directory, results = root/'raw_data'/rel, root/'cleaned_data'/rel, root/'results'/rel
         robots = row['roster'].split()
         try:
-            info = json.loads((directory/'prep_manifest.json').read_text())
-            if info['registry_sha256'] != registry:
-                problems.append(rel + ' registry mismatch')
-            if sorted(info['robots']) != sorted(robots):
-                problems.append(rel + ' roster mismatch')
-            if abs(info['evaluation_window']['start_epoch'] - float(row['release_epoch_s'])) > 10:
-                problems.append(rel + ' window mismatch')
-            if 'PASS' not in (directory/'VERIFY.txt').read_text():
-                problems.append(rel + ' verify report')
-            for path in [directory/'truth/truth_floor.csv', directory/'truth/gt_outages.json',
+            for robot in robots:
+                folder = raw/robot
+                if not (folder/'SHA256SUMS').is_file() or not list((folder/'sensors').glob('*.mcap')):
+                    problems.append(f'{rel}/{robot} raw recording incomplete')
+                elif images:
+                    problems += check_sums(folder)
+                if (rel,robot) not in cameras:
+                    problems.append(f'{rel}/{robot} missing camera intrinsics')
+                count += 1
+            for path in [results/'truth/truth_floor.csv', results/'truth/gt_outages.json',
                          results/'fleet/admm/graph.json', results/'fleet/gbp/fleet.json']:
                 if not path.is_file() or not path.stat().st_size:
                     problems.append(str(path))
@@ -50,9 +61,19 @@ def audit(root, catalogue, images=False):
                         track = folder/robot/'trajectory.tum'
                         if not track.is_file() or not track.stat().st_size:
                             problems.append(str(track))
+            if not directory.is_dir():
+                continue
+            cleaned += 1
+            info = json.loads((directory/'prep_manifest.json').read_text())
+            if info['registry_sha256'] != prepared_with:
+                problems.append(rel + ' preparation registry mismatch')
+            if sorted(info['robots']) != sorted(robots):
+                problems.append(rel + ' roster mismatch')
+            if abs(info['evaluation_window']['start_epoch'] - float(row['release_epoch_s'])) > 10:
+                problems.append(rel + ' window mismatch')
+            if 'PASS' not in (directory/'VERIFY.txt').read_text():
+                problems.append(rel + ' verify report')
             for r in robots:
-                if (rel,r) not in cameras:
-                    problems.append(f'{rel}/{r} missing camera intrinsics')
                 inputs = directory/'inputs'/r
                 for name in ['rgbd.tar', 'rgbd.tar.sha256', 'imu.npz', 'clock.json',
                              'scans.npz', 'odom_reint.tum', 'apriltags.jsonl',
@@ -63,7 +84,6 @@ def audit(root, catalogue, images=False):
                 checksum = (inputs/'rgbd.tar.sha256').read_text().split()
                 if not checksum or len(checksum[0]) != 64 or (images and digest(inputs/'rgbd.tar') != checksum[0]):
                     problems.append(f'{rel}/{r} RGB-D checksum mismatch')
-                count += 1
         except (OSError, KeyError, ValueError) as exc:
             problems.append(f'{rel} {exc}')
     with (catalogue.parent/'communication.csv').open() as f:
@@ -76,8 +96,8 @@ def audit(root, catalogue, images=False):
         if not job.is_dir():
             problems.append(str(job))
     print(f'{len(expected)} S6 replay locations checked')
-    print(f'{len(rows)} recordings, {count} robot inputs checked, {len(problems)} issues')
-    print('RGB-D hashes recomputed' if images else 'File presence and metadata only')
+    print(f'{len(rows)} recordings, {count} robot recordings, {cleaned} with prepared inputs, {len(problems)} issues')
+    print('Raw and RGB-D checksums recomputed' if images else 'File presence and metadata only')
     for issue in problems:
         print(issue)
     return problems
@@ -86,7 +106,7 @@ def audit(root, catalogue, images=False):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('root', type=Path)
-    cli.add_argument('--images', action='store_true', help='Also hash every RGB-D archive (hundreds of GB)')
+    cli.add_argument('--images', action='store_true', help='Also hash every raw recording and RGB-D archive (about 1 TB)')
     cli.add_argument('--catalogue', type=Path, default=Path(__file__).resolve().parent.parent/'catalogue/recordings.csv')
     args = cli.parse_args()
     try:

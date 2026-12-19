@@ -34,7 +34,7 @@ NAME = "swarmslam"
 KIND = "fleet"
 REQUIRES = ("rtabmap_vo",)
 INPUTS = ("rgbd",)
-RUNTIME = "vanilla"
+RUNTIME = "container"
 SC = PUB / "physical_profile" / "slam_comparison"
 
 

@@ -11,7 +11,7 @@ every recording gets the same maps; the CLI rebuilds them for an existing result
 - Methods: every folder of <results_root> (or --methods) holding <robot>/trajectory.tum, robot = agv<digits>. Other
   folders (inputs, truth, maps, *_stale*, ...) are ignored, so old copies never enter a map. The map always uses every
   robot present in the method folder, not only the robots of the current pipeline.run call.
-- Alignment: one SE(2) for the team for shared-map methods (Swarm-SLAM with sharing, GBP, ADMM, MESA: a broken merge
+- Alignment: one SE(2) for the team for shared-map methods (Swarm-SLAM with sharing, GTSAM, GBP, ADMM, MESA: a broken merge
   shows up as doubled walls); one per robot for everything else (independent maps).
 - 3D needs inputs/<robot>/rgbd (pipeline.inputs depth export) for every robot of the method; otherwise the 3D map is
   skipped and the reason recorded (2D still runs: it needs only scans.npz).
@@ -38,7 +38,7 @@ SKIP = {"inputs", "truth", "maps", "truth_extract", "logs", "configs"}
 def team_method(name):
     """Shared-map methods: one team alignment."""
     n = name.lower()
-    return n in ("swarmslam_on", "swarm_slam_on") or n.startswith(("gbp", "admm", "mesa"))
+    return n in ("swarmslam_on", "swarm_slam_on") or n.startswith(("gbp", "admm", "mesa", "gtsam"))
 
 
 def method_robots(mdir):

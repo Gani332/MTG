@@ -1,34 +1,35 @@
 #!/usr/bin/env python3
-"""13 Dec: S6 results table from the jobs copied into results_final/S6 (pull_s6.sh).
+"""s6_summary.py RESULTS_DIR: the S6 results table from the replay jobs under RESULTS_DIR/S6.
 
-Writes results_final/S6/s6_results.csv (one row per run x mode x method x profile, all 75 planned jobs, so missing
-ones show as pending) and S6/README.md (team-ATE tables + layout + status). Nothing is re-scored: batch numbers come
-from each job's summary.json/summary.md (frozen pipeline.evaluate), online ones from score.log (pipeline.online_score).
+Writes RESULTS_DIR/S6/s6_results.csv (one row per run x mode x method x profile, all 75 planned jobs, so missing
+ones show as pending) and prints the team-ATE table. Nothing is re-scored: batch numbers come from each job's
+summary.json/summary.md (pipeline.evaluate), online ones from score.log (pipeline.online_score).
 
 Status rules:
   ok        scored, finite team ATE <= room diagonal
-  diverged  (14 Dec: the main merge's rule) ATE above the diagonal of the run's MoCap truth extent, or
-            non-finite. Batch: the team row or any robot row (one diverged robot invalidates the team estimate).
-            Online: team ATE only (per-robot online ATE is not scored), or the scorer could not run because the final
-            estimate is non-finite (checked on the trajectories)
-  pending   job not finished (not copied yet)
+  diverged  ATE above the diagonal of the run's MoCap reference extent, or non-finite. Batch: the team row or any
+            robot row (one diverged robot invalidates the team estimate). Online: team ATE only (per-robot online ATE
+            is not scored), or the scorer could not run because the final estimate is non-finite
+  pending   job output not present
+The room diagonal comes from RESULTS_DIR/S4/N10/<run>/truth/truth_floor.csv.
 """
-import csv, json, math, re
+import csv, json, math, re, sys
 from pathlib import Path
 
-S6 = Path("/Volumes/LaCie/ORKAR-Data/results_final/S6")
+if len(sys.argv) != 2:
+    raise SystemExit(__doc__)
+ROOT = Path(sys.argv[1])
+S6 = ROOT / "S6"
 RUNS = ["2026-12-08_10robots_run1", "2026-12-08_10robots_run2", "2026-12-08_10robots_run3"]
 PROFILES = ["C0", "C1", "C2", "C3", "C4"]
 PLAN = [("batch", m) for m in ("gbp", "admm", "mesa")] + [("online", m) for m in ("gbp", "mesa")]
 PROF_TXT = {"C0": "nominal link", "C1": "cap (50% of C0 median payload)", "C2": "cap + 100 ms delay + 5% loss",
             "C3": "cap + 100 ms delay", "C4": "cap + 5% loss"}
-TRUTH = Path("/Volumes/LaCie/ORKAR-Data/_staging_final/truth")
-REC = {"2026-12-08_10robots_run1": "s4d8r1", "2026-12-08_10robots_run2": "s4d8r2", "2026-12-08_10robots_run3": "s4d8r3"}
 
 
 def room_diagonal_m(run):
     xs, ys = [], []
-    with open(TRUTH / REC[run] / "truth_floor.csv") as fh:
+    with open(ROOT / "S4" / "N10" / run / "truth" / "truth_floor.csv") as fh:
         for r in csv.DictReader(fh):
             xs.append(float(r["x_m"])); ys.append(float(r["y_m"]))
     return math.hypot(max(xs) - min(xs), max(ys) - min(ys))
@@ -84,7 +85,8 @@ for run in RUNS:
         for p in PROFILES:
             j = S6 / run / mode / f"{meth}_{p}"
             r = dict(run=run, mode=mode, method=meth, profile=p, profile_desc=PROF_TXT[p])
-            r.update({"status": "pending"} if not (j / ".pulled").exists() else
+            done = (j / "summary.json").exists() if mode == "batch" else (j / "score.log").exists()
+            r.update({"status": "pending"} if not done else
                      (batch_row(j, DIAG[run]) if mode == "batch" else online_row(j, DIAG[run])))
             rows.append(r)
 
@@ -106,13 +108,7 @@ def cell(r):
     return r["status"]
 
 
-L = ["# S6 communication-robustness replay: results (14 Dec 2026)", "",
-     "Replay of the three 8 Dec S4 10-robot recordings under five simulated link profiles (no new robot runs).",
-     "Frozen pipeline `final-v1` (3c2a55f) plus the online-MESA exchange fix 96b97ff.",
-     "Batch GBP C1-C4 use the vectorised GBP engine (`gbp_fast`, same algorithm and channel; checked identical to "
-     "`gbp_core`). C0 and every other method use the frozen engine.", "",
-     "| Profile | Link |", "|---|---|"] + [f"| {p} | {PROF_TXT[p]} |" for p in PROFILES] + [""]
-L += ["## Team ATE (m), runs 1 / 2 / 3", "", "| Mode | Method | " + " | ".join(PROFILES) + " |", "|---|---|" + "---|" * 5]
+L = ["| Mode | Method | " + " | ".join(PROFILES) + " |", "|---|---|" + "---|" * 5]
 for mode, meth in PLAN:
     cells = []
     for p in PROFILES:
@@ -120,28 +116,7 @@ for mode, meth in PLAN:
         cells.append(" / ".join(cell(r) for r in rr))
     L.append(f"| {mode} | {meth.upper()} | " + " | ".join(cells) + " |")
 n = {s: sum(r["status"] == s for r in rows) for s in ("ok", "diverged", "pending", "score_failed")}
-L += ["", f"Jobs: {n['ok']} ok, {n['diverged']} diverged, {n['pending']} pending, {n['score_failed']} score failed (of {len(rows)}).", "",
-      "## Notes", "",
-      "- **Batch** = the whole recorded graph solved once with one partition per robot and the simulated link "
-      "(`pipeline/comm.py`). ADMM's 500-iteration cap applies; `converged` and `iterations` are in the CSV.",
-      "- **Online** = causal incremental replay at 100 ms ticks (Riyaadh's 9 Dec protocol). `merges`, "
-      "`correct_pair_frac_end` and closure delays are in the CSV; full detail in each job's `score.log`.",
-      "- **Diverged** = ATE above the diagonal of the run's MoCap truth extent (the room), for the team or any robot "
-      f"(batch); the same rule as the main results. Diagonals: {', '.join(f'{DIAG[r]:.2f} m' for r in RUNS)}.",
-      "- Diverged results are reported, not hidden: batch MESA under delay (C2, C3) and online MESA under every "
-      "constrained profile end with non-finite or km-scale estimates (overflow -> singular local systems in `run.log`). "
-      "GTSAM/GBP converge on the same graphs, so this is MESA's consensus dynamics, not the data.",
-      "- `solve_wall_s` of batch GBP C1-C4 is from the vectorised engine and is not comparable with C0 or the other "
-      "methods (frozen per-factor engine; about 6x slower on C0 for the same result). Batch GBP uses all 400 loading "
-      "rounds in every profile (`converged` False), as in the main results.",
-      "- Swarm-SLAM S6 is on hold (needs the RGB-D bags staged).",
-      "", "## Layout", "",
-      "`<run>/batch/<method>_<profile>/`: `summary.md|json` (per-robot + team table, solver and link statistics), "
-      "`<method>_lidar_lidarloops/<robot>/trajectory.tum` + `eval/`, `team_*/`, `fleet.json`, `graph.json`, `maps/`, "
-      "`config.json`, `run.log`.", "",
-      "`<run>/online/<method>_<profile>/`: `<method>_online/<robot>/trajectory.tum` + `eval/`, `score.log`, "
-      "`online_cfg.json`, `run.log`.", "",
-      "Truth for scoring: `results_final/S4/N10/<run>/truth/`. Per-job `inputs/`, `truth/` and `rtabmap_vo/` copies "
-      "are left out (identical to the S4 N10 inputs).", ""]
-(S6 / "README.md").write_text("\n".join(L))
-print("\n".join(L[:30]))
+print(f"Team ATE (m), runs 1 / 2 / 3. Room diagonals: {', '.join(f'{DIAG[r]:.2f} m' for r in RUNS)}")
+print("\n".join(L))
+print(f"Jobs: {n['ok']} ok, {n['diverged']} diverged, {n['pending']} pending, {n['score_failed']} score failed "
+      f"(of {len(rows)}). Written {S6 / 's6_results.csv'}")

@@ -3,30 +3,12 @@
 Each file gives one fixed lidar heading per robot: the direction of the scan's zero beam in the robot base frame
 (180° means facing backwards). The heading is fitted against MoCap truth, and the truth heading convention differed
 between sessions (see "Why per session"), so **there is one file per MoCap session**. `sessions.json` lists the sessions, their
-time ranges and files. Both files were produced by `scripts/calibration/lidar_mocap_calib.py`.
+time ranges and files. The files were produced by `scripts/calibration/lidar_mocap_calib.py`.
 
 ## Sessions
 
-**1 Dec 2026**, `lidar_heading_mocap_session_20261201_plate.json`: S4 1 Dec (4 robots), S4 1 Dec (6 robots). Fitted on the 1 Dec truths re-expressed in the plate convention (copies outside the archive). Their offsets were not recorded and differ between the two runs, so they were measured from the truth itself: a robot's travel direction minus its truth heading on straight segments repeats within 0.3 deg between the plate-convention S4 3 Dec and 7 Dec truths, so the 1 Dec difference from that value is the convention offset. After correction the lidar agrees with 3 Dec within 0.88 deg on average. agv103 and agv105 were in one 1 Dec run only (no leave-this-run-out value) and agv102's lidar fails, so those use the per-run fit.
-
-**3 Dec 2026**, `lidar_heading_mocap_session_20261203_plate.json`: S1 3 Dec, S4 3 Dec (8 robots), S5 3 Dec. Fitted on the 3 Dec truths re-expressed in the plate convention (`scripts/data/correct_truth_yaw.py`, 3 Dec supervisor offsets as used; copies outside the archive). The earlier 1–3 Dec file was fitted on uncorrected truth and is superseded; it stays in this folder for provenance.
-
-| Robot | Heading | Pairs | Largest change when one run is left out |
-|---|---|---|---|
-| agv100 | 178.40° | 235 | 0.16° |
-| agv101 | 179.57° | 300 | 0.27° |
-| agv102 | not calibrated | — | fewer than 10 usable scan pairs over all runs |
-| agv103 | 183.01° | 329 | 1.60° |
-| agv105 | 184.70° | 223 | 0.31° |
-| agv108 | 177.64° | 66 | 0.43° |
-| agv111 | 176.98° | 291 | 0.62° |
-| agv114 | 184.42° | 187 | 0.71° |
-
-Against 7 Dec the mean gap is 0.90° (every robot within 1.44°), against 2.37° before the truth correction.
-
 **7 Dec 2026**, `lidar_heading_mocap_session_20261207.json`: four recordings, S1 runs 1 and 2, S3B, and S4 with
-10 robots. Lever arms from the S4 10-robot registry, which matches `publication/pipeline/robots.json` for every robot
-and adds agv110 (provisional).
+10 robots. Lever arms from `publication/pipeline/robots.json`.
 
 | Robot | Heading | Scan pairs | Largest change when one run is left out |
 |---|---|---|---|
@@ -35,7 +17,6 @@ and adds agv110 (provisional).
 | agv103 | 184.37° | 221 | 0.40° |
 | agv105 | 183.71° | 113 | 0.66° |
 | agv106 | 178.72° | 185 | 0.23° |
-| agv108 | 178.29° | 34 | one recording only (S4 10-robot) |
 | agv109 | 183.32° | 96 | one recording only (S4 10-robot) |
 | agv110 | 178.50° | 95 | one recording only (S4 10-robot) |
 | agv111 | 176.05° | 238 | 0.51° |
@@ -77,13 +58,23 @@ Against 7 Dec, every robot moved −1.19° to +0.10°. agv109 and agv110 get the
 
 Against the S5-only fit every robot moved ≤ 0.81° (agv112 −0.81°, agv111 +0.67°, the rest ≤ 0.48°). Against 8 Dec every robot is within 1.9° (agv109 +1.89°, the rest within 1.06°). agv100 is 178.78° under the travel+crab offset (−92.9°); the S5-only fit read 179.06°, against 175.34° under the controller's −89.177°.
 
-**Why per session.** For the six robots in both sessions, the heading moved by +0.65° (agv100), +1.57° (agv101),
-+3.51° (agv103), +4.91° (agv105), −1.93° (agv111) and +1.76° (agv114), while leaving any run out moves it by under
-1°. On straight forward driving, MoCap heading against direction of travel shifted between the sessions by the same
-sign and similar size (+0.3°, +1.5°, +3.2°, +6.3°, −1.3°, +3.3°). **Corrected 8 Dec:** this is not a MoCap change.
-The 1–3 Dec truth uses the 3 Dec supervisor's forward offsets and was never re-expressed; the 7 Dec truth uses the
-marker-plate offsets. The difference between them (−0.1, −0.8, −2.4, −6.5, +1.6, −2.7°) accounts for the shift:
-re-expressing the 3 Dec per-run fits cuts the mean gap to 7 Dec from 2.3° to 1.2° (camera: 3.0° to 0.9°). The 1–3 Dec file is therefore valid only against the uncorrected 1–3 Dec truth.
+**11 Dec 2026**, `lidar_heading_mocap_session_20261211.json`: five recordings, S1 runs 2 and 3 and S4 with 2, 4 and 6 robots (the 11 Dec series). Truth built with the same rebuilt Motive assets as 10 Dec (registry `mocap_assets`), so valid only against that truth.
+
+| Robot | Heading | Scan pairs | Largest change when one run is left out |
+|---|---|---|---|
+| agv100 | 178.87° | 43 | 0.20° |
+| agv101 | 179.71° | 397 | 0.40° |
+| agv103 | 185.54° | 176 | 1.77° |
+| agv105 | 184.33° | 235 | 0.70° |
+| agv106 | 178.49° | 213 | 0.14° |
+| agv111 | 176.13° | 239 | 0.57° |
+| agv112 | 178.65° | 152 | 0.07° |
+| agv114 | 182.73° | 74 | 0.63° |
+
+**Why per session.** The heading is measured against the MoCap forward direction, which is set by each robot's
+Motive rigid body and was re-made for some robots between sessions (agv103 on 8 Dec, agv100 and agv103 on 10 Dec).
+Between sessions the fitted headings move by up to about 2°, while leaving any run out moves them by under 1°, so each
+session has its own file and a run never uses a value fitted against a different truth convention.
 
 ## Use
 
@@ -114,7 +105,7 @@ back ends (GBP, ADMM, MESA) do too: their scan matching works in the visual-odom
 minus the camera heading from `../camera_yaw` (`lidar_cal.lidar_in_front_end`). Before, each fleet run fitted the
 heading against its own visual odometry, and those fits spread by up to 11° between runs of one session.
 
-Odometry was also compared with MoCap on the 1–3 Dec recordings. Odometry under-reports distance by 3–8% on every
+Odometry was also compared with MoCap on early circle and rectangle recordings. Odometry under-reports distance by 3–8% on every
 robot, but the rotation and sideways terms were not identifiable from circle and rectangle runs. Odometry needs a
 dedicated MoCap drive (straight lines forward and sideways, spins in place), so no odometry calibration is stored
 here.

@@ -2,7 +2,7 @@
 # YDLIDAR ROS2 Driver
 
 This is the upstream driver reference included with the vendored LiDAR package.
-For ORKAR robot setup, provisioning, validation, and dataset recording, use the
+For MTG robot setup, provisioning, validation, and dataset recording, use the
 repository root `README.md` instead of these generic upstream setup steps.
 
 ydlidar_ros2_driver is a new ros package, which is designed to gradually become the standard driver package for ydlidar devices in the ros2 environment.

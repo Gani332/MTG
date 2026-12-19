@@ -16,9 +16,10 @@ Config:
    "maps": true, "maps_jobs": 4,            default: after all jobs, 2D occupancy + 3D voxel maps (pipeline.maps) of
                                             every method this run produced, into out/maps/<method>/{2d,3d}
    "only_runtime": "local"}                 optional: skip per-robot and fleet adapters with another RUNTIME
-                                            (reported, not dropped). GBP is "local": run the vanilla methods
-                                            with "vanilla", pull the results (runtime/pull_for_local.sh), then run
-                                            GBP on the Mac with "local" (S1, 8 robots: 47 min vs 2 h 40 on vanilla)
+                                            (reported, not dropped). GBP is "local": run the container methods
+                                            with "container" on a Singularity host, pull the results
+                                            (runtime/pull_for_local.sh), then run GBP locally with "local"
+                                            ("vanilla" is accepted as an older name for "container")
 
 Canonical truth contains truth_floor.csv and either floor_plane.json or evaluation_window.json. Dataset-specific
 MCAP preparation belongs in a data-source adapter; the runner and estimator adapters consume the same canonical
@@ -110,6 +111,8 @@ def build_truth(package, out, supplied=None):
 def main(cfg_path):
     cfg_path = Path(cfg_path).resolve()
     cfg = json.loads(cfg_path.read_text())
+    if cfg.get("only_runtime") == "vanilla":   # older name for the container runtime
+        cfg["only_runtime"] = "container"
     resolve = lambda value: (cfg_path.parent / value).resolve() if not Path(value).is_absolute() else Path(value)
     out = resolve(cfg["out"])
     if cfg.get("package"):
