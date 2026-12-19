@@ -5,13 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = {
-    'S1': ('Encounters', '11', 'Can later laps recover a missed encounter?'),
-    'S2': ('Shared views', '12', 'What connects the two rows of routes?'),
-    'S3': ('Rendezvous', '13', 'Compare a single planned visit pair (A) with repeated visits (B).'),
-    'S4': ('Fleet size', '14–16', 'Compare team sizes. Table 4 uses full runs. The matched comparison uses the first six minutes.'),
-    'S5': ('Dynamic obstruction', '17', 'Compare the pedestrian recordings with the same routes in S2.'),
-    'S6': ('Communication', '18', 'Compare link conditions on the same three ten-robot S4 recordings.'),
-    'S7': ('Coverage', '19', 'Do further observations help after most of the room is mapped?')
+    'S1': ('Encounters', '2', 'Can later laps recover a missed encounter?'),
+    'S2': ('Shared views', '3', 'What connects the two rows of routes?'),
+    'S3': ('Rendezvous', '4', 'Compare a single planned visit pair (A) with repeated visits (B).'),
+    'S4': ('Fleet size', '5–7', 'Compare team sizes. Table 3 uses full runs. The matched comparison uses the first six minutes.'),
+    'S5': ('Dynamic obstruction', '8', 'Compare the pedestrian recordings with the same routes in S2.'),
+    'S6': ('Communication', '9', 'Compare link conditions on the same three ten-robot S4 recordings.'),
+    'S7': ('Coverage', '10', 'Do further observations help after most of the room is mapped?')
 }
 COLS = ('orbslam3', 'orbslam3_vi', 'rtabmap_vo', 'slam_toolbox')
 SOLVERS = ('gtsam','gbp','admm','mesa')
@@ -47,9 +47,9 @@ def physical(records):
         links.append(f'<a href="#{code}">{code}</a>')
     team = [[link]+[score(r,s) for s in SOLVERS] for link,r in zip(links,records)]
     local = [[link]+[f"{float(r[m+'_median_cm']):.2f}" for m in COLS] for link,r in zip(links,records)]
-    out = ['<h3>Table 4b · Team error (cm)</h3>', table(['Recording','GTSAM','GBP','ADMM','MESA'], team),
+    out = ['<h3>Table 3b · Team error (cm)</h3>', table(['Recording','GTSAM','GBP','ADMM','MESA'], team),
            '<p class="note">† Iteration limit &nbsp; · &nbsp; D Diverged &nbsp; · &nbsp; NC Disconnected team</p>',
-           '<h3>Table 4a · Median individual error (cm)</h3>',
+           '<h3>Table 3a · Median individual error (cm)</h3>',
            table(['Recording','ORB-SLAM3','ORB-SLAM3 + IMU','RTAB-Map VO','SLAM Toolbox'],local),
            '<h3>Recording locations</h3>']
     for raw in records:

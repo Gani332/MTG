@@ -1,8 +1,8 @@
-# Figure 13 · Single and repeated rendezvous
+# Figure 4 · Single and repeated rendezvous
 
-The 16 December evaluation revision described in the parent guide applies to all six recordings. The archived SLAM inputs are unchanged.
+All scores use the camera offsets in the release registry (publication/pipeline/robots.json) and the SLAM outputs in results/ on the data store.
 
-The six S3 recordings use AGV109. The input archive results_final_20261214.zip has SHA-256 dc7095561f29bf9483d7999663b02c246ead392de8b7ecd06c1d4c90a5a2fb4b. The optical reference uses a fitted floor plane. The camera calibration and marker offset checks in the companion guide do not independently verify the floor by survey. Use recording_id to look up the original bag folders in ../recording_ids.csv.
+The six S3 recordings use AGV109. The inputs are the results folders of these recordings on the data store. The optical reference uses a fitted floor plane. The camera calibration and marker offset checks in the companion guide do not independently verify the floor by survey. Use recording_id to look up the original bag folders in ../recording_ids.csv.
 
 ## Panel a · Trajectories
 
@@ -20,4 +20,4 @@ sensitivity.csv varies the time window, boundary and observation rules. Pair cou
 
 replays.csv gives 24 replay conditions from 21 distinct GTSAM fits. In S3A, removing the first rendezvous removes all visits. For each recording the fits share starting estimates and scoring keyframes. We keep both endpoints of robot tag factors within the eight-minute window and remove cross-team position and heading measurements only when both endpoints fall within a selected rendezvous. Other measurements and factors spanning a boundary remain fixed.
 
-comparisons.csv reports shared ATE in centimetres at those keyframes. Table 4 uses the regular 10 Hz grid. For panel c, None corresponds to miss_all, Later only to miss_first and All visits to all. The bars show miss_all minus miss_first before rounding. The no_partial and miss_first_no_partial conditions exclude measurements from the unfinished third rendezvous. Comparing miss_all with miss_first_no_partial isolates the second rendezvous.
+comparisons.csv reports shared ATE in centimetres at those keyframes. Table 3 uses the regular 10 Hz grid. For panel c, None corresponds to miss_all, Later only to miss_first and All visits to all. The bars show miss_all minus miss_first before rounding. The no_partial and miss_first_no_partial conditions exclude measurements from the unfinished third rendezvous. Comparing miss_all with miss_first_no_partial isolates the second rendezvous.

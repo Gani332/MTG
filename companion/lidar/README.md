@@ -14,11 +14,11 @@ The training interval covered the first 180 seconds after release and the held-o
 
 ## Reproduction from bags
 
-Use a Python environment with NumPy, SciPy, rosbags and its MCAP decompression dependencies. The robot bag directory should be named `sensors` under the matching robot ID. The run directory supplies `source.mcap` and `manifest.json`, including the release epoch and the marker heading for that run. From this directory, run
+Use a Python environment with NumPy, SciPy, rosbags and its MCAP decompression dependencies. The first argument is a robot's bag directory, which is `raw_data/<recording>/<robot>/sensors` on the data store. The second is a run directory holding that session's MoCap recording (`source.mcap`) and a `manifest.json` with the release epoch (`record_release_epoch`) and each robot's marker heading (`offset_deg`). These MoCap recordings are not on the data store, so the check can only be repeated with the original capture files. The two runs used are S4-04-02 (`6dfe1edb92b1`) and S4-02-02 (`ab51b7200298`):
 
 ```sh
-python3 evaluate_mount.py /path/to/four/agv101/sensors /path/to/6dfe1edb92b1 > four-agv101.json
-python3 evaluate_mount.py /path/to/two/agv101/sensors /path/to/ab51b7200298 --independent four-agv101.json
+python3 evaluate_mount.py "$STORE/raw_data/S4/N4/2026-12-11_4robots_run2/agv101/sensors" /path/to/6dfe1edb92b1 > four-agv101.json
+python3 evaluate_mount.py "$STORE/raw_data/S4/N2/2026-12-11_2robots_run2/agv101/sensors" /path/to/ab51b7200298 --independent four-agv101.json
 ```
 
 Each output includes the transformation from the laser frame to the chassis frame and the composed transformation from laser to colour optical coordinates. For a column vector, apply `p_color = color_optical_from_laser_nominal @ p_laser` with homogeneous coordinates. When also using an external IMU, the separate per-robot camera–IMU calibration must match the run's installation. No fleet-wide six-axis survey is implied.

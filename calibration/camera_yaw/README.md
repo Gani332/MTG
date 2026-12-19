@@ -14,7 +14,8 @@ so the truth heading convention, which can differ between sessions, cancels.
 ## Sessions
 
 **7 Dec 2026**, `camera_yaw_mocap_session_20261207.json`: S1 runs 1 and 2, S3B, S4 with 10 robots (S4 10-robot
-registry, as the lidar file).
+registry, as the lidar file). Only S1 run 1 (S1-08-01) is among the 25 dataset recordings; the other 7 Dec dataset
+recordings (S2-08-01 to S2-08-03 and S4-08-01) fall inside this session and use these values.
 
 | Robot | Heading | Pairs | Largest change when one run is left out |
 |---|---|---|---|

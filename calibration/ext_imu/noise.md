@@ -1,6 +1,6 @@
 # External IMU noise characterisation (ISM330DHCX)
 
-Every robot in the dataset has a static Allan capture of seven to eight hours (`calibration/ext_imu/results.md`):
+Every robot in the dataset has a static Allan capture of seven to eight hours ([results.md](results.md)):
 six in the fleet capture of 26 Nov, agv103, agv109 and agv110 on 27 Nov, and agv105 on 9 Dec.
 
 The external IMU is the Adafruit ISM330DHCX on `/imu`, published by `ext_imu_node` from the kernel
@@ -8,7 +8,7 @@ The external IMU is the Adafruit ISM330DHCX on `/imu`, published by `ext_imu_nod
 
 This page covers its stochastic noise model: white noise, bias instability and random walk, from Allan
 variance. It also covers the lidar vibration that shows up in it. Camera–IMU extrinsics and time offset are a
-separate calibration; see `calibration/ext_imu/kalibr.md` for its per-robot status.
+separate calibration; see [kalibr.md](kalibr.md).
 
 Every number here was measured on our robot, unless it says *datasheet* or *hypothesis*.
 
@@ -21,8 +21,7 @@ Every number here was measured on our robot, unless it says *datasheet* or *hypo
 | Script self-test | `scripts/calibration/imu_allan.py --selftest` |
 | **Calibrated values, all robots** (one row per run, with bag duration; updated by the script) | `calibration/ext_imu/results.md` |
 | Per-robot detail and Kalibr file | `calibration/ext_imu/<robot>/` |
-| 2026-11-26 eight-hour bags | Retained on each robot under `~/agv_data/`; source paths are recorded in each report YAML |
-| Earlier agv111 8 h bag | robot `~/agv_data/allan_20261121_010429` (only copy; temperature log in `~/agv_data/diagnostics/`) |
+| Source bags | Not part of the release; each report YAML records the bag it was computed from |
 
 Each dated results folder holds `<robot>_imu_noise.yaml` (full report), Kalibr noise YAMLs, Allan curves CSV,
 and Allan/PSD plots.
@@ -39,7 +38,7 @@ and Allan/PSD plots.
 5. **Run the analysis** on the workstation:
    `python3 scripts/calibration/imu_allan.py <bag dir> --robot <name> --note "stationary, lidar spinning"`.
    - It picks up the temperature log that the recording script copies into the bag.
-   - An 8 h bag (6.3M messages) takes about 45 s end to end on the Mac.
+   - An 8 h bag (6.3M messages) takes about 45 s end to end on a laptop.
 6. **Commit `calibration/ext_imu/results.md`** (the script has added the run's row) **and the robot's results folder**.
 
 ## Method (what the analysis script does)
@@ -157,7 +156,7 @@ the duration caveat above; several K values remain upper bounds.
   the 21 Nov full session, against the 17.5–17.8 Hz line.
 - The robot has no fan, and the base was idle.
 - The lidar is the only rotating part.
-- Not yet tested directly: slowing the lidar by hand to see the line move.
+- Not tested directly: slowing the lidar by hand to see the line move.
 
 **It changes between runs (tested):** on the night before the 8 h run, N_eff differed by 2–3.5× on the vibrating
 axes. For example, gyro y was 4.4e-4 against 1.14e-3 on the 8 h night, and accel x was 8.0e-3 against 2.9e-2.
@@ -169,7 +168,7 @@ under the top plate.
 
 ## What to use
 
-**For the paper's sensor noise model:**
+**Reporting the sensor noise model:**
 - Report N_psd as the sensor white noise. Give the Allan-fit N (lines removed) alongside as a cross-check, and
   state the method: the white floor read between 1 and 8 Hz, below the vibration.
 - Report B from the lines-removed curves.
@@ -186,7 +185,7 @@ under the top plate.
 
 - Filtering brings the gyro back to the chip's own level (worst axis 13× lower). The accel drops 9× on the worst
   axis but stays 2–7× above the chip level: the broadband 40–110 Hz vibration is not notched.
-- `imu_allan.py` now writes this as `noise_density_in_operation_filtered` and `<robot>_kalibr_imu_filtered.yaml`.
+- `imu_allan.py` writes this as `noise_density_in_operation_filtered` and `<robot>_kalibr_imu_filtered.yaml`.
 - For camera–IMU calibration on filtered data these values are the starting point and are then scaled to Kalibr's
   residuals (agv111: `agv111_kalibr_imu_matched.yaml`, gyro 1.14e-4, accel 4.7e-3); see `calibration/ext_imu/kalibr.md`.
 
@@ -196,30 +195,15 @@ under the top plate.
 - The vibration is not white noise. It is mostly a 17.7 Hz tone with harmonics, so treating it as white in a
   filter is an approximation.
 - The worst-axis sensor-only values are written as a comment in the same file.
-- No inflation is applied. Inflating static Allan values for dynamic calibration is common practice, but it is
-  a decision still to make. Given the run-to-run variation, use a margin rather than the exact numbers.
+- No inflation is applied to static Allan values. The registered noise models instead use the filtered values
+  scaled to Kalibr's residuals ([kalibr.md](kalibr.md)). Given the run-to-run variation, use a margin rather than
+  the exact numbers.
 - A soft mount, or a lower digital low-pass setting on the chip, would cut the 17.7 Hz line at the source. That
   hasn't been tried.
 
-## Corrections to earlier figures
+## Limitations
 
-The first quick analysis (2026-11-21) was superseded. Four things changed:
-
-- **The noise densities posted then were raw σ(1 s) values, with the lidar vibration in them:** gyro 1.2e-4 /
-  2.4e-4 / 0.8e-4, accel 5.4e-3 / 1.1e-3 / 1.6e-3. The vibration affects all three accel axes, not just accel x.
-  - Sensor-only N_psd is gyro 1.03e-4 / 8.5e-5 / 7.3e-5 and accel 4.6e-4 / 4.6e-4 / 5.2e-4.
-- **An intermediate one-hour check gave sensor-only values "within 10–20% of the datasheet".** It read σ at
-  τ = 1 s after removing the lines. For the accel, that σ also contains the bias instability, so it ran about
-  20% high.
-- **The accel random walk** (2.4e-5 / 2.8e-5 / 1.8e-5) was labelled "measured". The curve slope is +0.2, not +0.5,
-  so these are upper bounds: ≤ 1.8e-5 / 2.2e-5 / 1.8e-5.
-- **A first hand estimate said removing the lines would bias N low by 5–10%.** It doesn't. The measured effect at
-  τ = 1 s is 0.2%.
-
-## Open items
-
-- **Slow-the-lidar test**, to prove the attribution.
-- **The IMU's own temperature in the recording**, to check the accel drift.
-- **Kalibr camera–IMU calibration:** extrinsics and time offset. The IMU is mounted near the centre of the
-  robot, not on the camera.
-- **The same recording on each robot** once it has an external IMU. Unit-to-unit variation is unknown until then.
+- The lidar attribution rests on the matching frequency; the line was not moved by changing the lidar speed.
+- The IMU chip's own temperature is not in the recordings, so slow accelerometer drift cannot be separated from
+  temperature effects.
+- B and K are resolved only up to about a ninth of each bag's duration, and several K values are upper bounds.

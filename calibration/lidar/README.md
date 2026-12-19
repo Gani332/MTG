@@ -8,7 +8,7 @@ time ranges and files. The files were produced by `scripts/calibration/lidar_moc
 ## Sessions
 
 **7 Dec 2026**, `lidar_heading_mocap_session_20261207.json`: four recordings, S1 runs 1 and 2, S3B, and S4 with
-10 robots. Lever arms from `publication/pipeline/robots.json`.
+10 robots. Lever arms from `publication/pipeline/robots.json`. Of these, only S1 run 1 (S1-08-01) is among the 25 dataset recordings; the others were repeated on later days. The other 7 Dec dataset recordings (S2-08-01 to S2-08-03 and S4-08-01) fall inside this session, so they use these values.
 
 | Robot | Heading | Scan pairs | Largest change when one run is left out |
 |---|---|---|---|

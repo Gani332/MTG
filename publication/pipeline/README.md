@@ -54,6 +54,11 @@ run byte for byte, and a second fresh run matched the first.
 | `slam_toolbox` | per robot | SLAM Toolbox 2D mapping from `/scan` with re-integrated wheel odometry; laser mount uses CAD translation and per-robot scan/odometry hand-eye calibration, never the recorded `/tf_static` |
 | `swarmslam` | fleet | Swarm-SLAM, N agents, `conditions` `off` / `on` (inter-robot sharing) |
 | `gbp` | fleet | standard synchronous Gaussian Belief Propagation back end (`gbp_core.py`) over the front end's keyframes |
+| `admm` | fleet | consensus ADMM (`admm_core.py`) on the same graph as GBP |
+| `mesa`, `mesa_gn` | fleet | MESA edge-based consensus ADMM (`mesa_core.py`) on the same graph; local solver Levenberg–Marquardt (`mesa`, the reported variant) or undamped Gauss–Newton (`mesa_gn`) |
+| `gtsam` | fleet | centralised GTSAM 4.2 Levenberg–Marquardt on the exact graph the distributed solvers solve, scored the same way; run by `scripts/data/gtsam_reference.py` rather than `run.py` because GTSAM's wheels need a separate environment |
+
+GBP, ADMM and MESA share the front end, factors and initial values built by `fleet/gbp.py`, so their results differ only in the back end, and GTSAM gives the centralised optimum of that same graph.
 
 Lidar hand-eye calibration rejects gross scan-ICP rotation outliers using a median/MAD consensus before computing the
 rotation RMS. The RMS acceptance gate is still applied to the retained pairs, so a systematic rotation bias is not
@@ -89,10 +94,14 @@ removed by centring the residuals.
 
 Ground truth comes from `config.truth`, from `<package>/truth`, or from an S4-style `source.mcap` + `manifest.json` (imported automatically).
 - **Format:** the canonical directory holds `truth_floor.csv` plus `floor_plane.json` or `evaluation_window.json`.
-- **Per-robot scoring:** planar ATE after SE(2) alignment, RPE over 1 s, and coverage. Sensor lever arms come from `robots.json`.
+- **Per-robot scoring:** planar ATE after SE(2) alignment, RPE over 1 s, and coverage. The reference point is each robot's colour camera, placed from the MoCap body with the per-layout offset in `robots.json` (see [calibration](../../calibration/README.md)).
 - **Collaborative scoring:** each group of robots that shares a map is also scored as a team, with one alignment for the whole group.
 - **Outputs:** each job writes `trajectory.tum` + `trajectory.json` and `eval/`; the run writes `summary.json` and `summary.md`.
 - **Failures:** failed and blocked jobs stay in the report and make the runner exit non-zero.
+
+## Maps
+
+`pipeline.maps` runs at the end of `run.py` (cfg `"maps": true` by default) and builds, for every method, a 2D occupancy grid from the LiDAR scans and a 3D voxel map from the depth images, each scored against the same map built at the OptiTrack poses. Shared-map methods use one team alignment, the others one alignment per robot. Outputs go to `<out>/maps/`; see [docs/experiments.md](../../docs/experiments.md#rebuild-a-map) for rebuilding a map of a stored recording.
 
 ## Experiments
 

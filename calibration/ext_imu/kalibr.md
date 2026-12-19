@@ -1,15 +1,15 @@
 # External IMU: camera-to-IMU calibration (Kalibr)
 
 How the transform and time offset between the D455 colour camera and the external ISM330DHCX (`/imu`) are
-calibrated, and what agv111 gave. The per-robot results table is in `calibration/ext_imu/results.md` (section
-"Camera-to-IMU (Kalibr)"). The noise model that feeds Kalibr is in `calibration/ext_imu/noise.md`.
+calibrated, and what agv111 gave. The result for every robot is in [results.md](results.md#camera-to-imu-kalibr); the noise
+model that feeds Kalibr is in [noise.md](noise.md).
 
 Tested = measured on our robots. Everything else is marked as a hypothesis or a working threshold.
 
 **Method in one line:** the camera is held at its **factory intrinsics** (the `camera_info` the dataset ships) and
 Kalibr estimates only the camera-IMU transform and time shift, from two independent hand-held AprilGrid clips per
 robot. The lidar line is notch-filtered out of `/imu` first, and Kalibr is given the **filtered** IMU noise, scaled
-until its normalised IMU residuals are about 1 ("residual-matched"). This is the standard method from 2026-11-23 on.
+until its normalised IMU residuals are about 1 ("residual-matched"). Every registered robot was calibrated this way.
 
 ## Files
 
@@ -64,14 +64,11 @@ Kalibr only reads ROS1 bags, which is why the workstation step converts. Nothing
 
 ## agv111 result (2026-11-23, lab)
 
-Two good clips of ~90 s (`kalibr_clip2_20261123_122501`, `kalibr_clip3_20261123_124016`, still on agv111 under
-`~/agv_data/`), colour 640x480 at ~14 Hz, `/imu` 217.6 Hz with no gaps. Camera serial 234222301401 (fw 5.17.3.10);
+Two good clips of ~90 s (`kalibr_clip2_20261123_122501`, `kalibr_clip3_20261123_124016`), colour 640x480 at ~14 Hz, `/imu` 217.6 Hz with no gaps. Camera serial 234222301401 (fw 5.17.3.10);
 factory intrinsics from `/camera/color/camera_info` of `agv111_full6_20261121_173730` (same serial, checked in the
 clips' bringup logs): fx/fy 385.448/384.998, cx/cy 319.972/238.629, plumb_bob
 (-0.05480, 0.06654, -0.00037, 0.00028, -0.02106). All tested:
 
-| | clip 2 | clip 3 | difference |
-|---|---|---|---|
 IMU noise given to Kalibr: gyro 1.14e-4 rad/s/sqrt(Hz), accel 4.7e-3 m/s^2/sqrt(Hz) (`agv111_kalibr_imu_matched.yaml`).
 
 | | clip 2 | clip 3 | difference |
@@ -107,8 +104,8 @@ The same clips with the same factory camera, three IMU noise settings:
 - Rotation and time shift barely depend on the setting (at most 0.08 deg and 0.03 ms from the final).
 - The translation moves by up to 4.4 mm, mostly in z, so it is known to about ±4 mm. Hand-held calibration
   constrains the lever arm less well than the rotation.
-- The unfiltered values told Kalibr the IMU was about 6x noisier than it was in this (filtered) data; the first
-  push (59dfeac) used them. The filtered values from the static recording are slightly optimistic because hand-held
+- The unfiltered values told Kalibr the IMU was about 6x noisier than it was in this (filtered) data; an early
+  version of the calibration used them. The filtered values from the static recording are slightly optimistic because hand-held
   motion adds some vibration; matching the residuals corrects that.
 
 ### Why factory intrinsics, not Kalibr's (comparison, tested)
@@ -125,10 +122,10 @@ The same clips were first run with intrinsics estimated by Kalibr (kept in `comp
 - Kalibr's radtan model has no k3, so the factory coefficients cannot be passed directly; undistorting the images
   first and declaring a zero-distortion pinhole with the factory K is equivalent.
 
-## What else went wrong on the way (and is now handled)
+## Pitfalls we hit (all handled in the scripts)
 
 - **Grid too far.** Clip 1 was held 0.3-0.8 m away: the 33 mm tags were ~25 px wide at the D455's ~90 deg colour
-  FOV and only about half the frames had >= 4 tags (median 4 of 48). It is kept on the robot as a spare and not
+  FOV and only about half the frames had >= 4 tags (median 4 of 48). It was not
   used. Hold the camera 25-35 cm away.
 - **Lidar detection picked hand motion.** On moving data the first run took the 17.3 Hz line for the 3rd harmonic of
   5.85 Hz and notched 4.8-6.9 and 10.6-12.8 Hz, i.e. real motion. `kalibr_prepare.py` now flattens the spectrum
@@ -140,15 +137,15 @@ The same clips were first run with intrinsics estimated by Kalibr (kept in `comp
 - **arm64 Docker.** `cv_bridge` fails to load unless `cv2` is imported first; handled by `sitecustomize.py`.
 - **`set -u` and ROS setup files.** The first `kalibr_record.sh` run exited at `source setup.bash`; fixed.
 
-## Caveats and open items
+## Limitations
 
-- **No end-to-end check yet.** The two clips agree; that shows repeatability, not correctness in use. Next: a
-  MoCap-tracked drive on agv111 with VINS-Fusion/OpenVINS against ground truth (also the first test of the IMU while
-  driving).
-- **Raw `/imu` in the dataset still contains the lidar line** (~17.3 Hz and harmonics). Disclose it and ship the
-  filter; the calibration used notch-filtered IMU.
-- **Per robot and per camera.** The transform depends on how each board is mounted, so every robot with an external
-  IMU needs its own run, and a camera swap or remount needs a new one. The time offset might be the same fleet-wide
-  (it comes from the camera pipeline), untested.
-- The `/camera/color/camera_info` recording added to `kalibr_record.sh` on 2026-11-23 has not yet run on a robot;
-  the `--factory` path that reads it was tested on a clip with `camera_info` added offline.
+- **Repeatability is not validation.** Clip agreement shows the solution repeats; it does not show it is correct in
+  use. [extrinsic_sensitivity.md](extrinsic_sensitivity.md) measures how ORB-SLAM3 RGB-D-inertial responds to perturbed
+  extrinsics on one AGV111 recording.
+- **The raw `/imu` contains the lidar line** (~17.3 Hz and harmonics). The calibration used notch-filtered IMU;
+  `kalibr_prepare.py` contains the filter.
+- **Per robot and per camera.** The transform depends on how each board is mounted, so every robot has its own
+  result, and a camera swap or remount needs a new one. Time shifts range from −21.3 to −28.0 ms across the ten
+  robots, so the time offset is not shared fleet-wide either.
+- `kalibr_record.sh` records `/camera/color/camera_info` with each clip. agv111's clips predate that, so their
+  factory values were passed explicitly (step 5 above).

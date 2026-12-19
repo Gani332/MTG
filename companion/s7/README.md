@@ -1,6 +1,6 @@
 # S7 | Coverage and repeated observations
 
-Use recording_ids.csv for the three runs and rosters. Figure 19a uses S7-08-01. The aligned positions and reference coordinates in s7-01-paths.csv are in metres before the common display rotation. We reproduced the ADMM score of 5.47 cm over 38,456 supported 10 Hz positions and plotted the eight-minute motion interval. Missing samples break a path.
+Use recording_ids.csv for the three runs and rosters. Figure 10a uses S7-08-01. The aligned positions and reference coordinates in s7-01-paths.csv are in metres before the common display rotation. We reproduced the ADMM score of 5.36 cm over 38,456 supported 10 Hz positions and plotted the eight-minute motion interval. Missing samples break a path.
 
 ## Coverage and observations
 
@@ -10,4 +10,4 @@ coverage.csv uses laser scans retained in SLAM Toolbox, placed using the recorde
 
 ## Controlled GTSAM replay
 
-We changed the retained observations of tags mounted on robots while preserving each graph's other factors, priors and initial estimates. interval_scores.csv reports shared error at matched keyframes in centimetres. early_cm and late_cm use the same full team alignment as team_cm and group errors by each robot's distance. Figure 19b uses distance_profile.csv. The final interval runs from 25 m to the end of each route. Percent reductions use first20 as the denominator. Table 4 uses the original trajectories on the regular benchmark grid.
+We changed the retained observations of tags mounted on robots while preserving each graph's other factors, priors and initial estimates. interval_scores.csv reports shared error at matched keyframes in centimetres. early_cm and late_cm use the same full team alignment as team_cm and group errors by each robot's distance. Figure 10b uses distance_profile.csv. The final interval runs from 25 m to the end of each route. Percent reductions use first20 as the denominator. Table 3 uses the original trajectories on the regular benchmark grid.

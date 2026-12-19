@@ -44,7 +44,7 @@ Run this after switching on a robot:
 cd ~/slam_project
 bash scripts/diagnostics/dataset_ready_gate.sh agv102 \
   --expected-d455-serial <assigned_d455_serial> \
-  --mocap-topic /optitrack/rigid_bodies/orkar_agv102 \
+  --mocap-topic /optitrack/rigid_bodies/orkar_agv101 \
   --cmd-topic /agv102/cmd_vel \
   --odom-mocap-sanity-json ~/agv_data/diagnostics/agv102_odom_mocap_sanity.json \
   --strict-ops \
@@ -226,7 +226,7 @@ For a strict dataset gate before a publishable run:
 cd ~/slam_project
 bash scripts/diagnostics/robot_doctor.sh agv102 \
   --config configs/robot_doctor_dataset_gate.json \
-  --mocap-topic /optitrack/rigid_bodies/orkar_agv102 \
+  --mocap-topic /optitrack/rigid_bodies/orkar_agv101 \
   --cmd-topic /agv102/cmd_vel \
   --strict-ops \
   --confirm-mechanical \
@@ -627,7 +627,7 @@ For a strict dataset gate over SSH:
 SSH_PASS=ubuntu bash scripts/diagnostics/run_robot_doctor_remote.sh \
   agv102 <robot-ip-or-hostname> -- \
   --config configs/robot_doctor_dataset_gate.json \
-  --mocap-topic /optitrack/rigid_bodies/orkar_agv102 \
+  --mocap-topic /optitrack/rigid_bodies/orkar_agv101 \
   --cmd-topic /agv102/cmd_vel \
   --strict-ops \
   --confirm-mechanical \

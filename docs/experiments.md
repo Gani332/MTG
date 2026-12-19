@@ -21,11 +21,25 @@ For a full **batch** replay with capped payload and 100 ms delay, run the follow
 python mtg.py solve S4-10-01 gbp --profile C3 --out work/s4-delay.json
 ```
 
-Figure 18 uses **incremental** GBP. The batch command above exercises a different mode. See [online.py](../publication/pipeline/fleet/online.py) and the stored online/gbp_C3 run for the incremental experiment.
+Figure 9 uses **incremental** GBP. The batch command above exercises a different mode. See [online.py](../publication/pipeline/fleet/online.py) and the stored online/gbp_C3 run for the incremental experiment.
+
+## Rebuild a map
+
+Maps need the prepared inputs, so use one of the six recordings with cleaned_data. Run from the `publication` folder of this repository; the map code reads the LiDAR calibration from `calibration/` beside it. Point the first argument at the folder that holds the method: `fleet` for the team solvers and `per_robot` for the single-robot methods.
+
+```sh
+STORE=/cs/research/intelsys/MRSLAM
+RUN=S5/2026-12-10_8robots_run2
+cd publication
+python -m pipeline.maps "$STORE/results/$RUN/fleet" --methods gtsam --kinds 2d \
+  --inputs "$STORE/cleaned_data/$RUN/inputs" --truth "$STORE/results/$RUN/truth" --out ../work/s5-maps
+```
+
+This takes under a minute and reproduces the store's 2D GTSAM map for S5-08-02 (f1_10cm 0.9072 in results/maps_results.csv). For a 3D map, copy the recording's inputs folder, extract each robot's rgbd.tar in place so that `inputs/<robot>/rgbd/` exists, pass that copy as `--inputs` and use `--kinds 3d`. 3D maps take much longer than 2D maps and need several gigabytes of memory, so build one method at a time.
 
 ## Data checks
 
-Use an authorised mount of the project store. The audit checks every recording's raw folders and results, and the manifests, preparation registry hash, evaluation start, verification reports and input files of the six prepared recordings. Add `--images` only when a full read of every raw recording and RGB-D archive (about 1 TB) is appropriate.
+Run the audit on a mount or a full local copy of the store. It checks every recording's raw folders and results, and the manifests, preparation registry hash, evaluation start, verification reports and input files of the six prepared recordings. Add `--images` only when a full read of every raw recording and RGB-D archive (about 1 TB) is appropriate.
 
 ```sh
 STORE=/cs/research/intelsys/MRSLAM

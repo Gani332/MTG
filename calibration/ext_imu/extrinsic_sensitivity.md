@@ -16,14 +16,14 @@ Tested on 2 Dec 2026. One robot, one recording, one VIO method: see Limitations.
 
 ## Data and method
 
-- **Data:** AGV111 from the S4 four-robot rehearsal `ORKAR-S4-4robots-3dfca8cf339d` (360 s scored, about 5 laps):
+- **Data:** AGV111 from a four-robot S4 rehearsal (session `3dfca8cf339d`, not one of the 25 dataset recordings; 360 s scored, about 5 laps):
   D455 RGB-D (registered depth, factory intrinsics) and the external ISM330DHCX IMU at 217.6 Hz, lidar line notched as
   for Kalibr. Camera time: header stamps with the camera clock's drift removed (−70 to −80 ppm, anchored at the first
   frame), the same convention as the Kalibr time offset.
 - **Reference calibration:** `calibration/ext_imu/agv111/kalibr_20261123/T_cam_imu_agv111.yaml`. Camera in IMU frame
   (−18.5, 206.6, 15.6) mm (x lateral, y forward, z up), time shift −22.4 ms. IMU noise: AGV111's Kalibr-matched model
   (`agv111_kalibr_imu.yaml`).
-- **Estimator:** upstream ORB-SLAM3 (commit 4452a3c) in RGB-D-inertial mode, built on the UCL `vanilla` host. Upstream
+- **Estimator:** upstream ORB-SLAM3 (commit 4452a3c) in RGB-D-inertial mode, built on a Linux workstation. Upstream
   ships this mode only as a live-camera example, so an offline runner was written following upstream's own offline
   mono-inertial example (IMU samples up to each frame passed to `TrackRGBD`). The library is unchanged.
 - **Perturbations:** one parameter at a time, applied to the camera pose in the IMU frame:

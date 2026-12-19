@@ -1,6 +1,6 @@
 # Robot Debug Pipeline Coverage Audit
 
-This answers the questions from `ORKAR_Debug_Pipeline_Codex_Context.docx`.
+This checks the robot diagnostic pipeline (`ROBOT_DIAGNOSTIC_PIPELINE.md`) against the failure modes in `robot_failure_modes.png` and the gaps found during fleet commissioning.
 
 ## Coverage: G1-G5
 
