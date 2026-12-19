@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import mtg
 from distributed import replay
-import gtsam_replay
+try:
+    import gtsam_replay
+except ImportError:  # GTSAM is optional for the other checks
+    gtsam_replay = None
 
 
 class Release(unittest.TestCase):
@@ -34,6 +37,7 @@ class Release(unittest.TestCase):
             self.assertEqual(len({(r['run'],r['method'],r['mode'],r['profile']) for r in cases}),75)
             self.assertEqual(sum(r['status']=='diverged' for r in cases),18)
 
+    @unittest.skipIf(gtsam_replay is None, "install gtsam (requirements.txt) to check the GTSAM entry points")
     def test_graph_entry_points(self):
         data={'variables':[{'id':[r,0],'init':[i*1.05,0.,0.]} for i,r in enumerate(['a','b'])],
               'robots':['a','b'],'weak_prior_sigma':1000.,'factors':[
