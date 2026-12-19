@@ -21,3 +21,13 @@ sensitivity.csv varies the time window, boundary and observation rules. Pair cou
 replays.csv gives 24 replay conditions from 21 distinct GTSAM fits. In S3A, removing the first rendezvous removes all visits. For each recording the fits share starting estimates and scoring keyframes. We keep both endpoints of robot tag factors within the eight-minute window and remove cross-team position and heading measurements only when both endpoints fall within a selected rendezvous. Other measurements and factors spanning a boundary remain fixed.
 
 comparisons.csv reports shared ATE in centimetres at those keyframes. Table 3 uses the regular 10 Hz grid. For panel c, None corresponds to miss_all, Later only to miss_first and All visits to all. The bars show miss_all minus miss_first before rounding. The no_partial and miss_first_no_partial conditions exclude measurements from the unfinished third rendezvous. Comparing miss_all with miss_first_no_partial isolates the second rendezvous.
+
+## Tag-face check (Section 2.3, diagnostic)
+
+Each robot shows the same AprilTag identifier on all four faces of its box, so a heading measurement between robots is known only up to a multiple of 90°. The pipeline picks the face from the initial estimate. In three of the six S3 recordings this assigned many heading measurements to the wrong face, which explains their higher shared ATE in Table 3.
+
+face_check.py repeats each graph with OptiTrack used only to pick the closest face for every heading measurement, and changes nothing else. This is a diagnostic. No reported result uses it.
+
+face_check.csv counts the heading measurements and the faces the check changed in each recording. S3A-08-03, S3B-08-02 and S3B-08-03 have 249–441 changes, against 9–47 in the other three. For the four recordings we re-solved, it gives shared ATE in centimetres before and after the correction. These are scored at every graph keyframe, so they differ slightly from the 10 Hz values in Table 3. With the correct faces the three affected recordings give 4.96–5.46 cm.
+
+face_corrected_comparisons.csv repeats comparisons.csv on the face-corrected graphs, with the same columns, conditions and keyframes. With correct faces, later visits reduce shared ATE in S3B by 0.18, 0.52 and 0.34 cm (later_benefit), and retaining every visit gives the lowest error in all three recordings.
