@@ -68,3 +68,7 @@ Run `make verify` to also check dependencies and tests. [Optional data tests](do
 ## Get the data
 
 The recordings are on the data store at <https://genomicsdata.cs.ucl.ac.uk/MRSLAM/>; start with `ABOUT_THE_DATA.html` there. It holds the original ROS 2 bags for all 25 recordings (`raw_data/`), prepared sensor inputs for six of them (`cleaned_data/`), every benchmark result (`results/`) and the calibration files (`calibration/`). This repository contains only small derived examples. [docs/data.md](docs/data.md) explains the layout and [provenance](docs/experiments.md#provenance) records which code and registry produced each result.
+
+## Licence
+
+The code in this repository is released under the [MIT License](LICENSE). Third-party components keep their own licences, for example the [YDLidar SDK](drivers/YDLidar-SDK/LICENSE.txt). The licence covers this repository only, not the recordings on the data store.
